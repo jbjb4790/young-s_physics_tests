@@ -1,6 +1,6 @@
 window.YP_CATALOG = {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-11-22T13:39:44.451224+00:00",
+  "generatedAt": "2026-12-17T07:19:43.290443+00:00",
   "courses": [
     {
       "courseId": "physics1-basic",
@@ -12478,12 +12478,738 @@ window.YP_CATALOG = {
       "examId": "physics2-basic-r04",
       "courseId": "physics2-basic",
       "round": 4,
-      "title": "물리2 4회차 복습 테스트",
-      "status": "coming-soon",
-      "questionCount": 0,
-      "maxScore": 0,
-      "reviewStatus": "not-uploaded",
-      "configVersion": "2026.08.10-1"
+      "title": "물리2 4회차 복습 테스트 · 충돌과 반발계수",
+      "shortTitle": "4회차 충돌과 반발계수",
+      "status": "ready",
+      "assessmentType": "weekly",
+      "section": "mechanics",
+      "examDate": "",
+      "questionCount": 8,
+      "maxScore": 100,
+      "pdf": "assets/documents/physics2/r04-original.pdf",
+      "solutionPdf": "assets/documents/physics2/r04-reviewed-solution.pdf",
+      "reviewedSolutionPdf": "assets/documents/physics2/r04-reviewed-solution.pdf",
+      "pages": [
+        "assets/pages/physics2/r04-original-p1.png",
+        "assets/pages/physics2/r04-original-p2.png",
+        "assets/pages/physics2/r04-q03-original-composite.png",
+        "assets/pages/physics2/r04-q04-original-composite.png",
+        "assets/pages/physics2/r04-q08-original-composite.png"
+      ],
+      "reviewStatus": "corrected",
+      "reviewSummary": "원본 8문항과 배점 100점을 유지했습니다. 아래 해설지 링크에서는 2~4번의 운동 구간을 명확히 하고 6번과 8번의 계산을 바로잡은 검수본을 제공합니다.",
+      "configVersion": "2026.12.17-p2r04-v3.7.19",
+      "sourceTitle": "물리2-Quiz4회차.pdf / 물리2-Quiz4회차_해설.hwp",
+      "sourceNote": "주간테스트 원본 PDF 2쪽에서 문항과 그림을 직접 추출했습니다. 1·5·6번은 소문항 점수를 합쳐 입력합니다. 그림 가산점은 기본 100점에 자동으로 더하지 않습니다. 한글 해설의 수식을 검산해 문제지 조건에 맞춘 PDF를 제공합니다.",
+      "assetProvenance": {
+        "kind": "original-pdf-render-crop",
+        "originalPdfIncluded": true,
+        "originalAnswerPdfIncluded": false,
+        "answerAuthorship": "reviewed from supplied HWP with corrections for Q6 and Q8",
+        "sourceQuestionFile": "물리2-Quiz4회차.pdf",
+        "sourceQuestionSha256": "feb3bd7e3a58c58650d5642cd8e0b8df4230df567c9a66b496b7df38da789231",
+        "sourceSolutionFile": "물리2-Quiz4회차_해설.hwp",
+        "sourceSolutionSha256": "42f11e79ad05248c9decbb2be287b00363fdc6b57def4c1bbd038a510b864c86",
+        "originalQuestionPageCount": 2,
+        "renderDpi": 200,
+        "redrawn": false,
+        "retypedQuestionText": false,
+        "compositeQuestionNumbers": [
+          3,
+          4,
+          8
+        ],
+        "compositeMethod": "Original RGB crops joined vertically with a 16 px white gap. No resizing or redrawing."
+      },
+      "coreNote": {
+        "summary": "충돌 전후의 운동을 같은 좌표축에서 비교합니다. 비스듬한 충돌은 벽면에 평행한 성분과 수직인 성분으로 나누고, 반복되는 반동은 시간과 높이의 공비를 따로 구합니다.",
+        "concepts": [
+          "한 직선 위에서 외부 충격량을 무시하면 두 물체의 전체 운동량이 보존됩니다.",
+          "완전 탄성 충돌에서는 서로 다가오는 상대 속력과 충돌 후 멀어지는 상대 속력이 같습니다.",
+          "마찰이 없는 고정 벽에서는 벽에 평행한 속도 성분이 유지됩니다. 벽에 수직인 속도 성분은 부호가 바뀝니다.",
+          "같은 바닥에서 계속 튈 때 상승 시간의 비는 e, 최고 높이의 비는 e²입니다.",
+          "충격량은 운동량의 변화량이므로 속도의 방향까지 따져야 합니다."
+        ],
+        "formulas": [
+          "m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′",
+          "v₂′ − v₁′ = e(v₁ − v₂)  (일차원 충돌)",
+          "e = |충돌 직후 법선 속도| / |충돌 직전 법선 속도|  (고정 벽)",
+          "e = √(반동 높이 / 낙하 높이)",
+          "J = Δp = m(v′ − v)",
+          "r + r² + ⋯ = r/(1−r)  (|r| < 1)"
+        ],
+        "mistakes": [
+          "충돌 그림에 표시된 화살표만 보고 최종 속도의 부호를 결정함",
+          "반동 시간과 최고 높이에 같은 공비를 사용함",
+          "법선 성분의 방향이 바뀌는데도 운동량의 크기만 뺌",
+          "7번의 정지 조건을 8번 탄소의 초기 속도에 그대로 적용함"
+        ],
+        "checklist": [
+          "양의 방향을 정하고 초기 속도에 부호를 넣었나요?",
+          "각도를 벽면에서 재는지 법선에서 재는지 확인했나요?",
+          "첫 낙하와 이후의 상승·하강 구간을 구별했나요?",
+          "묻는 값이 공과 벽 중 어느 쪽의 충격량인지 확인했나요?",
+          "충돌 뒤 두 물체의 속도를 운동량 보존식에 대입해 보았나요?"
+        ]
+      },
+      "featureVersion": "3.7.19-physics2-basic-r04",
+      "questions": [
+        {
+          "no": 1,
+          "maxPoints": 20,
+          "unit": "일차원 충돌",
+          "topic": "정지한 물체와의 탄성 충돌",
+          "difficulty": "중",
+          "answer": "v₁′ = (m₁−m₂)v₁/(m₁+m₂)\nv₂′ = 2m₁v₁/(m₁+m₂)",
+          "explanation": [
+            "물체 1의 처음 진행 방향을 양으로 정합니다. 물체 2는 처음에 정지해 있으므로 전체 운동량은 m₁v₁입니다.",
+            "운동량 보존식은 m₁v₁ = m₁v₁′ + m₂v₂′입니다. 탄성 충돌에서 두 물체가 멀어지는 상대 속력은 접근 상대 속력과 같으므로 v₂′−v₁′=v₁입니다.",
+            "v₂′=v₁+v₁′을 운동량 식에 대입하면 (m₁+m₂)v₁′=(m₁−m₂)v₁입니다. 이를 풀고 v₂′에 다시 대입하면 두 번째 물체의 속도도 구할 수 있습니다.",
+            "m₁=m₂일 때 물체 1은 멈추고 물체 2가 속도 v₁으로 움직입니다. m₁<m₂라면 물체 1은 처음 방향과 반대로 튕겨 나갑니다."
+          ],
+          "formulas": [
+            "m₁v₁=m₁v₁′+m₂v₂′",
+            "v₂′−v₁′=v₁"
+          ],
+          "commonMistakes": [
+            "두 물체가 붙어서 움직인다고 가정함",
+            "v₁′을 항상 양수로 둠"
+          ],
+          "rubric": [
+            {
+              "criterion": "충돌 직후 물체 1의 속도",
+              "points": 10
+            },
+            {
+              "criterion": "충돌 직후 물체 2의 속도",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "1번 · 오른쪽이 +일 때 v₁′=m₁v₁/(m₁+m₂), v₂′=m₁v₁/(m₁+m₂)",
+              "1번 · 오른쪽이 +일 때 v₁′=(m₁−m₂)v₁/(m₁+m₂), v₂′=m₁v₁/(m₁+m₂)",
+              "1번 · 오른쪽이 +일 때 v₁′=(m₁−m₂)v₁/(m₁+m₂), v₂′=2m₁v₁/(m₁+m₂)",
+              "1번 · 오른쪽이 +일 때 v₁′=m₁v₁/(m₁+m₂), v₂′=2m₁v₁/(m₁+m₂)"
+            ],
+            "correctChoice": 3,
+            "answer": "1번 · 오른쪽이 +일 때 v₁′=(m₁−m₂)v₁/(m₁+m₂), v₂′=2m₁v₁/(m₁+m₂)",
+            "acceptableAnswers": [
+              "3",
+              "1번 · 오른쪽이 +일 때 v₁′=(m₁−m₂)v₁/(m₁+m₂), v₂′=2m₁v₁/(m₁+m₂)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "오른쪽을 양의 방향으로 할 때, 질량에 관계없이 성립하는 두 물체의 충돌 직후 속도식을 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "+4 m/s, +12 m/s",
+              "+6 m/s, +6 m/s",
+              "0 m/s, +8 m/s",
+              "−4 m/s, +12 m/s"
+            ],
+            "correctChoice": 1,
+            "answer": "+4 m/s, +12 m/s",
+            "acceptableAnswers": [
+              "1",
+              "+4 m/s, +12 m/s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "마찰이 없는 직선 레일에서 질량 3 kg인 수레 A가 오른쪽으로 8 m/s로 움직이다가 정지해 있던 질량 1 kg인 수레 B와 완전 탄성 충돌했습니다. 오른쪽을 +로 할 때, 충돌 직후 A와 B의 속도는 순서대로 얼마인가요?",
+            "explanation": "충돌 후 A와 B의 속도를 각각 u, w라 하면 운동량 보존으로 3u+w=24입니다. 완전 탄성 충돌이므로 두 수레가 멀어지는 상대 속력도 8 m/s여서 w−u=8입니다. 두 식을 풀면 u=+4 m/s, w=+12 m/s입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              78,
+              261,
+              745,
+              804
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 1번",
+          "sourceNote": "원본 문제지 1쪽의 200 dpi 이미지입니다."
+        },
+        {
+          "no": 2,
+          "maxPoints": 10,
+          "unit": "반발계수와 반복 운동",
+          "topic": "연직 속도의 비와 총 체공 시간",
+          "difficulty": "상",
+          "answer": "T = √(2h/g)·(1+e)/(1−e)",
+          "explanation": [
+            "첫 낙하 시간 t₀은 h=gt₀²/2에서 √(2h/g)입니다. 바닥에 닿기 직전 연직 속력은 gt₀입니다.",
+            "첫 반동 직후 연직 속력은 egt₀입니다. 최고점까지 et₀, 다시 바닥까지 et₀이 걸립니다. 다음 왕복 시간은 2e²t₀입니다.",
+            "첫 낙하는 한 번만 세고 각 반동은 올라갈 때와 내려올 때를 모두 셉니다. T=t₀+2t₀(e+e²+⋯)입니다.",
+            "0<e<1이므로 T=t₀[1+2e/(1−e)]=t₀(1+e)/(1−e)입니다. 이때까지도 수평 속도는 v₀입니다."
+          ],
+          "formulas": [
+            "t₀=√(2h/g)",
+            "T=t₀+2t₀e/(1−e)"
+          ],
+          "commonMistakes": [
+            "첫 낙하 시간을 두 번 더함",
+            "반동이 시작된 뒤 하강 구간을 빠뜨림",
+            "시간의 공비를 e²으로 놓음"
+          ],
+          "rubric": [
+            {
+              "criterion": "첫 낙하와 모든 반동의 체공 시간 합",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "2번 · 총 체공 시간 T=√(2h/g)",
+              "2번 · 총 체공 시간 T=√(2h/g)·(1+e)/(1−e)",
+              "2번 · 총 체공 시간 T=√(2h/g)/(1−e)",
+              "2번 · 총 체공 시간 T=√(2h/g)·(1+e²)/(1−e²)"
+            ],
+            "correctChoice": 2,
+            "answer": "2번 · 총 체공 시간 T=√(2h/g)·(1+e)/(1−e)",
+            "acceptableAnswers": [
+              "2",
+              "2번 · 총 체공 시간 T=√(2h/g)·(1+e)/(1−e)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "공을 던진 순간부터 모든 반동이 끝나는 극한까지, 공중에 떠 있는 시간을 모두 더한 T를 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "1 s",
+              "1.5 s",
+              "2 s",
+              "3 s"
+            ],
+            "correctChoice": 4,
+            "answer": "3 s",
+            "acceptableAnswers": [
+              "4",
+              "3 s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "높이 5 m에서 공을 수평으로 던졌습니다. 수평 바닥에 부딪힐 때마다 연직 속도의 방향이 바뀌고 그 크기는 직전의 1/2이 됩니다. 처음 낙하할 때와 이후 무한히 튀어 오를 때의 체공 시간을 모두 더하면 얼마인가요? 공기 저항은 무시하고 g=10 m/s²입니다.",
+            "explanation": "처음 낙하하는 데 1 s가 걸리며 바닥에 닿기 직전 연직 속력은 10 m/s입니다. 처음 튀어 오른 뒤에는 올라갈 때와 내려올 때 각각 0.5 s가 걸립니다. 이후 왕복 시간은 매번 절반이 되므로 총 체공 시간은 1+1+1/2+1/4+⋯=3 s입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              831,
+              259,
+              750,
+              899
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 2번",
+          "sourceNote": "원본 문제지 1쪽의 200 dpi 이미지입니다.",
+          "correctionNote": "수평 속도 v₀가 유지됩니다. 이 문항의 ‘정지’는 충돌 시간을 무시하고 연직으로 튀는 운동이 끝나는 극한을 뜻합니다."
+        },
+        {
+          "no": 3,
+          "maxPoints": 10,
+          "unit": "반발계수와 반복 운동",
+          "topic": "일정한 수평 속도와 수평 이동 거리",
+          "difficulty": "중",
+          "answer": "S = v₀T = v₀√(2h/g)·(1+e)/(1−e)",
+          "explanation": [
+            "공기 저항이 없고 바닥에 부딪힐 때 수평 속도가 변하지 않으므로, 모든 비행 구간에서 수평 속도는 v₀입니다.",
+            "각 구간의 수평 거리는 v₀에 그 구간의 체공 시간을 곱한 값입니다. 따라서 모든 수평 거리를 합하면 S=v₀T입니다.",
+            "첫 낙하 시간 √(2h/g)에 반동 시간까지 합한 T=√(2h/g)·(1+e)/(1−e)를 대입합니다. 그 이후에도 공이 수평으로 움직일 수 있으므로 완전히 멈출 때까지의 거리는 이 조건으로 정할 수 없습니다."
+          ],
+          "formulas": [
+            "vₓ=v₀",
+            "S=v₀T"
+          ],
+          "commonMistakes": [
+            "바닥에 부딪힐 때 수평 속도에도 e를 곱함",
+            "바닥에 처음 닿을 때까지만 계산함"
+          ],
+          "rubric": [
+            {
+              "criterion": "점 A에서 연직 반동이 끝나는 극한까지의 수평 거리",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "3번 · 체공 중 수평 거리 S=v₀√(2h/g)/(1−e)",
+              "3번 · 체공 중 수평 거리 S=v₀√(2h/g)·(1+e²)/(1−e²)",
+              "3번 · 체공 중 수평 거리 S=v₀√(2h/g)",
+              "3번 · 체공 중 수평 거리 S=v₀√(2h/g)·(1+e)/(1−e)"
+            ],
+            "correctChoice": 4,
+            "answer": "3번 · 체공 중 수평 거리 S=v₀√(2h/g)·(1+e)/(1−e)",
+            "acceptableAnswers": [
+              "4",
+              "3번 · 체공 중 수평 거리 S=v₀√(2h/g)·(1+e)/(1−e)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "A에서부터 모든 체공 구간이 끝나는 극한까지의 수평 거리 S를 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "12 m",
+              "24 m",
+              "18 m",
+              "36 m"
+            ],
+            "correctChoice": 2,
+            "answer": "24 m",
+            "acceptableAnswers": [
+              "2",
+              "24 m"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "높이 20 m에서 수평 속력 6 m/s로 던진 공이 수평 바닥에서 계속 튀어 오릅니다. 충돌할 때마다 연직 속력은 직전의 1/3이 되고 수평 속도는 일정합니다. 처음 낙하하는 구간을 포함해 공중에서 이동한 수평 거리를 모두 더하면 얼마인가요? 공기 저항은 무시하고 g=10 m/s²입니다.",
+            "explanation": "첫 낙하 시간은 √(2×20/10)=2 s입니다. 처음 튀어 오른 뒤 왕복 시간은 2×2/3=4/3 s이고 이후에는 매번 1/3배가 됩니다. 총 체공 시간은 2+(4/3)/(1−1/3)=4 s이므로 수평 거리는 6×4=24 m입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 3,
+            "crop": [
+              0,
+              0,
+              750,
+              891
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 3번",
+          "sourceNote": "원본 문제지 1쪽의 200 dpi 이미지입니다. 공통 지문과 해당 문항을 원본 크기로 연결했습니다.",
+          "correctionNote": "수평 속도 v₀가 유지됩니다. 이 문항의 ‘정지’는 충돌 시간을 무시하고 연직으로 튀는 운동이 끝나는 극한을 뜻합니다."
+        },
+        {
+          "no": 4,
+          "maxPoints": 10,
+          "unit": "반발계수와 반복 운동",
+          "topic": "반동 높이와 누적 수직 이동 거리",
+          "difficulty": "중",
+          "answer": "S′ = h(1+e²)/(1−e²)",
+          "explanation": [
+            "처음에 높이 h만큼 내려옵니다. 그때의 연직 속력은 √(2gh)이고 첫 반동 직후에는 e√(2gh)입니다.",
+            "높이는 연직 속력의 제곱에 비례합니다. 첫 반동 최고 높이는 e²h이고 다음 최고 높이는 e⁴h입니다.",
+            "각 반동 높이를 올라갔다가 다시 내려오므로 S′=h+2h(e²+e⁴+⋯)입니다. 공비가 e²인 급수를 더하면 S′=h+2he²/(1−e²)=h(1+e²)/(1−e²)입니다.",
+            "검산할 때 e가 0에 가까워지면 처음 떨어지는 거리 h만 남는지 확인합니다."
+          ],
+          "formulas": [
+            "H=uᵧ²/(2g)",
+            "S′=h+2he²/(1−e²)"
+          ],
+          "commonMistakes": [
+            "수직 변위의 크기 h만 적음",
+            "최고 높이의 공비를 e로 둠"
+          ],
+          "rubric": [
+            {
+              "criterion": "첫 낙하와 모든 반동의 상승·하강 거리 합",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "4번 · 수직 이동 거리의 합 S′=h(1+e²)/(1−e²)",
+              "4번 · 수직 이동 거리의 합 S′=h",
+              "4번 · 수직 이동 거리의 합 S′=h/(1−e²)",
+              "4번 · 수직 이동 거리의 합 S′=h(1+e)/(1−e)"
+            ],
+            "correctChoice": 1,
+            "answer": "4번 · 수직 이동 거리의 합 S′=h(1+e²)/(1−e²)",
+            "acceptableAnswers": [
+              "1",
+              "4번 · 수직 이동 거리의 합 S′=h(1+e²)/(1−e²)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "처음 낙하한 거리와 이후의 모든 상승 거리 및 하강 거리를 더한 S′를 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "12 m",
+              "16 m",
+              "20 m",
+              "36 m"
+            ],
+            "correctChoice": 3,
+            "answer": "20 m",
+            "acceptableAnswers": [
+              "3",
+              "20 m"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "높이 12 m에서 수평으로 던진 공이 반발 계수가 1/2인 수평 바닥에서 계속 튀어 오릅니다. 공기 저항을 무시할 때, 처음 떨어진 거리부터 이후의 모든 상승 거리와 하강 거리까지 더한 연직 이동 거리는 얼마인가요?",
+            "explanation": "도달 높이는 튀어 오를 때의 연직 속력의 제곱에 비례하므로 매번 직전 높이의 1/4이 됩니다. 첫 반동 높이는 3 m입니다. 이후에는 올라간 만큼 다시 내려오므로 총 연직 이동 거리는 12+2×3/(1−1/4)=20 m입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 4,
+            "crop": [
+              0,
+              0,
+              750,
+              929
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 4번",
+          "sourceNote": "원본 문제지 1쪽의 200 dpi 이미지입니다. 공통 지문과 해당 문항을 원본 크기로 연결했습니다.",
+          "correctionNote": "수평 속도 v₀가 유지됩니다. 이 문항의 ‘정지’는 충돌 시간을 무시하고 연직으로 튀는 운동이 끝나는 극한을 뜻합니다."
+        },
+        {
+          "no": 5,
+          "maxPoints": 20,
+          "unit": "반발계수와 반복 운동",
+          "topic": "낙하 높이와 반동 높이로 구하는 반발계수와 시간",
+          "difficulty": "중",
+          "answer": "(1) e = 1/2\n(2) t = (3/2)√[2×(1 m)/g]\ng=10 m/s²이면 3√5/10 s ≈ 0.671 s",
+          "explanation": [
+            "처음 높이를 h=1 m, 반동 후 높이를 H=0.25 m로 둡니다. 공기 저항과 바닥 접촉 시간은 무시합니다.",
+            "충돌 직전의 속력은 √(2gh), 직후의 속력은 √(2gH)입니다. 반발계수는 두 속력의 비이므로 e=√(H/h)=1/2입니다.",
+            "놓은 뒤 바닥에 닿기까지 √(2h/g), 다시 첫 최고점에 이르기까지 √(2H/g)가 걸립니다. H=h/4이므로 두 번째 시간은 첫 번째 시간의 절반입니다.",
+            "두 시간을 합하면 t=(3/2)√(2h/g)입니다. g=10 m/s²이면 약 0.671 s이고 g=9.8 m/s²이면 약 0.678 s입니다."
+          ],
+          "formulas": [
+            "e=√(H/h)",
+            "t=√(2h/g)+√(2H/g)"
+          ],
+          "commonMistakes": [
+            "높이의 비를 그대로 반발계수로 사용함",
+            "충돌 직후부터 시간을 재거나 다시 떨어지는 시간까지 더함"
+          ],
+          "rubric": [
+            {
+              "criterion": "(1) 바닥과 공 사이의 반발계수",
+              "points": 10
+            },
+            {
+              "criterion": "(2) 처음 놓은 순간부터 첫 반동 최고점까지의 시간",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "5번 · (1) e=1/4, (2) 놓은 뒤 첫 반동 최고점까지 t=(5/4)√[2×(1 m)/g]",
+              "5번 · (1) e=1/2, (2) 놓은 뒤 첫 반동 최고점까지 t=(5/4)√[2×(1 m)/g]",
+              "5번 · (1) e=1/4, (2) 놓은 뒤 첫 반동 최고점까지 t=(3/2)√[2×(1 m)/g]",
+              "5번 · (1) e=1/2, (2) 놓은 뒤 첫 반동 최고점까지 t=(3/2)√[2×(1 m)/g]"
+            ],
+            "correctChoice": 4,
+            "answer": "5번 · (1) e=1/2, (2) 놓은 뒤 첫 반동 최고점까지 t=(3/2)√[2×(1 m)/g]",
+            "acceptableAnswers": [
+              "4",
+              "5번 · (1) e=1/2, (2) 놓은 뒤 첫 반동 최고점까지 t=(3/2)√[2×(1 m)/g]"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "중력 가속도를 g라 하고 공기 저항과 바닥 접촉 시간을 무시할 때, 반발 계수 e와 처음 놓은 순간부터 첫 반동의 최고점까지 걸린 시간 t를 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "0.16, 1.16 s",
+              "0.4, 1.4 s",
+              "0.4, 0.4 s",
+              "0.16, 1.4 s"
+            ],
+            "correctChoice": 2,
+            "answer": "0.4, 1.4 s",
+            "acceptableAnswers": [
+              "2",
+              "0.4, 1.4 s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "공을 바닥에서 5 m 위에 가만히 놓았더니 바닥에 한 번 부딪힌 뒤 0.8 m 높이까지 올라갔습니다. 반발 계수와 처음 놓은 순간부터 반동 후 최고점에 이를 때까지의 시간은 각각 얼마인가요? 공기 저항과 바닥 접촉 시간은 무시하고 g=10 m/s²입니다.",
+            "explanation": "충돌 직전과 직후의 속력은 각각 √(2×10×5)=10 m/s, √(2×10×0.8)=4 m/s입니다. 반발 계수는 4/10=0.4입니다. 처음 낙하한 시간 1 s와 반동 후 올라간 시간 0.4 s를 더하면 1.4 s입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              78,
+              262,
+              745,
+              444
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 5번",
+          "sourceNote": "원본 문제지 2쪽의 200 dpi 이미지입니다.",
+          "correctionNote": "문제지에서 g의 수치를 지정하지 않았습니다. 공기 저항과 바닥에 닿아 있는 시간은 무시합니다."
+        },
+        {
+          "no": 6,
+          "maxPoints": 10,
+          "unit": "충격량과 반발계수",
+          "topic": "매끄러운 벽에 비스듬히 충돌할 때의 성분 분해",
+          "difficulty": "상",
+          "answer": "(1) e = 1/√3\n(2) 벽이 받는 충격량의 크기 J = mv(1/√2 + 1/√6)\n방향은 벽에 수직으로 벽 안쪽입니다.",
+          "explanation": [
+            "충돌 후 속력을 u라 하겠습니다. 마찰이 없으므로 벽에 평행한 속도 성분은 일정합니다. 두 각은 벽면과 이루는 각이므로 u cos30°=v cos45°입니다.",
+            "따라서 u=√(2/3)v입니다. 벽에 수직인 속도의 크기는 충돌 전 v sin45°=v/√2, 충돌 후 u sin30°=v/√6입니다.",
+            "반발계수는 충돌 직후와 직전의 법선 속력의 비입니다. e=(v/√6)/(v/√2)=1/√3입니다.",
+            "벽 안쪽을 양으로 정하면 공의 법선 속도는 +v/√2에서 −v/√6으로 바뀝니다. 공이 받은 충격량은 −mv(1/√2+1/√6)입니다.",
+            "작용과 반작용에 따라 벽이 받은 충격량은 공이 받은 충격량과 크기가 같고 방향은 반대입니다. 따라서 벽 안쪽으로 mv(1/√2+1/√6)입니다."
+          ],
+          "formulas": [
+            "u cos30°=v cos45°",
+            "e=u sin30°/(v sin45°)",
+            "J_벽=−Δp_공"
+          ],
+          "commonMistakes": [
+            "각도를 법선과 이루는 각으로 읽음",
+            "충돌 전후의 전체 속력이 같다고 둠",
+            "법선 속도의 방향 전환을 빠뜨림"
+          ],
+          "rubric": [
+            {
+              "criterion": "(1) 법선 속력의 비로 반발계수 계산",
+              "points": 5
+            },
+            {
+              "criterion": "(2) 벽이 받는 충격량 계산",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "6번 · (1) e=1/√3, (2) 벽이 받는 J=+mv(1/√2−1/√6) (벽 안쪽이 +)",
+              "6번 · (1) e=1/√3, (2) 벽이 받는 J=−mv(1/√2+1/√6) (벽 안쪽이 +)",
+              "6번 · (1) e=1/√3, (2) 벽이 받는 J=+mv(1/√2+1/√6) (벽 안쪽이 +)",
+              "6번 · (1) e=√3/2, (2) 벽이 받는 J=+mv(1/√2+1/√6) (벽 안쪽이 +)"
+            ],
+            "correctChoice": 3,
+            "answer": "6번 · (1) e=1/√3, (2) 벽이 받는 J=+mv(1/√2+1/√6) (벽 안쪽이 +)",
+            "acceptableAnswers": [
+              "3",
+              "6번 · (1) e=1/√3, (2) 벽이 받는 J=+mv(1/√2+1/√6) (벽 안쪽이 +)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "벽면과 이루는 각을 기준으로 반발 계수 e와 벽이 받는 충격량 J를 고르세요. 벽면에 수직으로 벽 안쪽을 향하는 방향이 +입니다."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "1/3, +4 N·s",
+              "1/3, −4 N·s",
+              "1/3, +2 N·s",
+              "1/√3, +4 N·s"
+            ],
+            "correctChoice": 1,
+            "answer": "1/3, +4 N·s",
+            "acceptableAnswers": [
+              "1",
+              "1/3, +4 N·s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "질량 1 kg인 공이 속력 2√3 m/s로 매끄러운 고정 벽에 부딪혔습니다. 속도와 벽면이 이루는 각은 충돌 전 60°, 충돌 후 30°입니다. 벽에 수직으로 벽 안쪽을 향하는 방향을 +로 할 때, 반발 계수와 벽이 받는 충격량은 각각 얼마인가요?",
+            "explanation": "벽에 평행한 속력은 2√3 cos60°=√3 m/s로 일정합니다. 수직 속도는 충돌 전 +2√3 sin60°=+3 m/s, 충돌 후 −√3 tan30°=−1 m/s입니다. 반발 계수는 1/3이며 공의 운동량 변화는 −4 N·s입니다. 벽이 받는 충격량은 그 반대인 +4 N·s입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              78,
+              1093,
+              745,
+              610
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "corrected",
+          "sourceText": "주간테스트 원본 6번",
+          "sourceNote": "원본 문제지 2쪽의 200 dpi 이미지입니다.",
+          "correctionNote": "45°와 30°는 벽면과 이루는 각입니다. 마찰이 없는 조건에 맞춰 반사 후 속력과 벽이 받는 충격량을 다시 계산했습니다."
+        },
+        {
+          "no": 7,
+          "maxPoints": 10,
+          "unit": "일차원 충돌",
+          "topic": "정지한 탄소와 충돌한 중성자의 속도",
+          "difficulty": "중",
+          "answer": "중성자의 최종 속도는 −11v/13입니다. 왼쪽으로 속력 11v/13으로 움직입니다.",
+          "explanation": [
+            "오른쪽을 양으로 정합니다. 충돌 후 중성자의 속도를 u, 탄소의 속도를 U라 둡니다. 탄소는 처음에 정지해 있습니다.",
+            "운동량 보존식 mv=mu+12mU를 m으로 나누면 u+12U=v입니다. 완전 탄성 충돌이므로 U−u=v입니다.",
+            "두 식을 더하면 13U=2v입니다. U=2v/13을 u=U−v에 대입하면 u=−11v/13입니다. 음의 부호는 중성자가 왼쪽으로 되돌아간다는 뜻입니다."
+          ],
+          "formulas": [
+            "u+12U=v",
+            "U−u=v"
+          ],
+          "commonMistakes": [
+            "중성자 대신 탄소의 속도를 답함",
+            "반대 방향으로 되튄 중성자의 부호를 생략함"
+          ],
+          "rubric": [
+            {
+              "criterion": "충돌 후 중성자의 부호 있는 속도",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "7번 · 중성자의 최종 속도 −11v/13 (오른쪽이 +)",
+              "7번 · 중성자의 최종 속도 +11v/13 (오른쪽이 +)",
+              "7번 · 중성자의 최종 속도 +2v/13 (오른쪽이 +)",
+              "7번 · 중성자의 최종 속도 −2v/13 (오른쪽이 +)"
+            ],
+            "correctChoice": 1,
+            "answer": "7번 · 중성자의 최종 속도 −11v/13 (오른쪽이 +)",
+            "acceptableAnswers": [
+              "1",
+              "7번 · 중성자의 최종 속도 −11v/13 (오른쪽이 +)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "오른쪽을 +로 할 때, 정지한 탄소와 정면으로 완전 탄성 충돌한 중성자의 최종 속도를 고르세요."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "+4 m/s",
+              "+2 m/s",
+              "−4 m/s",
+              "−8 m/s"
+            ],
+            "correctChoice": 3,
+            "answer": "−4 m/s",
+            "acceptableAnswers": [
+              "3",
+              "−4 m/s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "질량 m인 구슬 A가 오른쪽으로 8 m/s로 움직이다가 정지해 있던 질량 3m인 구슬 B와 정면으로 완전 탄성 충돌했습니다. 오른쪽을 +로 할 때, 충돌 직후 A의 속도는 얼마인가요?",
+            "explanation": "정지한 B와 충돌한 뒤 A의 속도는 (m−3m)/(m+3m)×8 m/s=−4 m/s입니다. 음의 부호는 A가 왼쪽으로 되돌아감을 뜻합니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              831,
+              259,
+              750,
+              783
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "주간테스트 원본 7번",
+          "sourceNote": "원본 문제지 2쪽의 200 dpi 이미지입니다."
+        },
+        {
+          "no": 8,
+          "maxPoints": 10,
+          "unit": "일차원 충돌",
+          "topic": "마주 오는 탄소와의 완전 탄성 충돌",
+          "difficulty": "상",
+          "answer": "탄소의 최종 속도는 −9v/13입니다. 왼쪽으로 속력 9v/13으로 움직입니다.",
+          "explanation": [
+            "오른쪽을 양으로 두면 충돌 전 중성자는 +v, 탄소는 −v입니다. 따라서 전체 운동량은 mv+12m(−v)=−11mv입니다.",
+            "충돌 후 중성자의 속도를 u, 탄소의 속도를 U라 두면 운동량 보존식은 u+12U=−11v입니다.",
+            "처음에 서로 다가오는 상대 속력은 v−(−v)=2v입니다. 완전 탄성 충돌 후 멀어지는 상대 속력도 같으므로 U−u=2v입니다.",
+            "두 식을 더하면 13U=−9v입니다. 탄소의 최종 속도는 U=−9v/13이고 중성자는 u=−35v/13입니다.",
+            "검산하면 두 물체의 운동 에너지를 더한 값은 충돌 후에도 (mv²/2)×(35²+12×9²)/13²=13mv²/2로 처음과 같습니다."
+          ],
+          "formulas": [
+            "u+12U=−11v",
+            "U−u=v−(−v)=2v",
+            "U=−9v/13"
+          ],
+          "commonMistakes": [
+            "탄소가 정지한 7번의 접근 상대 속력을 그대로 씀",
+            "탄소의 초기 운동량 부호를 빠뜨림",
+            "중성자와 탄소의 최종 속도를 바꿔 씀"
+          ],
+          "rubric": [
+            {
+              "criterion": "초기 속도가 −v인 탄소의 충돌 직후 속도",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "inputMode": "choice",
+            "choices": [
+              "8번 · 탄소의 최종 속도 +2v/13 (오른쪽이 +)",
+              "8번 · 탄소의 최종 속도 −9v/13 (오른쪽이 +)",
+              "8번 · 탄소의 최종 속도 +9v/13 (오른쪽이 +)",
+              "8번 · 탄소의 최종 속도 −11v/13 (오른쪽이 +)"
+            ],
+            "correctChoice": 2,
+            "answer": "8번 · 탄소의 최종 속도 −9v/13 (오른쪽이 +)",
+            "acceptableAnswers": [
+              "2",
+              "8번 · 탄소의 최종 속도 −9v/13 (오른쪽이 +)"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "중성자의 초기 속도가 +v, 탄소의 초기 속도가 −v일 때 탄소의 최종 속도를 고르세요. 오른쪽이 +입니다."
+          },
+          "similarProblem": {
+            "inputMode": "choice",
+            "choices": [
+              "−3 m/s",
+              "+4 m/s",
+              "+5 m/s",
+              "+3 m/s"
+            ],
+            "correctChoice": 4,
+            "answer": "+3 m/s",
+            "acceptableAnswers": [
+              "4",
+              "+3 m/s"
+            ],
+            "displayMode": "choice-card",
+            "prompt": "직선 위에서 질량 m인 수레 A가 +8 m/s, 질량 3m인 수레 B가 −2 m/s로 서로 다가와 완전 탄성 충돌했습니다. 오른쪽을 +로 할 때, 충돌 직후 B의 속도는 얼마인가요?",
+            "explanation": "충돌 후 A와 B의 속도를 각각 u, w라 하면 운동량 보존으로 u+3w=8+3×(−2)=2입니다. 서로 멀어지는 상대 속력은 충돌 전 접근 속력과 같으므로 w−u=8−(−2)=10입니다. 두 식을 더하면 4w=12이므로 B의 최종 속도는 +3 m/s입니다.",
+            "provenance": "첨부 원문과 별개로 새로 작성한 4지 객관식 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 5,
+            "crop": [
+              0,
+              0,
+              750,
+              798
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "corrected",
+          "sourceText": "주간테스트 원본 8번",
+          "sourceNote": "원본 문제지 2쪽의 200 dpi 이미지입니다. 공통 지문과 해당 문항을 원본 크기로 연결했습니다.",
+          "correctionNote": "이 문항에서는 공통 그림의 정지 조건을 탄소의 초기 속도 −v로 바꿉니다. 바뀐 조건에 맞춰 상대 속력과 탄소의 최종 속도를 교정했습니다."
+        }
+      ]
     },
     {
       "examId": "physics2-basic-r05",
@@ -31642,5 +32368,5 @@ window.YP_CATALOG = {
       "advancedObjectiveQuestions": "물리1심화·물리2심화 총괄 1~25: 학생 선택번호 1~5"
     }
   },
-  "featureVersion": "3.7.18-physics2-advanced-r07"
+  "featureVersion": "3.7.19-physics2-basic-r04"
 };

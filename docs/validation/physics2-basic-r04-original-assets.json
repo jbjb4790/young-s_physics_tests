@@ -1,0 +1,362 @@
+{
+  "questionPdf": {
+    "size": 152658,
+    "sha256": "feb3bd7e3a58c58650d5642cd8e0b8df4230df567c9a66b496b7df38da789231",
+    "pages": 2
+  },
+  "solutionHwp": {
+    "size": 237056,
+    "sha256": "42f11e79ad05248c9decbb2be287b00363fdc6b57def4c1bbd038a510b864c86",
+    "equations": 69
+  },
+  "renderDpi": 200,
+  "coordinateSystem": "PNG pixels, top-left origin, crop=[x,y,width,height]",
+  "pages": {
+    "assets/pages/physics2/r04-original-p1.png": {
+      "width": 1653,
+      "height": 2337,
+      "sha256": "d9bb56fa3d671e77cc6782bce6080d1c3ef358d35ae7f404259aeed2ae3444be",
+      "kind": "original-page-render",
+      "sourcePage": 1
+    },
+    "assets/pages/physics2/r04-original-p2.png": {
+      "width": 1653,
+      "height": 2337,
+      "sha256": "15cf6bf2e8cfb26fa866b0098f07974a3eb10e05539c3b20a39172f0783037b2",
+      "kind": "original-page-render",
+      "sourcePage": 2
+    },
+    "assets/pages/physics2/r04-q03-original-composite.png": {
+      "width": 750,
+      "height": 891,
+      "sha256": "1ca21e2e66edcf7c09c5679f11a125a194021a5511115107a8c967cd28fe7f84",
+      "kind": "original-crop-composite"
+    },
+    "assets/pages/physics2/r04-q04-original-composite.png": {
+      "width": 750,
+      "height": 929,
+      "sha256": "9e9306ad834d92de99e4bd3e54a9e02ea9f3a44e3abc1c70469e1e39ec193b38",
+      "kind": "original-crop-composite"
+    },
+    "assets/pages/physics2/r04-q08-original-composite.png": {
+      "width": 750,
+      "height": 798,
+      "sha256": "30b278f23dcdfffd141396b16dbf00493e6af9e572aa511ea36585f86b4587d8",
+      "kind": "original-crop-composite"
+    }
+  },
+  "crops": {
+    "1": {
+      "page": 1,
+      "crop": [
+        78,
+        261,
+        745,
+        804
+      ],
+      "sourceRectPt": [
+        28.08,
+        93.96,
+        296.28,
+        383.4
+      ],
+      "pixel_sha256": "d42357048f1e7d25c88558ad65d108d943e56500f51e4560899452daa9257ee4",
+      "sourcePdfPage": 1
+    },
+    "2": {
+      "page": 1,
+      "crop": [
+        831,
+        259,
+        750,
+        899
+      ],
+      "sourceRectPt": [
+        299.16,
+        93.24,
+        569.16,
+        416.88
+      ],
+      "pixel_sha256": "b473a6ddbb715d7b9fdbc25d020ec77bc09183a95df7dd5911ada7011ee7efda",
+      "sourcePdfPage": 1
+    },
+    "3": {
+      "page": 3,
+      "crop": [
+        0,
+        0,
+        750,
+        891
+      ],
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          267.12
+        ],
+        [
+          299.16,
+          425.16,
+          569.16,
+          566.28
+        ]
+      ],
+      "pixel_sha256": "5ea526d2d7d3347eff8fbdc1bc3c65823f4ca3f6afe6a572d130f750eea6e7a1",
+      "sourcePdfPage": 1
+    },
+    "4": {
+      "page": 4,
+      "crop": [
+        0,
+        0,
+        750,
+        929
+      ],
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          267.12
+        ],
+        [
+          299.16,
+          574.2,
+          569.16,
+          729.0
+        ]
+      ],
+      "pixel_sha256": "41a355e4d5e4376ee2c985bdbd71215c39e7fd50de401042cca205fab3e0d2b3",
+      "sourcePdfPage": 1
+    },
+    "5": {
+      "page": 2,
+      "crop": [
+        78,
+        262,
+        745,
+        444
+      ],
+      "sourceRectPt": [
+        28.08,
+        94.32,
+        296.28,
+        254.16
+      ],
+      "pixel_sha256": "a3e1c02b80581fa0553cbab98f5b82bff2c76e19858174ec0557a2ff273c69b4",
+      "sourcePdfPage": 2
+    },
+    "6": {
+      "page": 2,
+      "crop": [
+        78,
+        1093,
+        745,
+        610
+      ],
+      "sourceRectPt": [
+        28.08,
+        393.48,
+        296.28,
+        613.08
+      ],
+      "pixel_sha256": "569c8303cfa5cac60c3c87cb9f0e7f1a14d94aabfb526e4978496e2f20a1fdbf",
+      "sourcePdfPage": 2
+    },
+    "7": {
+      "page": 2,
+      "crop": [
+        831,
+        259,
+        750,
+        783
+      ],
+      "sourceRectPt": [
+        299.16,
+        93.24,
+        569.16,
+        375.12
+      ],
+      "pixel_sha256": "09110610f563be657d796e1cd5ea59f89e2854e3ef0a6ff97b553c2a0b56361a",
+      "sourcePdfPage": 2
+    },
+    "8": {
+      "page": 5,
+      "crop": [
+        0,
+        0,
+        750,
+        798
+      ],
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          330.84
+        ],
+        [
+          299.16,
+          483.48,
+          569.16,
+          527.4
+        ]
+      ],
+      "pixel_sha256": "c22a24cc38951189cdd066e97acce3f3d09a17c0decd53500bc5dc3609b0bced",
+      "sourcePdfPage": 2
+    }
+  },
+  "composites": {
+    "assets/pages/physics2/r04-q03-original-composite.png": {
+      "parts": [
+        {
+          "sourcePage": 1,
+          "sourceCrop": [
+            831,
+            259,
+            750,
+            483
+          ],
+          "destination": [
+            0,
+            0,
+            750,
+            483
+          ]
+        },
+        {
+          "sourcePage": 1,
+          "sourceCrop": [
+            831,
+            1181,
+            750,
+            392
+          ],
+          "destination": [
+            0,
+            499,
+            750,
+            392
+          ]
+        }
+      ],
+      "gap": 16,
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          267.12
+        ],
+        [
+          299.16,
+          425.16,
+          569.16,
+          566.28
+        ]
+      ],
+      "sourcePdfPage": 1
+    },
+    "assets/pages/physics2/r04-q04-original-composite.png": {
+      "parts": [
+        {
+          "sourcePage": 1,
+          "sourceCrop": [
+            831,
+            259,
+            750,
+            483
+          ],
+          "destination": [
+            0,
+            0,
+            750,
+            483
+          ]
+        },
+        {
+          "sourcePage": 1,
+          "sourceCrop": [
+            831,
+            1595,
+            750,
+            430
+          ],
+          "destination": [
+            0,
+            499,
+            750,
+            430
+          ]
+        }
+      ],
+      "gap": 16,
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          267.12
+        ],
+        [
+          299.16,
+          574.2,
+          569.16,
+          729.0
+        ]
+      ],
+      "sourcePdfPage": 1
+    },
+    "assets/pages/physics2/r04-q08-original-composite.png": {
+      "parts": [
+        {
+          "sourcePage": 2,
+          "sourceCrop": [
+            831,
+            259,
+            750,
+            660
+          ],
+          "destination": [
+            0,
+            0,
+            750,
+            660
+          ]
+        },
+        {
+          "sourcePage": 2,
+          "sourceCrop": [
+            831,
+            1343,
+            750,
+            122
+          ],
+          "destination": [
+            0,
+            676,
+            750,
+            122
+          ]
+        }
+      ],
+      "gap": 16,
+      "sourceRectsPt": [
+        [
+          299.16,
+          93.24,
+          569.16,
+          330.84
+        ],
+        [
+          299.16,
+          483.48,
+          569.16,
+          527.4
+        ]
+      ],
+      "sourcePdfPage": 2
+    }
+  }
+}

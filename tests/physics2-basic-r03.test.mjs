@@ -1,10 +1,11 @@
+import {release, beforeBasicR04} from './fixtures/current-release.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
-import zlib from 'node:zlib';
+import {png, pixelCrop} from './fixtures/png-assets.mjs';
 import {fileURLToPath} from 'node:url';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -24,35 +25,6 @@ const context={window:{YP_CATALOG:catalog,YP_CONFIG:{}},console,URL,TextEncoder,
 vm.createContext(context);vm.runInContext(read('site/assets/core.js'),context);const YP=context.window.YP;
 const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 
-// Decode the actual PNG pixels using Node's built-ins; no browser, service or student data.
-function decodePNG(file){
- const b=bytes(file);assert.deepEqual(b.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));
- let width,height,depth,type,interlace,palette;const idat=[];
- for(let off=8;off<b.length;){const length=b.readUInt32BE(off),kind=b.toString('ascii',off+4,off+8),data=b.subarray(off+8,off+8+length);
-  if(kind==='IHDR'){width=data.readUInt32BE(0);height=data.readUInt32BE(4);depth=data[8];type=data[9];interlace=data[12];}
-  if(kind==='PLTE')palette=data;if(kind==='IDAT')idat.push(data);off+=12+length;
- }
- assert.equal(depth,8,'rendered assets must retain 8-bit pixels');assert.equal(interlace,0);
- const channels={0:1,2:3,3:1,4:2,6:4}[type];assert.ok(channels,'supported PNG color type');
- const raw=zlib.inflateSync(Buffer.concat(idat)),stride=width*channels,decoded=Buffer.alloc(stride*height),rgb=Buffer.alloc(width*height*3);
- assert.equal(raw.length,(stride+1)*height);
- const paeth=(a,b,c)=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;};
- for(let y=0;y<height;y++){const filter=raw[y*(stride+1)];assert.ok(filter<=4);
-  for(let x=0;x<stride;x++){const index=y*stride+x,a=x>=channels?decoded[index-channels]:0,up=y?decoded[index-stride]:0,upperLeft=y&&x>=channels?decoded[index-stride-channels]:0;
-   const adjustment=filter===0?0:filter===1?a:filter===2?up:filter===3?Math.floor((a+up)/2):paeth(a,up,upperLeft);
-   decoded[index]=(raw[y*(stride+1)+1+x]+adjustment)&255;
-  }
-  for(let x=0;x<width;x++){const src=y*stride+x*channels,dst=(y*width+x)*3;
-   if(type===2||type===6){decoded.copy(rgb,dst,src,src+3);}else if(type===3){assert.ok(palette);palette.copy(rgb,dst,decoded[src]*3,decoded[src]*3+3);}else{rgb[dst]=rgb[dst+1]=rgb[dst+2]=decoded[src];}
-   if(type===4||type===6)assert.equal(decoded[src+channels-1],255,'source crops must be opaque');
-  }
- }
- return {width,height,rgb};
-}
-const pngCache=new Map();
-function png(relative){if(!pngCache.has(relative))pngCache.set(relative,decodePNG('site/'+relative));return pngCache.get(relative);}
-function pixelCrop(img,[x,y,w,h]){assert.ok([x,y,w,h].every(Number.isInteger));assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=img.width&&y+h<=img.height);const out=Buffer.alloc(w*h*3);for(let row=0;row<h;row++)img.rgb.copy(out,row*w*3,((y+row)*img.width+x)*3,((y+row)*img.width+x+w)*3);return out;}
-
 test('기존 물리2 3회 ID를 활성화: 원문8문항·20/10/10/10/10/10/10/20점·100점',()=>{
  assert.ok(exam);assert.equal(catalog.exams.filter(e=>e.examId===ID).length,1);
  assert.equal(exam.courseId,'physics2-basic');assert.equal(exam.round,3);assert.equal(exam.status,'ready');assert.equal(exam.assessmentType,'weekly');assert.equal(exam.section,'mechanics');
@@ -61,14 +33,14 @@ test('기존 물리2 3회 ID를 활성화: 원문8문항·20/10/10/10/10/10/10/2
 });
 test('v3.7.15의 나머지46시험·기존 문항JSON31개·학생링크/서버/운영설정20개 보존',()=>{
  assert.equal(Object.keys(baseline.examHashes).length,47);let unchanged=0;
- for(const [id,expected] of Object.entries(baseline.examHashes)){if(id===ID)continue;const old=deep(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(x=>x!=='physics2-advanced-r07');assert.equal(objectHash(old),expected,id);unchanged++;}assert.equal(unchanged,46);
+ for(const [id,expected] of Object.entries(baseline.examHashes)){if(id===ID)continue;const old=deep(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(x=>x!=='physics2-advanced-r07');assert.equal(objectHash(beforeBasicR04(old)),expected,id);unchanged++;}assert.equal(unchanged,46);
  assert.equal(Object.keys(baseline.existingBankHashes).length,31);
  for(const [f,expected] of Object.entries(baseline.existingBankHashes))assert.equal(hash(f),expected,f);
  for(const [f,expected] of Object.entries(baseline.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),expected,f);
  assert.deepEqual(catalog.courses,baseline.courses);const previousPolicy=deep(catalog.operatingPolicy);previousPolicy.weeklyRounds['physics2-advanced']=previousPolicy.weeklyRounds['physics2-advanced'].filter(r=>r!==7);assert.deepEqual(previousPolicy,baseline.operatingPolicy);
 });
-test('49시험(보관1)·준비33시험·333문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
- assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,33);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,333);
+test('49시험(보관1)·준비34시험·341문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
+ assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  const total=YP.getExam('physics2-basic-total-mechanics');assert.ok(total.historyExamIds.includes(ID));assert.equal(total.historyExamIds.length,8);
 });
 test('문제·해설 PDF는 첨부본과 SHA256 및 바이트수가 완전히 동일',()=>{
@@ -96,10 +68,10 @@ test('5·7번 공통지문과 개별문항의 모든 픽셀은 원본에서 무�
   assert.ok(Math.abs(question[1]-([0,675,527][sourcePage]*200/72))<12);
  }
 });
-test('독립 문항 JSON·catalog.js/json 일치 및 v3.7.18 카탈로그 캐시 갱신',()=>{
+test('독립 문항 JSON·catalog.js/json 일치 및 최신 카탈로그 캐시 갱신',()=>{
  assert.deepEqual(JSON.parse(read('site/assets/data/questions/physics2-basic-r03.json')),exam);
  const ctx={window:{}};vm.createContext(ctx);vm.runInContext(read('site/assets/data/catalog.js'),ctx);assert.deepEqual(deep(ctx.window.YP_CATALOG),catalog);
- assert.equal(JSON.parse(read('package.json')).version,'3.7.18');assert.equal(catalog.featureVersion,'3.7.18-physics2-advanced-r07');for(const p of ['index.html','report.html','portal.html'])assert.match(read('site/'+p),/catalog\.js\?v=3\.7\.18-r07/);
+ assert.equal(JSON.parse(read('package.json')).version,release.version);assert.equal(catalog.featureVersion,release.featureVersion);for(const p of ['index.html','report.html','portal.html'])assert.match(read('site/'+p),release.catalogPattern);
 });
 test('교사 만점/0점/P1/소수부분점수/공란과 초과점수 거절; 보너스 자동가산 없음',()=>{
  assert.equal(YP.calculateResult(exam,Array(8).fill('1')).score,100);assert.equal(YP.calculateResult(exam,Array(8).fill('0')).score,0);

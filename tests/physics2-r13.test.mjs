@@ -1,3 +1,4 @@
+import {release} from './fixtures/current-release.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,8 +26,8 @@ test('물리2 일반 13회 기존 placeholder만 ready 활성화 (7문항, 100�
  assert.deepEqual(exam.questions.map(x=>x.maxPoints),arr);
  assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,49);
  assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,49);
- assert.equal(catalog.exams.filter(e=>e.status==='ready').length,33);
- assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,333);
+ assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
+ assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
 });
 
 test('기존 11·12회, 심화2·3회, 물리1 6회 4번과 총괄 연결 보존',()=>{
@@ -144,9 +145,9 @@ test('독립 문항 JSON, catalog.json, catalog.js 객체 일치',()=>{
 });
 
 test('v3.7.4 클라이언트 캐시 무효화, 기존 API 및 보안 설정 존재',()=>{
- assert.equal(JSON.parse(read('package.json')).version,'3.7.18');
- assert.equal(catalog.featureVersion,'3.7.18-physics2-advanced-r07');
- for(const f of ['index.html','report.html','portal.html'])assert.match(read('site/'+f),/assets\/data\/catalog\.js\?v=3\.7\.18-r07/);
+ assert.equal(JSON.parse(read('package.json')).version,release.version);
+ assert.equal(catalog.featureVersion,release.featureVersion);
+ for(const f of ['index.html','report.html','portal.html'])assert.match(read('site/'+f),release.catalogPattern);
  for(const name of ['.github/workflows/pages.yml','apps-script/Code.gs','apps-script/appsscript.json','cloudflare-worker/index.mjs','site/assets/runtime-config.js','site/assets/share-config.js'])assert.ok(exists(name));
  assert.match(read('apps-script/Code.gs'),/function syncCatalog_\(/);
  assert.match(read('apps-script/Code.gs'),/function getStudentPortal_\(/);
