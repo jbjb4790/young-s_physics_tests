@@ -2,6 +2,145 @@
  class YPAPIError extends Error{
   constructor(message,code,data){super(message||"서버 요청 실패");this.name="YPAPIError";this.code=code||"SERVER_ERROR";this.data=data||null}
  }
+ function throwApiError_(code,message){throw new YPAPIError(message,code)}
+// v3.8.0. 세부 점수는 채점 결과의 근거이며 별도로 총점에 더하지 않는다.
+function checkedSubScores_(input,previous,questions,scoring) {
+  const supplied=input.subScores!==undefined;
+  const values=supplied?input.subScores:previous&&previous.examId===input.examId?previous.subScores:undefined;
+  const out={};
+  if(values===undefined)return out;
+  if(!values||Object.prototype.toString.call(values)!=="[object Object]"){
+    if(!supplied)return out;
+    throwApiError_("SUB_SCORES_INVALID","세부 점수는 문항 번호별 배열로 입력하세요.");
+  }
+  const keys=Object.keys(values);
+  if(supplied&&keys.length>questions.length)throwApiError_("SUB_SCORES_INVALID","세부 점수의 문항 수가 올바르지 않습니다.");
+  for(const no of keys){
+    const index=questions.findIndex(q=>String(q.QuestionNo)===no),entry=scoring[index],parts=values[no];
+    const rubric=index>=0?YP.safeJSON(questions[index].RubricJSON,null):null;
+    let valid=/^[1-9]\d*$/.test(no)&&entry&&Number.isFinite(entry.score)&&Array.isArray(rubric)&&rubric.length>0&&
+      Array.isArray(parts)&&parts.length===rubric.length;
+    let earned=0,possible=0;
+    if(valid)for(let i=0;i<parts.length;i++){
+      const limit=Number(rubric[i]&&rubric[i].points),value=parts[i];
+      if(!Number.isFinite(limit)||limit<0||!Number.isFinite(value)||value<0||value>limit){valid=false;break;}
+      earned+=value;possible+=limit;
+    }
+    if(valid&&Math.abs(possible-entry.maxPoints)<1e-8&&Math.abs(earned-entry.score)<1e-8)out[no]=parts.slice();
+    else if(supplied)throwApiError_("SUB_SCORES_INVALID","세부 점수의 문항 번호, 채점 기준별 배점과 실제 점수 합계를 확인하세요.");
+    // 구버전 화면에서 수정하면 여전히 유효한 문항별 세부 점수만 보존한다.
+  }
+  return out;
+}
+
+function validatePractice_(body) {
+  if(typeof body.token!=="string"||!body.token||body.token.length>256||typeof body.fp!=="string"||!body.fp||body.fp.length>256||
+     typeof body.reportToken!=="string"||!body.reportToken||body.reportToken.length>256||
+     typeof body.attemptId!=="string"||!/^[A-Za-z0-9_.:-]{1,128}$/.test(body.attemptId)||
+     !Number.isSafeInteger(body.questionNo)||body.questionNo<1||!["original","similar"].includes(body.kind)||
+     !Number.isInteger(body.choice)||body.choice<1||body.choice>5)
+    throwApiError_("PRACTICE_INVALID","학습 링크와 문항 번호, 제출 유형, 선택한 보기를 확인하세요.");
+}
+
+function existingPractice_(body,attempts) {
+  const own=attempts.filter(a=>a.reportToken===body.reportToken);
+  const prior=own.find(a=>a.attemptId===body.attemptId);
+  if(prior){
+    if(prior.questionNo!==body.questionNo||prior.kind!==body.kind||prior.choice!==body.choice)
+      throwApiError_("ATTEMPT_ID_CONFLICT","같은 제출 번호에 다른 응답이 있습니다. 다시 제출하세요.");
+    return prior;
+  }
+  const now=Date.now();
+  if(own.filter(a=>now-Date.parse(a.at)<60000).length>=30||own.filter(a=>now-Date.parse(a.at)<86400000).length>=500)
+    throwApiError_("PRACTICE_RATE_LIMIT","이 성적표의 제출 횟수가 많습니다. 잠시 후 다시 시도하세요.");
+  return null;
+}
+
+function newPractice_(body,record,questions) {
+  const matching=questions.filter(q=>Number(q.QuestionNo)===body.questionNo);
+  if(record.recordVariantConflict||matching.length!==1||record.scoring&&record.scoring.length&&record.scoring.length!==questions.length)
+    throwApiError_("PRACTICE_QUESTION_INVALID","이 성적표에서 해당 문항을 확인할 수 없습니다.");
+  const item=matching[0],key=body.kind==="original"?"OriginalRetryJSON":"SimilarProblemJSON";
+  const raw=YP.safeJSON(item[key],null),choices=raw&&raw.choices;
+  const correctChoice=Number(raw&&(raw.correctChoice||raw.answerIndex));
+  if(!Array.isArray(choices)||![4,5].includes(choices.length)||choices.some(x=>x==null||!String(x).trim())||
+     new Set(choices.map(x=>String(x).trim().toLowerCase().replace(/\s+/g," "))).size!==choices.length||
+     !Number.isInteger(correctChoice)||correctChoice<1||correctChoice>choices.length)
+    throwApiError_("PRACTICE_UNAVAILABLE","검수된 객관식 보기를 확인할 수 없습니다.");
+  if(body.choice>choices.length)throwApiError_("PRACTICE_INVALID","문항에 있는 보기만 선택하세요.");
+  return {reportToken:body.reportToken,questionNo:body.questionNo,kind:body.kind,choice:body.choice,correct:body.choice===correctChoice,
+    at:new Date().toISOString(),attemptId:body.attemptId};
+}
+
+function checkedMonth_(body,courseExists) {
+  const courseId=body.courseId===undefined?"":body.courseId;
+  if(typeof body.month!=="string"||!/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(body.month)||
+     typeof courseId!=="string"||courseId.length>100||(courseId&&courseId!=="all"&&!courseExists(courseId))||
+     typeof body.comment!=="string"||body.comment.length>4000||typeof body.published!=="boolean")
+    throwApiError_("MONTH_INVALID","월과 과목, 공개 여부, 코멘트 길이(최대 4,000자)를 확인하세요.");
+  return {month:body.month,courseId:courseId,comment:body.comment,published:body.published,updatedAt:new Date().toISOString()};
+}
+
+// 현재 배정된 반의 합집합에서 같은 시험·같은 판본의 학생별 최신 기록만 집계한다.
+function learningClassStats_(studentId,reports,all,activeIds,classIds,members) {
+  const assigned=new Set(members.filter(m=>m.studentId===studentId&&classIds.has(m.classId)).map(m=>m.classId));
+  if(!assigned.size)return {};
+  const ids=new Set(members.filter(m=>assigned.has(m.classId)&&activeIds.has(m.studentId)).map(m=>m.studentId));
+  if(ids.size<3)return {};
+  const key=r=>JSON.stringify([r.examId,r.recordVariant||""]);
+  const groups=new Map(reports.filter(r=>!r.recordVariantConflict).map(r=>[key(r),new Map()]));
+  for(const r of all){
+    const group=groups.get(key(r));
+    if(!group||r.recordVariantConflict||!ids.has(r.studentId)||!Number.isFinite(r.score)||!(r.maxScore>0))continue;
+    const pct=100*r.score/r.maxScore;
+    if(!Number.isFinite(pct)||pct<0||pct>100+1e-8)continue;
+    const date=String(r.updatedAt||r.createdAt||""),last=group.get(r.studentId);
+    if(!last||date>=last.date)group.set(r.studentId,{date:date,pct:pct});
+  }
+  const result={};
+  for(const r of reports){
+    const group=groups.get(key(r));
+    if(!r.recordVariantConflict&&group&&group.has(studentId)&&group.size>=3)
+      result[r.token]={averagePercent:Array.from(group.values()).reduce((sum,x)=>sum+x.pct,0)/group.size,count:group.size};
+  }
+  return result;
+}
+
+function learningOverride_(row) {
+  return {ExamId:row.ExamId,QuestionNo:Number(row.QuestionNo),AnswerJSON:row.AnswerJSON||"",
+    OriginalRetryJSON:row.OriginalRetryJSON||"",SimilarProblemJSON:row.SimilarProblemJSON||""};
+}
+
+function learningReports_(reports,teacher) {
+  return reports.map(report=>{
+    const row=Object.assign({},report);
+    if(!teacher){delete row.importSource;delete row.teacherMemo;}
+    return row;
+  }).sort((a,b)=>String(b.updatedAt||b.createdAt).localeCompare(String(a.updatedAt||a.createdAt)));
+}
+
+
+// 수업 자료 생성용 응답에는 교사용 메모, 원본 파일 정보, 학생 링크 지문을 담지 않는다.
+function classLearningRows_(profiles,reports,attempts) {
+  const buckets=new Map(),byToken=new Map();
+  for(const p of profiles){
+    if(!p.studentId||buckets.has(p.studentId))continue;
+    const student={studentId:p.studentId,school:p.school,name:p.name};
+    buckets.set(p.studentId,{student:student,reports:[],attempts:[]});
+  }
+  for(const r of learningReports_(reports,false)){
+    const bucket=buckets.get(r.studentId);
+    if(!bucket||!r.token)continue;
+    delete r.fingerprint;
+    bucket.reports.push(r);byToken.set(r.token,bucket);
+  }
+  for(const a of attempts){
+    const bucket=byToken.get(a.reportToken);
+    if(bucket)bucket.attempts.push(a);
+  }
+  return Array.from(buckets.values());
+}
+
  class WeeklyAPI{
   constructor(){
    this.apiUrl="";this.demo=true;this.lastBootstrap=null;this.serverInstanceId="";
@@ -249,6 +388,10 @@
    return this._bridgeRequest(action,body);
   }
   async getReport(token,fp){return this.request("getReport",{token,fp})}
+  getClassLearning(classId){return this.request("getClassLearning",{classId},{auth:true})}
+  getLearningData(params={}){return this.request("getLearningData",params,{auth:params.token===undefined&&params.fp===undefined})}
+  saveMonth(params){return this.request("saveMonth",params,{auth:true})}
+  savePractice(params){return this.request("savePractice",params)}
   getStudentPortal(token,fp){return this.request("getStudentPortal",{token,fp})}
   getStudentExamDetail(token,fp,reportToken){return this.request("getStudentExamDetail",{token,fp,reportToken})}
   bootstrap(){return this.request("bootstrap").then(d=>(this.lastBootstrap=d,d))}
@@ -291,9 +434,15 @@
     if(YP.getExam(examId)?.recordOnly)throw new YPAPIError("보관된 기존 기록에서는 정답을 초기화할 수 없습니다.","ARCHIVED_QUESTION_EDIT_FORBIDDEN");
     await this._ensureRecordVariantServer(examId);return this.request("clearQuestionAnswerOverrides",{examId:String(examId||""),questionNos:Array.isArray(questionNos)?questionNos:[],...(YP.hasRecordVariants(YP.getExam(examId))?{expectedQuestionCount:YP.getExam(examId).questions.length}:{})},{auth:true});
   }
-  async saveReport(record){this._validateVariantRecordWrite(record);await this._ensureRecordVariantServer(record.examId);return this.request("saveReport",{record},{auth:true})}
+  async _ensureLearningServer(records){
+    if(this.demo||!records.some(r=>r?.subScores!==undefined))return;
+    const boot=await this.bootstrap();
+    if(!boot.learningVersion)throw new YPAPIError("세부 점수를 보존하려면 Apps Script를 v3.8.0 이상으로 업데이트하세요. 성적은 변경하지 않았습니다.","LEARNING_SERVER_UPDATE_REQUIRED");
+  }
+  async saveReport(record){this._validateVariantRecordWrite(record);await this._ensureLearningServer([record]);await this._ensureRecordVariantServer(record.examId);return this.request("saveReport",{record},{auth:true})}
   async saveBatch(records){
     for(const record of records||[])this._validateVariantRecordWrite(record);
+    await this._ensureLearningServer(records||[]);
     for(const examId of new Set((records||[]).map(r=>r.examId)))await this._ensureRecordVariantServer(examId);
     return this.request("saveBatch",{records},{auth:true});
   }
@@ -326,7 +475,7 @@
   _demoQuestionRows(examId,record=null){
     const exam=record?YP.getExamForRecord(record):YP.getExam(examId);if(!exam)return [];
     const sourceId=exam.resolvedExamId||exam.examId,overrides=this._variantDemoOverrides()[sourceId]||{};
-    return (exam.questions||[]).map(q=>{const o=overrides[String(q.no)]||null,merged=o?{...YP.clone(q),...o,originalRetry:o.originalRetry||q.originalRetry,similarProblem:o.similarProblem||q.similarProblem}:YP.clone(q);return this._questionToRow(sourceId,merged,o?.updatedAt||"")})
+    return (exam.questions||[]).map(q=>{const o=overrides[String(q.no)]||null,merged=o?{...YP.clone(q),...o,originalRetry:YP.normalizeChoiceChallenge(o.originalRetry).valid?o.originalRetry:q.originalRetry,similarProblem:YP.normalizeChoiceChallenge(o.similarProblem).valid?o.similarProblem:q.similarProblem}:YP.clone(q);return this._questionToRow(sourceId,merged,o?.updatedAt||"")})
   }
   _loadDemo(){let rows;try{rows=JSON.parse(localStorage.getItem(this._demoKey())||"null")}catch(e){}if(!Array.isArray(rows)){rows=JSON.parse(JSON.stringify(window.YP_DEMO_DATA?.reports||[]));localStorage.setItem(this._demoKey(),JSON.stringify(rows))}return rows}
   _saveDemo(rows){localStorage.setItem(this._demoKey(),JSON.stringify(rows))}
@@ -340,11 +489,96 @@
   async _fp(token,examId,school,name){const data=new TextEncoder().encode([token,examId,school,name,"youngs-demo-v2"].join("|"));if(crypto.subtle){const hash=await crypto.subtle.digest("SHA-256",data);return Array.from(new Uint8Array(hash)).slice(0,12).map(x=>x.toString(16).padStart(2,"0")).join("")}return btoa(String.fromCharCode(...data)).replace(/[^a-z0-9]/gi,"").slice(0,24)}
   _newToken(){return (crypto.randomUUID?crypto.randomUUID():"t-"+Date.now()+"-"+Math.random().toString(36).slice(2)).replace(/-/g,"")}
   _demoStudentKey(record){return [YP.normalizeIdentity(YP.normalizeSchool(record.school)),YP.normalizeIdentity(record.name)].join("|")}
-  _demoStudentProfile(record){const key=this._demoStudentKey(record),slug=Array.from(new TextEncoder().encode(key)).slice(0,16).map(x=>x.toString(16).padStart(2,"0")).join("")||"student";return {studentId:`demo-stu-${slug}`,portalToken:`demo-portal-${slug}`,portalFingerprint:`demo-portal-fp-${slug}`,school:YP.normalizeSchool(record.school),name:String(record.name||""),grade:String(record.grade||""),classNo:String(record.classNo||""),createdAt:record.createdAt||new Date().toISOString(),updatedAt:record.updatedAt||new Date().toISOString()}}
+  _demoStudentProfile(record){
+    const hex=value=>Array.from(new TextEncoder().encode(value)).map(x=>x.toString(16).padStart(2,"0")).join("");
+    const legacy=hex(this._demoStudentKey(record)).slice(0,32)||"student";
+    const studentId=String(record.studentId||"demo-stu-"+legacy);
+    const slug=studentId.startsWith("demo-stu-")?studentId.slice(9):"id-"+hex(studentId);
+    return {studentId,portalToken:"demo-portal-"+slug,portalFingerprint:"demo-portal-fp-"+slug,school:YP.normalizeSchool(record.school),name:String(record.name||""),grade:String(record.grade||""),classNo:String(record.classNo||""),createdAt:record.createdAt||new Date().toISOString(),updatedAt:record.updatedAt||new Date().toISOString()};
+  }
   _demoProfiles(rows){const map=new Map();(rows||[]).forEach(raw=>{const r=this._normalize(raw),p=this._demoStudentProfile(r),entry=map.get(p.studentId)||{...p,records:[]};entry.records.push({...r,studentId:p.studentId});if(String(r.updatedAt||"")>String(entry.updatedAt||""))entry.updatedAt=r.updatedAt;map.set(p.studentId,entry)});return [...map.values()]}
+  _learningList(key){
+    const raw=localStorage.getItem(YP.config.cachePrefix+"demo_learning_v1_"+key);
+    if(!raw)return [];
+    try{const value=JSON.parse(raw);if(Array.isArray(value))return value}catch(e){}
+    throw new YPAPIError("데모 학습 데이터를 읽지 못했습니다. 저장된 내용은 변경하지 않았습니다.","LEARNING_DATA_INVALID");
+  }
+  _saveLearningList(key,values){localStorage.setItem(YP.config.cachePrefix+"demo_learning_v1_"+key,JSON.stringify(values))}
+  _demoPortal(profiles,payload){
+    const profile=profiles.find(p=>p.portalToken===payload.token);
+    if(!profile||profile.portalFingerprint!==payload.fp)throw new YPAPIError("학생 통합 링크를 확인할 수 없습니다.","PORTAL_FINGERPRINT_MISMATCH");
+    return profile;
+  }
+  _demoLearningOverrides(reports){
+    const overrides=[];
+    const changed=this._variantDemoOverrides(),seen=new Set();
+    for(const report of reports){
+      const source=report.resolvedExamId||report.examId;
+      if(report.recordVariantConflict||seen.has(source)||!changed[source])continue;
+      seen.add(source);
+      for(const row of this._demoQuestionRows(report.examId,report)){
+        if(changed[source][String(row.QuestionNo)])overrides.push(learningOverride_(row));
+      }
+    }
+    return overrides;
+  }
+  _demoClassLearning(rows,classId){
+    if(!classId||!this._loadDemoClasses().some(c=>c.classId===classId&&c.active!==false))
+      throw new YPAPIError("활성 반을 선택하세요.","CLASS_NOT_FOUND");
+    const ids=new Set(this._loadDemoClassMembers().filter(m=>m.classId===classId&&m.active!==false).map(m=>m.studentId));
+    const profiles=this._demoProfiles(rows).filter(p=>ids.has(p.studentId));
+    const reports=profiles.flatMap(p=>p.records),attempts=reports.flatMap(r=>this._learningList("attempts_"+r.token));
+    return {ok:true,demo:true,students:classLearningRows_(profiles,reports,attempts),overrides:this._demoLearningOverrides(reports),
+      recordVariantsSupported:true,serverInstanceId:"demo-local"};
+  }
+  _demoLearningData(rows,payload){
+    const profiles=this._demoProfiles(rows),teacher=payload.token===undefined&&payload.fp===undefined;
+    const profile=teacher?profiles.find(p=>p.studentId===payload.studentId):this._demoPortal(profiles,payload);
+    if(!profile)throw new YPAPIError("학생 프로필을 찾을 수 없습니다.","STUDENT_NOT_FOUND");
+    const reports=learningReports_(profile.records,teacher),id=profile.studentId,overrides=this._demoLearningOverrides(reports);
+    const attempts=reports.flatMap(r=>this._learningList("attempts_"+r.token).filter(a=>a.reportToken===r.token));
+    const months=this._learningList("months_"+id).filter(m=>teacher||m.published===true);
+    const activeIds=new Set(profiles.map(p=>p.studentId)),classIds=new Set(this._loadDemoClasses().filter(c=>c.active!==false).map(c=>c.classId));
+    const members=this._loadDemoClassMembers().filter(m=>m.active!==false);
+    const classStats=learningClassStats_(id,reports,profiles.flatMap(p=>p.records),activeIds,classIds,members);
+    return {ok:true,demo:true,reports,attempts,months,overrides,classStats,recordVariantsSupported:true,serverInstanceId:"demo-local"};
+  }
+  _demoSaveMonth(rows,payload){
+    const profile=this._demoProfiles(rows).find(p=>p.studentId===payload.studentId);
+    if(!profile)throw new YPAPIError("학생 프로필을 찾을 수 없습니다.","STUDENT_NOT_FOUND");
+    const month=checkedMonth_(payload,course=>!!YP.getCourse(course)),key="months_"+profile.studentId,months=this._learningList(key);
+    const index=months.findIndex(m=>m.month===month.month&&m.courseId===month.courseId);
+    if(index<0)months.push(month);else months[index]=month;
+    this._saveLearningList(key,months);
+    return {ok:true,demo:true,month};
+  }
+  async _demoSavePractice(rows,payload){
+    validatePractice_(payload);
+    let report;
+    if(payload.token===payload.reportToken){
+      const row=rows.find(r=>r.token===payload.token);
+      if(!row||row.fingerprint!==payload.fp||(!row.token.startsWith("demo-")&&await this._fp(row.token,row.examId,row.school||"미기입",row.name)!==row.fingerprint))
+        throw new YPAPIError("학생 지문 검증에 실패했습니다.","FINGERPRINT_MISMATCH");
+      report=this._normalize(row);
+    }else{
+      const profile=this._demoPortal(this._demoProfiles(rows),payload);
+      report=profile.records.find(r=>r.token===payload.reportToken);
+      if(!report)throw new YPAPIError("이 링크로 해당 성적표에 제출할 수 없습니다.","PORTAL_REPORT_MISMATCH");
+    }
+    const key="attempts_"+report.token,attempts=this._learningList(key);
+    const prior=existingPractice_(payload,attempts);
+    if(prior)return {ok:true,demo:true,attempt:prior};
+    const attempt=newPractice_(payload,report,this._demoQuestionRows(report.examId,report));
+    this._saveLearningList(key,[...attempts,attempt]);
+    return {ok:true,demo:true,attempt};
+  }
   async demoRequest(action,payload={}){
     let rows=this._loadDemo();
-    if(action==="bootstrap")return {ok:true,demo:true,recordVariantsSupported:true,apiVersion:"demo",featureVersion:"3.6.0-class-roster-record-manager",serverInstanceId:"demo-local",authMode:"demo",teacherPinConfigured:true,sessionTtlDays:999};
+    if(action==="getClassLearning")return this._demoClassLearning(rows,payload.classId);
+    if(action==="getLearningData")return this._demoLearningData(rows,payload);
+    if(action==="saveMonth")return this._demoSaveMonth(rows,payload);
+    if(action==="savePractice")return this._demoSavePractice(rows,payload);
+    if(action==="bootstrap")return {ok:true,demo:true,learningVersion:"3.8.0",recordVariantsSupported:true,apiVersion:"demo",featureVersion:"3.6.0-class-roster-record-manager",serverInstanceId:"demo-local",authMode:"demo",teacherPinConfigured:true,sessionTtlDays:999};
     if(action==="teacherLogin"||action==="claimDevice")return {ok:true,demo:true,authenticated:true,sessionToken:"demo-session",expiresAt:"2999-12-31T00:00:00.000Z",role:"teacher"};
     if(action==="sessionStatus")return {ok:true,demo:true,authenticated:true,expiresAt:"2999-12-31T00:00:00.000Z",role:"teacher"};
     if(action==="createDeviceSetupToken")return {ok:true,demo:true,setupToken:"demo-setup-token",expiresAt:new Date(Date.now()+600000).toISOString(),oneTime:true};
@@ -383,10 +617,21 @@
       if(existing&&YP.hasRecordVariants(exam)&&(existing.examId!==input.examId||YP.getRecordVariantInfo(existing)?.conflict||YP.recordVariantKey(existing)!==YP.recordVariantKey(input)))throw new YPAPIError("기존 기록과 문항 구성이 다릅니다. 기존 점수와 링크를 유지하기 위해 저장을 중단했습니다.","RECORD_VARIANT_CONFLICT");
       const calc=YP.calculateResult(exam,input.resultInputs||[],input.partialModes||[]);if(!calc.valid)throw new YPAPIError("점수 입력 오류가 있습니다.","INVALID_SCORE");
       let name=String(input.name||"").trim(),school=YP.normalizeSchool(input.school);if(!name)throw new YPAPIError("학생 이름을 입력하세요.","NAME_REQUIRED");
-      if(!existing&&input.importMode==="upsert"){const key=[YP.recordVariantKey(input),YP.normalizeIdentity(school),YP.normalizeIdentity(name)].join("|");existing=rows.find(r=>!YP.getRecordVariantInfo(r)?.conflict&&[YP.recordVariantKey(r),YP.normalizeIdentity(YP.normalizeSchool(r.school)),YP.normalizeIdentity(r.name)].join("|")===key)||null}
+      if(!existing&&input.studentId&&input.importMode!=="create"){
+        existing=rows.find(r=>this._demoStudentProfile(r).studentId===input.studentId&&!YP.getRecordVariantInfo(r)?.conflict&&YP.recordVariantKey(r)===YP.recordVariantKey(input))||null;
+      }
+      if(!existing&&!input.studentId&&input.importMode==="upsert"){const key=[YP.recordVariantKey(input),YP.normalizeIdentity(school),YP.normalizeIdentity(name)].join("|");existing=rows.find(r=>!YP.getRecordVariantInfo(r)?.conflict&&[YP.recordVariantKey(r),YP.normalizeIdentity(YP.normalizeSchool(r.school)),YP.normalizeIdentity(r.name)].join("|")===key)||null}
+      const subScores=checkedSubScores_(input,existing,exam.questions.map(q=>({QuestionNo:q.no,RubricJSON:JSON.stringify(q.rubric||[])})),calc.scoring);
       const wasExisting=!!existing;
       if(!existing){const base=name;let n=1,names=new Set(rows.filter(r=>YP.recordVariantKey(r)===YP.recordVariantKey(input)&&YP.normalizeIdentity(YP.normalizeSchool(r.school))===YP.normalizeIdentity(school)).map(r=>r.name));while(names.has(name)){n++;name=base+n}}
-      const token=existing?.token||this._newToken(),fp=existing?.fingerprint||await this._fp(token,input.examId,school,name),now=new Date().toISOString(),studentKey=YP.studentKey(exam.courseId,school,name),base={...existing,...input,token,fingerprint:fp,name,school,studentKey,courseId:exam.courseId,createdAt:existing?.createdAt||now,updatedAt:now,scoring:calc.scoring,score:calc.score,maxScore:calc.maxScore,percent:calc.percent,counts:calc.counts,...(YP.hasRecordVariants(exam)?{recordVariant:exam.recordVariant||"",resolvedExamId:exam.resolvedExamId||exam.examId,recordVariantConflict:false}:{})},portal=this._demoStudentProfile(base),row={...base,studentId:existing?.studentId||input.studentId||portal.studentId};
+      const token=existing?.token||this._newToken(),fp=existing?.fingerprint||await this._fp(token,input.examId,school,name),now=new Date().toISOString(),studentKey=YP.studentKey(exam.courseId,school,name),base={...existing,...input,subScores,token,fingerprint:fp,name,school,studentKey,courseId:exam.courseId,createdAt:existing?.createdAt||now,updatedAt:now,scoring:calc.scoring,score:calc.score,maxScore:calc.maxScore,percent:calc.percent,counts:calc.counts,...(YP.hasRecordVariants(exam)?{recordVariant:exam.recordVariant||"",resolvedExamId:exam.resolvedExamId||exam.examId,recordVariantConflict:false}:{})};
+      const currentId=existing?.studentId||input.studentId;
+      let portal=this._demoStudentProfile({...base,studentId:currentId});
+      if(!currentId&&rows.some(other=>this._demoStudentProfile(other).studentId===portal.studentId&&this._demoStudentKey(other)!==this._demoStudentKey(base))){
+        const known=rows.find(other=>this._demoStudentKey(other)===this._demoStudentKey(base));
+        portal=this._demoStudentProfile({...base,studentId:known?.studentId||"demo-stu-"+this._newToken()});
+      }
+      const row={...base,studentId:portal.studentId};
       if(existing)rows=rows.map(r=>r.token===token?row:r);else rows.push(row);this._saveDemo(rows);const record=this._normalize(row),same=rows.map(r=>this._normalize(r)),stats=YP.computeStats(exam,same),historyRecords=YP.getLinkedHistory(exam,record,rows);return {ok:true,record,stats,historyRecords,studentPortal:portal,token,fp,displayName:name,created:!wasExisting,updated:wasExisting,serverInstanceId:"demo-local",featureVersion:"3.6.0-class-roster-record-manager"};
     }
     if(action==="saveBatch"){

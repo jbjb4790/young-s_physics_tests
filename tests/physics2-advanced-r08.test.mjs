@@ -1,3 +1,4 @@
+import {beforeLearning} from './fixtures/learning-integrity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -47,7 +48,7 @@ test('심화 8회와 두 연결 목록을 원복하면 3.7.19의 시험 49개 �
   assert.equal(sha(JSON.stringify(previous)), baseline.catalogSha);
   assert.equal(Object.keys(baseline.bankHashes).length, 35);
   for (const [file, expected] of Object.entries({...baseline.bankHashes, ...baseline.protectedFiles})) {
-    assert.equal(sha(bytes(file)), expected, file);
+    assert.equal(sha(beforeLearning(file, bytes(file))), expected, file);
   }
 });
 
@@ -62,7 +63,7 @@ test('교사·성적표·포털이 같은 심화 8회 카탈로그와 독립 문
   for (const [file, expected] of Object.entries(baseline.htmlHashes)) {
     const html = read(file);
     assert.match(html, release.catalogPattern);
-    assert.equal(sha(html.replace(release.catalogScript, 'catalog.js?v=3.7.19-p2r04')), expected, file);
+    assert.equal(sha(beforeLearning(file, html).replace(release.catalogScript, 'catalog.js?v=3.7.19-p2r04')), expected, file);
   }
   assert.equal(catalog.exams.length, 50);
   assert.equal(new Set(catalog.exams.map(e => e.examId)).size, 50);

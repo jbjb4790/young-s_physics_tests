@@ -26,6 +26,8 @@ const SHEETS = {
   CLASS_MEMBERS: "ClassMembers",
   STUDENT_MERGES: "StudentMerges",
   STUDENT_MERGE_ARCHIVES: "StudentMergeArchives",
+  PRACTICE: "PracticeAttempts",
+  MONTHS: "MonthlyComments",
   REPORTS: "Reports"
 };
 
@@ -39,6 +41,8 @@ const HEADERS = {
   ClassMembers: ["ClassId","StudentId","AddedAt","SortOrder","Active"],
   StudentMerges: ["MergeId","SourceStudentId","TargetStudentId","Status","ResolutionJSON","PreviewRevision","StartedAt","CompletedAt","AffectedReports","RemovedDuplicates","Note"],
   StudentMergeArchives: ["MergeId","ItemType","ItemId","SnapshotJSON","CreatedAt"],
+  PracticeAttempts: ["ReportToken","AttemptIdJSON","QuestionNo","Kind","Choice","Correct","At"],
+  MonthlyComments: ["MonthKey","StudentId","MonthJSON","CourseId","CommentJSON","Published","UpdatedAt"],
   Reports: ["Token","Fingerprint","IdentitySeed","IdentityDigest","StudentKey","ExamId","CourseId","School","Name","Grade","ClassNo","ResultInputsJSON","PartialModesJSON","ScoringJSON","RecordJSON","CreatedAt","UpdatedAt","StudentId"]
 };
 
@@ -611,6 +615,16 @@ function dispatchApiRequest_(body) {
       return getReport_(String(body.token || ""), String(body.fp || ""));
     case "getStudentPortal":
       return getStudentPortal_(String(body.token || ""), String(body.fp || ""));
+    case "getClassLearning":
+      assertTeacherAuth_(body);return getClassLearning_(body.classId);
+    case "getLearningData":
+      return getLearningData_(body);
+    case "saveMonth":
+      assertTeacherAuth_(body);
+      return withStudentMergeLock_(function(){return saveMonth_(body);});
+    case "savePractice":
+      validatePractice_(body);
+      return withStudentMergeLock_(function(){return savePractice_(body);});
     case "getStudentExamDetail":
       return getStudentExamDetail_(String(body.token || ""), String(body.fp || ""), String(body.reportToken || ""));
     case "listReports":
@@ -891,6 +905,7 @@ function syncCatalogFromJson(catalogJson, writeKey) {
 function initializeSheets_() {
   const ss = getSpreadsheet_();
   Object.keys(HEADERS).forEach(function(name) {
+    if(name===SHEETS.PRACTICE||name===SHEETS.MONTHS)return;
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
     ensureSheetSchema_(sh, HEADERS[name]);
@@ -1010,6 +1025,7 @@ function bootstrap_() {
     ok:true,
     apiVersion:API_VERSION,
     featureVersion:FEATURE_VERSION,
+    learningVersion:"3.8.0",
     recordVariantsSupported:true,
     serverInstanceId:getServerInstanceId_(),
     appName:"Young's Physics 성적 분석",
@@ -1626,6 +1642,122 @@ function calculateScoring_(examId,inputs,partialModes,inputEncoding) {
   return calculateScoringFromQuestions_(getQuestionRows_(examId),inputs,partialModes,exam,inputEncoding);
 }
 
+// v3.8.0. 세부 점수는 채점 결과의 근거이며 별도로 총점에 더하지 않는다.
+function checkedSubScores_(input,previous,questions,scoring) {
+  const supplied=input.subScores!==undefined;
+  const values=supplied?input.subScores:previous&&previous.examId===input.examId?previous.subScores:undefined;
+  const out={};
+  if(values===undefined)return out;
+  if(!values||Object.prototype.toString.call(values)!=="[object Object]"){
+    if(!supplied)return out;
+    throwApiError_("SUB_SCORES_INVALID","세부 점수는 문항 번호별 배열로 입력하세요.");
+  }
+  const keys=Object.keys(values);
+  if(supplied&&keys.length>questions.length)throwApiError_("SUB_SCORES_INVALID","세부 점수의 문항 수가 올바르지 않습니다.");
+  for(const no of keys){
+    const index=questions.findIndex(q=>String(q.QuestionNo)===no),entry=scoring[index],parts=values[no];
+    const rubric=index>=0?safeJson_(questions[index].RubricJSON,null):null;
+    let valid=/^[1-9]\d*$/.test(no)&&entry&&Number.isFinite(entry.score)&&Array.isArray(rubric)&&rubric.length>0&&
+      Array.isArray(parts)&&parts.length===rubric.length;
+    let earned=0,possible=0;
+    if(valid)for(let i=0;i<parts.length;i++){
+      const limit=Number(rubric[i]&&rubric[i].points),value=parts[i];
+      if(!Number.isFinite(limit)||limit<0||!Number.isFinite(value)||value<0||value>limit){valid=false;break;}
+      earned+=value;possible+=limit;
+    }
+    if(valid&&Math.abs(possible-entry.maxPoints)<1e-8&&Math.abs(earned-entry.score)<1e-8)out[no]=parts.slice();
+    else if(supplied)throwApiError_("SUB_SCORES_INVALID","세부 점수의 문항 번호, 채점 기준별 배점과 실제 점수 합계를 확인하세요.");
+    // 구버전 화면에서 수정하면 여전히 유효한 문항별 세부 점수만 보존한다.
+  }
+  return out;
+}
+
+function validatePractice_(body) {
+  if(typeof body.token!=="string"||!body.token||body.token.length>256||typeof body.fp!=="string"||!body.fp||body.fp.length>256||
+     typeof body.reportToken!=="string"||!body.reportToken||body.reportToken.length>256||
+     typeof body.attemptId!=="string"||!/^[A-Za-z0-9_.:-]{1,128}$/.test(body.attemptId)||
+     !Number.isSafeInteger(body.questionNo)||body.questionNo<1||!["original","similar"].includes(body.kind)||
+     !Number.isInteger(body.choice)||body.choice<1||body.choice>5)
+    throwApiError_("PRACTICE_INVALID","학습 링크와 문항 번호, 제출 유형, 선택한 보기를 확인하세요.");
+}
+
+function existingPractice_(body,attempts) {
+  const own=attempts.filter(a=>a.reportToken===body.reportToken);
+  const prior=own.find(a=>a.attemptId===body.attemptId);
+  if(prior){
+    if(prior.questionNo!==body.questionNo||prior.kind!==body.kind||prior.choice!==body.choice)
+      throwApiError_("ATTEMPT_ID_CONFLICT","같은 제출 번호에 다른 응답이 있습니다. 다시 제출하세요.");
+    return prior;
+  }
+  const now=Date.now();
+  if(own.filter(a=>now-Date.parse(a.at)<60000).length>=30||own.filter(a=>now-Date.parse(a.at)<86400000).length>=500)
+    throwApiError_("PRACTICE_RATE_LIMIT","이 성적표의 제출 횟수가 많습니다. 잠시 후 다시 시도하세요.");
+  return null;
+}
+
+function newPractice_(body,record,questions) {
+  const matching=questions.filter(q=>Number(q.QuestionNo)===body.questionNo);
+  if(record.recordVariantConflict||matching.length!==1||record.scoring&&record.scoring.length&&record.scoring.length!==questions.length)
+    throwApiError_("PRACTICE_QUESTION_INVALID","이 성적표에서 해당 문항을 확인할 수 없습니다.");
+  const item=matching[0],key=body.kind==="original"?"OriginalRetryJSON":"SimilarProblemJSON";
+  const raw=safeJson_(item[key],null),choices=raw&&raw.choices;
+  const correctChoice=Number(raw&&(raw.correctChoice||raw.answerIndex));
+  if(!Array.isArray(choices)||![4,5].includes(choices.length)||choices.some(x=>x==null||!String(x).trim())||
+     new Set(choices.map(x=>String(x).trim().toLowerCase().replace(/\s+/g," "))).size!==choices.length||
+     !Number.isInteger(correctChoice)||correctChoice<1||correctChoice>choices.length)
+    throwApiError_("PRACTICE_UNAVAILABLE","검수된 객관식 보기를 확인할 수 없습니다.");
+  if(body.choice>choices.length)throwApiError_("PRACTICE_INVALID","문항에 있는 보기만 선택하세요.");
+  return {reportToken:body.reportToken,questionNo:body.questionNo,kind:body.kind,choice:body.choice,correct:body.choice===correctChoice,
+    at:new Date().toISOString(),attemptId:body.attemptId};
+}
+
+function checkedMonth_(body,courseExists) {
+  const courseId=body.courseId===undefined?"":body.courseId;
+  if(typeof body.month!=="string"||!/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(body.month)||
+     typeof courseId!=="string"||courseId.length>100||(courseId&&courseId!=="all"&&!courseExists(courseId))||
+     typeof body.comment!=="string"||body.comment.length>4000||typeof body.published!=="boolean")
+    throwApiError_("MONTH_INVALID","월과 과목, 공개 여부, 코멘트 길이(최대 4,000자)를 확인하세요.");
+  return {month:body.month,courseId:courseId,comment:body.comment,published:body.published,updatedAt:new Date().toISOString()};
+}
+
+// 현재 배정된 반의 합집합에서 같은 시험·같은 판본의 학생별 최신 기록만 집계한다.
+function learningClassStats_(studentId,reports,all,activeIds,classIds,members) {
+  const assigned=new Set(members.filter(m=>m.studentId===studentId&&classIds.has(m.classId)).map(m=>m.classId));
+  if(!assigned.size)return {};
+  const ids=new Set(members.filter(m=>assigned.has(m.classId)&&activeIds.has(m.studentId)).map(m=>m.studentId));
+  if(ids.size<3)return {};
+  const key=r=>JSON.stringify([r.examId,r.recordVariant||""]);
+  const groups=new Map(reports.filter(r=>!r.recordVariantConflict).map(r=>[key(r),new Map()]));
+  for(const r of all){
+    const group=groups.get(key(r));
+    if(!group||r.recordVariantConflict||!ids.has(r.studentId)||!Number.isFinite(r.score)||!(r.maxScore>0))continue;
+    const pct=100*r.score/r.maxScore;
+    if(!Number.isFinite(pct)||pct<0||pct>100+1e-8)continue;
+    const date=String(r.updatedAt||r.createdAt||""),last=group.get(r.studentId);
+    if(!last||date>=last.date)group.set(r.studentId,{date:date,pct:pct});
+  }
+  const result={};
+  for(const r of reports){
+    const group=groups.get(key(r));
+    if(!r.recordVariantConflict&&group&&group.has(studentId)&&group.size>=3)
+      result[r.token]={averagePercent:Array.from(group.values()).reduce((sum,x)=>sum+x.pct,0)/group.size,count:group.size};
+  }
+  return result;
+}
+
+function learningOverride_(row) {
+  return {ExamId:row.ExamId,QuestionNo:Number(row.QuestionNo),AnswerJSON:row.AnswerJSON||"",
+    OriginalRetryJSON:row.OriginalRetryJSON||"",SimilarProblemJSON:row.SimilarProblemJSON||""};
+}
+
+function learningReports_(reports,teacher) {
+  return reports.map(report=>{
+    const row=Object.assign({},report);
+    if(!teacher){delete row.importSource;delete row.teacherMemo;}
+    return row;
+  }).sort((a,b)=>String(b.updatedAt||b.createdAt).localeCompare(String(a.updatedAt||a.createdAt)));
+}
+
 function saveReport_(input) {
   ensureStudentPortalSchema_();
   const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -1666,16 +1798,18 @@ function saveReport_(input) {
     }
     const previousRecord=old?safeJson_(old.RecordJSON,{}):{},r03Write=assertR03WriteVariant_(input,old);
     const effectiveEncoding=String(input.inputEncoding||previousRecord.inputEncoding||(old?"legacy-binary":isComprehensiveChoiceExam_(exam)?"objective-choice-v1":""));
-    const r03Calc=r03Write?calculateScoringFromQuestions_(r03Write.questions,input.resultInputs||[],input.partialModes||[],r03Write.context.exam,effectiveEncoding):null;
+    const questions=r03Write?r03Write.questions:getQuestionRows_(String(input.examId));
+    const calc=calculateScoringFromQuestions_(questions,input.resultInputs||[],input.partialModes||[],r03Write?r03Write.context.exam:exam,effectiveEncoding);
+    const subScores=checkedSubScores_(input,previousRecord,questions,calc.scoring);
     const store=loadStudentStore_();
     const profile=resolveStudentProfileInStore_(store,{studentId:String(input.studentId||old&&old.StudentId||previousRecord.studentId||""),school:school,name:name,grade:String(input.grade||""),classNo:String(input.classNo||""),externalStudentId:String(input.externalStudentId||""),forceNewStudent:input.forceNewStudent===true},String(input.studentId||old&&old.StudentId||previousRecord.studentId||""));
     persistStudentStore_(store);
     const now=new Date(),token=old?String(old.Token):newToken_(),seed=old?String(old.IdentitySeed):newToken_();
     const fingerprint=old?String(old.Fingerprint):makeFingerprint_(token,seed),courseId=String(exam.CourseId),identityDigest=makeIdentityDigest_(input.examId,courseId,school,name),studentKey=makeStudentKey_(courseId,school,name);
-    const calc=r03Calc||calculateScoring_(String(input.examId),input.resultInputs||[],input.partialModes||[],effectiveEncoding);
     const record={
       token:token,fingerprint:fingerprint,studentId:profile.StudentId,studentKey:studentKey,examId:String(input.examId),courseId:courseId,school:school,name:name,
       grade:String(input.grade||""),classNo:String(input.classNo||""),teacherMemo:String(input.teacherMemo||""),
+      subScores:subScores,
       resultInputs:input.resultInputs||[],partialModes:input.partialModes||[],scoring:calc.scoring,score:calc.score,maxScore:calc.maxScore,
       percent:calc.percent,counts:calc.counts,inputEncoding:effectiveEncoding,createdAt:old?serializeCell_(old.CreatedAt):now.toISOString(),updatedAt:now.toISOString()
     };
@@ -1698,8 +1832,13 @@ function saveBatch_(records) {
     const sh=getSheet_(SHEETS.REPORTS),headers=HEADERS.Reports;
     const data=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues():[];
     const examCache={},questionCache={},tokenIndex={},identityIndex={},namesByGroup={},studentStore=loadStudentStore_(),portalsByStudent={};
+    // 학생 ID가 지정된 일괄 입력에서는 동명이인의 성적과 세부 점수를 덮어쓰지 않는다.
+    const studentIndex=new Map();
+    const studentExamKey=(id,examId,record)=>JSON.stringify([String(id),examId,r03RecordVariantInfo_(record).recordVariant]);
     data.forEach(function(row,i){
       const o=rowToObject_(headers,row),school=normalizeSchool_(o.School),group=reportVariantNameGroup_(o.ExamId,school,o);
+      const studentId=o.StudentId||safeJson_(o.RecordJSON,{}).studentId;
+      if(studentId)studentIndex.set(studentExamKey(studentId,o.ExamId,o),i);
       tokenIndex[String(o.Token)]=i;identityIndex[reportVariantIdentityKey_(o.ExamId,school,o.Name,o)]=i;
       if(!namesByGroup[group]) namesByGroup[group]=new Set();namesByGroup[group].add(String(o.Name));
     });
@@ -1714,22 +1853,30 @@ function saveBatch_(records) {
         const school=normalizeSchool_(input.school);
         let rowIndex=-1,old=null;
         if(input.token){rowIndex=Object.prototype.hasOwnProperty.call(tokenIndex,String(input.token))?tokenIndex[String(input.token)]:-1;if(rowIndex<0)throw new Error("수정할 서버 토큰을 찾지 못했습니다.");old=rowToObject_(headers,data[rowIndex]);}
+        else if(input.studentId&&String(input.importMode||"upsert")==="upsert"){
+          const key=studentExamKey(input.studentId,examId,{examId:examId,resultInputs:input.resultInputs});
+          if(studentIndex.has(key)){rowIndex=studentIndex.get(key);old=rowToObject_(headers,data[rowIndex]);}
+        }
         else if(String(input.importMode||"upsert")==="upsert") {const key=reportVariantIdentityKey_(examId,school,name,{examId:examId,resultInputs:input.resultInputs});if(Object.prototype.hasOwnProperty.call(identityIndex,key)){rowIndex=identityIndex[key];old=rowToObject_(headers,data[rowIndex]);}}
         const group=reportVariantNameGroup_(examId,school,{examId:examId,resultInputs:input.resultInputs});if(!namesByGroup[group])namesByGroup[group]=new Set();
         if(!old&&String(input.importMode||"upsert")!=="upsert"){const base=name;let n=1;while(namesByGroup[group].has(name)){n++;name=base+n;}}
         const previousRecord=old?safeJson_(old.RecordJSON,{}):{},r03Write=assertR03WriteVariant_(input,old);
         const effectiveEncoding=String(input.inputEncoding||previousRecord.inputEncoding||(old?"legacy-binary":isComprehensiveChoiceExam_(exam)?"objective-choice-v1":""));
-        const r03Calc=r03Write?calculateScoringFromQuestions_(r03Write.questions,input.resultInputs||[],input.partialModes||[],r03Write.context.exam,effectiveEncoding):null;
+        const questions=r03Write?r03Write.questions:questionCache[examId];
+        const calc=calculateScoringFromQuestions_(questions,input.resultInputs||[],input.partialModes||[],r03Write?r03Write.context.exam:exam,effectiveEncoding);
+        const subScores=checkedSubScores_(input,previousRecord,questions,calc.scoring);
         const preferred=String(input.studentId||old&&old.StudentId||previousRecord.studentId||"");
         const profile=resolveStudentProfileInStore_(studentStore,{studentId:preferred,school:school,name:name,grade:String(input.grade||""),classNo:String(input.classNo||""),externalStudentId:String(input.externalStudentId||""),forceNewStudent:input.forceNewStudent===true},preferred);portalsByStudent[profile.StudentId]=studentPortalSummary_(profile);
         const now=new Date(),token=old?String(old.Token):newToken_(),seed=old?String(old.IdentitySeed):newToken_(),fingerprint=old?String(old.Fingerprint):makeFingerprint_(token,seed),courseId=String(exam.CourseId),identityDigest=makeIdentityDigest_(examId,courseId,school,name),studentKey=makeStudentKey_(courseId,school,name);
-        const calc=r03Calc||calculateScoringFromQuestions_(questionCache[examId],input.resultInputs||[],input.partialModes||[],exam,effectiveEncoding);
         const record={token:token,fingerprint:fingerprint,studentId:profile.StudentId,studentKey:studentKey,examId:examId,courseId:courseId,school:school,name:name,grade:String(input.grade||""),classNo:String(input.classNo||""),teacherMemo:String(input.teacherMemo||""),resultInputs:input.resultInputs||[],partialModes:input.partialModes||[],scoring:calc.scoring,score:calc.score,maxScore:calc.maxScore,percent:calc.percent,counts:calc.counts,inputEncoding:effectiveEncoding,createdAt:old?serializeCell_(old.CreatedAt):now.toISOString(),updatedAt:now.toISOString()};
+        record.subScores=subScores;
         if(input.importSource)record.importSource=input.importSource;else if(previousRecord.importSource)record.importSource=previousRecord.importSource;
         const row=[token,fingerprint,seed,identityDigest,studentKey,examId,courseId,school,name,record.grade,record.classNo,JSON.stringify(record.resultInputs),JSON.stringify(record.partialModes),JSON.stringify(calc.scoring),JSON.stringify(record),old?old.CreatedAt:now,now,profile.StudentId];
         if(rowIndex>=0){data[rowIndex]=row;updatedCount++;}else{rowIndex=data.length;data.push(row);createdCount++;}
+        studentIndex.set(studentExamKey(profile.StudentId,examId,record),rowIndex);
         tokenIndex[token]=rowIndex;identityIndex[reportVariantIdentityKey_(examId,school,name,record)]=rowIndex;namesByGroup[group].add(name);touched[examId]=true;
         const summary={token:token,fingerprint:fingerprint,studentId:profile.StudentId,portalToken:profile.PortalToken,portalFingerprint:profile.PortalFingerprint,examId:examId,courseId:courseId,school:school,name:name,score:calc.score,maxScore:calc.maxScore,updatedAt:record.updatedAt};
+        summary.subScores=subScores;
         if(examId==="physics2-basic-r03")Object.assign(summary,r03RecordVariantInfo_(record));
         saved.push(summary);
       } catch(err) {
@@ -2000,6 +2147,169 @@ function getStudentExamDetail_(token,fp,reportToken) {
 }
 
 
+// 학습 기록은 Reports와 따로 관리한다. 새 시트는 첫 저장 때만 만든다.
+function learningSheet_(name,create) {
+  let sheet=getSpreadsheet_().getSheetByName(name);
+  if(!sheet)return create?getSheet_(name):null;
+  const headers=HEADERS[name];
+  const found=sheet.getRange(1,1,1,headers.length).getValues()[0];
+  if(headers.some((h,i)=>found[i]!==h))throwApiError_("LEARNING_SCHEMA_INVALID",name+" 시트의 열 제목을 확인하세요.");
+  return sheet;
+}
+
+function learningAttempts_(tokens) {
+  const sheet=learningSheet_(SHEETS.PRACTICE,false);
+  if(!sheet||sheet.getLastRow()<2||!tokens.size)return [];
+  return sheet.getRange(2,1,sheet.getLastRow()-1,HEADERS.PracticeAttempts.length).getValues()
+    .filter(row=>tokens.has(String(row[0])))
+    .map(row=>({reportToken:String(row[0]),attemptId:safeJson_(row[1],""),questionNo:Number(row[2]),kind:String(row[3]),
+      choice:Number(row[4]),correct:row[5]===true,at:serializeCell_(row[6])}));
+}
+
+function learningMonths_(studentId,teacher) {
+  const sheet=learningSheet_(SHEETS.MONTHS,false);
+  if(!sheet||sheet.getLastRow()<2)return [];
+  return sheet.getRange(2,1,sheet.getLastRow()-1,HEADERS.MonthlyComments.length).getValues()
+    .filter(row=>String(row[1])===studentId&&(teacher||row[5]===true))
+    .map(row=>({month:safeJson_(row[2],""),courseId:String(row[3]),comment:safeJson_(row[4],""),published:row[5]===true,updatedAt:serializeCell_(row[6])}));
+}
+
+function learningStudent_(store,id) {
+  const student=store.rows.find(p=>p.Active&&p.StudentId===id&&id);
+  if(!student)throwApiError_("STUDENT_NOT_FOUND","활성 학생 프로필을 찾을 수 없습니다.");
+  return student;
+}
+
+
+// 수업 자료 생성용 응답에는 교사용 메모, 원본 파일 정보, 학생 링크 지문을 담지 않는다.
+function classLearningRows_(profiles,reports,attempts) {
+  const buckets=new Map(),byToken=new Map();
+  for(const p of profiles){
+    if(!p.studentId||buckets.has(p.studentId))continue;
+    const student={studentId:p.studentId,school:p.school,name:p.name};
+    buckets.set(p.studentId,{student:student,reports:[],attempts:[]});
+  }
+  for(const r of learningReports_(reports,false)){
+    const bucket=buckets.get(r.studentId);
+    if(!bucket||!r.token)continue;
+    delete r.fingerprint;
+    bucket.reports.push(r);byToken.set(r.token,bucket);
+  }
+  for(const a of attempts){
+    const bucket=byToken.get(a.reportToken);
+    if(bucket)bucket.attempts.push(a);
+  }
+  return Array.from(buckets.values());
+}
+
+function learningOverrides_(reports) {
+  const exams=new Set(reports.filter(r=>!r.recordVariantConflict).map(r=>r.resolvedExamId||r.examId));
+  return listRows_(SHEETS.QUESTION_OVERRIDES).filter(r=>exams.has(String(r.ExamId))).map(r=>{
+    const row=learningOverride_(r);
+    for(const key of ["OriginalRetryJSON","SimilarProblemJSON"]){
+      const config=normalizeChoiceConfigSafe_(safeJson_(row[key],null));
+      row[key]=config?JSON.stringify(config):"";
+    }
+    return row;
+  });
+}
+
+// 원본의 학생 ID와 JSON이 충돌하거나 토큰이 중복된 행은 다른 학생의 학습 기록과 연결하지 않는다.
+function learningIdentityMatches_(row) {
+  const saved=safeJson_(row.RecordJSON,{});
+  return !!row.Token&&!!saved&&(!saved.token||String(saved.token)===String(row.Token))&&
+    (!row.StudentId||!saved.studentId||String(row.StudentId)===String(saved.studentId))&&
+    (!row.Fingerprint||!saved.fingerprint||String(row.Fingerprint)===String(saved.fingerprint));
+}
+
+function learningReportRows_(allowed) {
+  const rows=listRows_(SHEETS.REPORTS),count=new Map();
+  for(const row of rows)count.set(String(row.Token),(count.get(String(row.Token))||0)+1);
+  return rows.filter(row=>(!allowed||!row.StudentId||allowed.has(String(row.StudentId)))&&
+    count.get(String(row.Token))===1&&learningIdentityMatches_(row));
+}
+
+function practiceReportRow_(token) {
+  const sh=getSheet_(SHEETS.REPORTS),last=sh.getLastRow();
+  if(last<2)return null;
+  const headers=sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0],column=headers.indexOf("Token");
+  if(column<0)return findReportRowByToken_(token);
+  const keys=sh.getRange(2,column+1,last-1,1).getValues().map(r=>String(r[0]));
+  const index=keys.indexOf(token);
+  if(index<0||index!==keys.lastIndexOf(token))return null;
+  return {rowNumber:index+2,row:rowToObject_(headers,sh.getRange(index+2,1,1,headers.length).getValues()[0])};
+}
+
+function getClassLearning_(classId) {
+  const active=row=>String(row.Active).toLowerCase()!=="false";
+  if(!classId||!listRows_(SHEETS.CLASSES).some(c=>String(c.ClassId)===classId&&active(c)))
+    throwApiError_("CLASS_NOT_FOUND","활성 반을 선택하세요.");
+  const store=loadStudentStore_();
+  const ids=new Set(listRows_(SHEETS.CLASS_MEMBERS).filter(m=>String(m.ClassId)===classId&&active(m)).map(m=>String(m.StudentId)));
+  const profiles=store.rows.filter(p=>p.Active&&ids.has(p.StudentId));
+  const allowed=new Set(profiles.map(p=>p.StudentId)),reports=[];
+  for(const raw of learningReportRows_(allowed)){
+    const record=hydrateReportObject_(raw);
+    if(!record.studentId){
+      const p=profiles.find(p=>reportBelongsToStudent_(record,p,store));
+      if(p)record.studentId=p.StudentId;
+    }
+    if(allowed.has(record.studentId))reports.push(record);
+  }
+  const attempts=learningAttempts_(new Set(reports.map(r=>r.token)));
+  const students=classLearningRows_(profiles.map(p=>({studentId:p.StudentId,school:p.School,name:p.Name})),reports,attempts);
+  return {ok:true,students:students,overrides:learningOverrides_(reports),recordVariantsSupported:true,serverInstanceId:getServerInstanceId_()};
+}
+
+function getLearningData_(body) {
+  const teacher=body.token===undefined&&body.fp===undefined;
+  if(teacher)assertTeacherAuth_(body);
+  const portal=teacher?null:findStudentProfileByPortal_(body.token,body.fp);
+  const store=loadStudentStore_(),profile=portal||learningStudent_(store,body.studentId),id=profile.StudentId;
+  const all=learningReportRows_().map(hydrateReportObject_);
+  const reports=learningReports_(all.filter(r=>reportBelongsToStudent_(r,profile,store)),teacher);
+  const tokens=new Set(reports.map(r=>r.token));
+  const overrides=learningOverrides_(reports);
+  const active=row=>String(row.Active).toLowerCase()!=="false";
+  const activeIds=new Set(store.rows.filter(p=>p.Active).map(p=>p.StudentId));
+  const classIds=new Set(listRows_(SHEETS.CLASSES).filter(active).map(c=>String(c.ClassId)));
+  const members=listRows_(SHEETS.CLASS_MEMBERS).filter(active).map(m=>({classId:String(m.ClassId),studentId:String(m.StudentId)}));
+  return {ok:true,reports:reports,attempts:learningAttempts_(tokens),months:learningMonths_(id,teacher),overrides:overrides,
+    classStats:learningClassStats_(id,reports,all,activeIds,classIds,members),recordVariantsSupported:true,serverInstanceId:getServerInstanceId_()};
+}
+
+function saveMonth_(body) {
+  const id=learningStudent_(loadStudentStore_(),body.studentId).StudentId;
+  const month=checkedMonth_(body,course=>!!getRowBy_(SHEETS.COURSES,"CourseId",course));
+  const sheet=learningSheet_(SHEETS.MONTHS,true);
+  if(sheet.getMaxRows()<=sheet.getLastRow())sheet.insertRowsAfter(sheet.getMaxRows(),100);
+  // JSON 문자열로 저장해 월의 자동 날짜 변환과 코멘트의 수식 실행을 방지한다.
+  upsertObject_(SHEETS.MONTHS,"MonthKey",{MonthKey:JSON.stringify([id,month.month,month.courseId]),StudentId:id,MonthJSON:JSON.stringify(month.month),
+    CourseId:month.courseId,CommentJSON:JSON.stringify(month.comment),Published:month.published,UpdatedAt:month.updatedAt});
+  if(SpreadsheetApp.flush)SpreadsheetApp.flush();
+  return {ok:true,month:month};
+}
+
+function savePractice_(body) {
+  const direct=body.token===body.reportToken;
+  const profile=direct?null:findStudentProfileByPortal_(body.token,body.fp);
+  const found=practiceReportRow_(body.reportToken);
+  if(!found||String(found.row.Token)!==body.reportToken||!learningIdentityMatches_(found.row))throwApiError_("PORTAL_REPORT_MISMATCH","이 링크로 해당 성적표에 제출할 수 없습니다.");
+  const report=hydrateReportObject_(found.row);
+  if(!direct&&!reportBelongsToStudent_(report,profile))throwApiError_("PORTAL_REPORT_MISMATCH","이 링크로 해당 성적표에 제출할 수 없습니다.");
+  verifyReportRow_(found,direct?body.fp:report.fingerprint);
+  const prior=existingPractice_(body,learningAttempts_(new Set([report.token])));
+  if(prior)return {ok:true,attempt:prior};
+  const context=recordExamContext_(report);
+  const attempt=newPractice_(body,report,getQuestionRows_(context.questionSourceExamId));
+  const sheet=learningSheet_(SHEETS.PRACTICE,true),next=sheet.getLastRow()+1;
+  if(next>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),500);
+  sheet.getRange(next,1,1,HEADERS.PracticeAttempts.length).setValues([[attempt.reportToken,JSON.stringify(attempt.attemptId),
+    attempt.questionNo,attempt.kind,attempt.choice,attempt.correct,attempt.at]]);
+  if(SpreadsheetApp.flush)SpreadsheetApp.flush();
+  return {ok:true,attempt:attempt};
+}
+
 /** 교사용 반별 학생 명단. 학생/성적 데이터와 분리해 여러 반에 같은 학생을 배정할 수 있다. */
 function ensureClassRosterSchema_() {
   const props=PropertiesService.getScriptProperties();
@@ -2146,6 +2456,17 @@ function findReportRowByToken_(token) {
   return null;
 }
 
+function verifyReportRow_(found,fp) {
+  const row=found.row;
+  if(!constantTimeEqual_(String(row.Fingerprint||""),String(fp))) throwApiError_("FINGERPRINT_MISMATCH","요청한 학생과 서버에서 불러온 학생 정보가 일치하지 않습니다. 교사에게 새 결과 링크를 요청해 주세요.",{serverInstanceId:getServerInstanceId_()});
+  const recomputed=makeFingerprint_(String(row.Token),String(row.IdentitySeed||""));
+  if(!constantTimeEqual_(recomputed,String(row.Fingerprint||""))) throwApiError_("FINGERPRINT_INTEGRITY","서버 토큰·지문 무결성 검증에 실패했습니다. 교사용 화면에서 해당 학생 링크를 다시 발급해 주세요.",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber});
+  const rawSchool=String(row.School||"").trim(),school=normalizeSchool_(rawSchool);
+  const identityMatches=schoolIdentityVariants_(rawSchool).some(function(candidate){return constantTimeEqual_(makeIdentityDigest_(String(row.ExamId),String(row.CourseId),candidate,String(row.Name)),String(row.IdentityDigest));});
+  if(!identityMatches) throwApiError_("IDENTITY_INTEGRITY","학생 식별 정보 무결성 검증에 실패했습니다.",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber});
+  return school;
+}
+
 function getReport_(token,fp) {
   token=normalizeReportToken_(token);fp=String(fp||"").trim();
   if(!token||!fp) throwApiError_("REPORT_LINK_INCOMPLETE","학생 토큰 또는 지문이 없습니다.");
@@ -2158,13 +2479,7 @@ function getReport_(token,fp) {
       tokenPreview:token.slice(0,8)+"…"+token.slice(-6)
     });
   }
-  const row=found.row;
-  if(!constantTimeEqual_(String(row.Fingerprint||""),String(fp))) throwApiError_("FINGERPRINT_MISMATCH","요청한 학생과 서버에서 불러온 학생 정보가 일치하지 않습니다. 교사에게 새 결과 링크를 요청해 주세요.",{serverInstanceId:getServerInstanceId_()});
-  const recomputed=makeFingerprint_(String(row.Token),String(row.IdentitySeed||""));
-  if(!constantTimeEqual_(recomputed,String(row.Fingerprint||""))) throwApiError_("FINGERPRINT_INTEGRITY","서버 토큰·지문 무결성 검증에 실패했습니다. 교사용 화면에서 해당 학생 링크를 다시 발급해 주세요.",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber});
-  const rawSchool=String(row.School||"").trim(),school=normalizeSchool_(rawSchool);
-  const identityMatches=schoolIdentityVariants_(rawSchool).some(function(candidate){return constantTimeEqual_(makeIdentityDigest_(String(row.ExamId),String(row.CourseId),candidate,String(row.Name)),String(row.IdentityDigest));});
-  if(!identityMatches) throwApiError_("IDENTITY_INTEGRITY","학생 식별 정보 무결성 검증에 실패했습니다.",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber});
+  const row=found.row,school=verifyReportRow_(found,fp);
   let record=safeJson_(row.RecordJSON,{});
   const scoring=safeJson_(row.ScoringJSON,[]);
   record=Object.assign(record,{token:String(row.Token),fingerprint:String(row.Fingerprint),studentId:String(row.StudentId||record.studentId||""),studentKey:makeStudentKey_(String(row.CourseId),school,String(row.Name)),examId:String(row.ExamId),courseId:String(row.CourseId),school:school,name:String(row.Name),grade:String(row.Grade||""),classNo:String(row.ClassNo||""),resultInputs:safeJson_(row.ResultInputsJSON,[]),partialModes:safeJson_(row.PartialModesJSON,[]),scoring:scoring});

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 // One set of independent expectations for every suite checking the deployed catalog.
 export const release = Object.freeze({
-  version: '3.7.20',
+  version: '3.8.0',
   featureVersion: '3.7.20-physics2-advanced-r08',
   catalogScript: 'catalog.js?v=3.7.20-p2a08',
   catalogPattern: /assets\/data\/catalog\.js\?v=3\.7\.20-p2a08(?=["'])/,

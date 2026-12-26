@@ -1,3 +1,4 @@
+import {beforeLearning} from './fixtures/learning-integrity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -45,7 +46,7 @@ test('물리2 일반 4회만 활성화하고 v3.7.18의 나머지 48개 정의�
   }
   assert.equal(Object.keys(baseline.existingBankHashes).length, 34);
   for (const [file, expected] of Object.entries({...baseline.existingBankHashes, ...baseline.protectedFiles})) {
-    assert.equal(sha(bytes(file)), expected, file);
+    assert.equal(sha(beforeLearning(file, bytes(file))), expected, file);
   }
 });
 
@@ -59,7 +60,7 @@ test('교사·성적표·통합 포털은 같은 최신 카탈로그를 읽고 �
   for (const [file, expected] of Object.entries(baseline.htmlHashes)) {
     const html = read(file);
     assert.match(html, release.catalogPattern);
-    assert.equal(sha(html.replace(release.catalogScript, 'catalog.js?v=3.7.18-r07')), expected, file);
+    assert.equal(sha(beforeLearning(file, html).replace(release.catalogScript, 'catalog.js?v=3.7.18-r07')), expected, file);
   }
   assert.equal(catalog.exams.length, release.examCount);
   const ready = catalog.exams.filter(e => e.status === 'ready');

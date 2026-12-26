@@ -1,10 +1,10 @@
 {
   "name": "youngs-physics-review-comprehensive-analysis",
-  "version": "3.7.20",
+  "version": "3.8.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/run-tests.mjs tests/student-merge.test.mjs tests/share-navigation.test.mjs tests/share-preview.test.mjs tests/physics2-r11.test.mjs tests/conditional-explanations.test.mjs tests/physics2-r12.test.mjs tests/physics2-advanced-r02.test.mjs tests/physics1-r06-q04-revision.test.mjs tests/physics2-advanced-r03.test.mjs tests/physics2-r13.test.mjs tests/physics1-r16-versioning.test.mjs tests/physics2-r14.test.mjs tests/physics2-advanced-r04.test.mjs tests/portal-comprehensive-reports.test.mjs tests/physics2-r15.test.mjs tests/physics2-advanced-r04-versioning.test.mjs tests/physics2-advanced-r05.test.mjs tests/physics2-emw-total.test.mjs tests/roster-search-school.test.mjs tests/physics2-advanced-r06.test.mjs tests/physics2-basic-r02.test.mjs tests/physics2-basic-r03.test.mjs tests/r03-record-variants-server.test.mjs tests/r03-record-variants-client.test.mjs tests/physics2-advanced-r07.test.mjs tests/physics2-basic-r04.test.mjs tests/physics2-advanced-r08.test.mjs",
+    "test": "node --test tests/run-tests.mjs tests/student-merge.test.mjs tests/share-navigation.test.mjs tests/share-preview.test.mjs tests/physics2-r11.test.mjs tests/conditional-explanations.test.mjs tests/physics2-r12.test.mjs tests/physics2-advanced-r02.test.mjs tests/physics1-r06-q04-revision.test.mjs tests/physics2-advanced-r03.test.mjs tests/physics2-r13.test.mjs tests/physics1-r16-versioning.test.mjs tests/physics2-r14.test.mjs tests/physics2-advanced-r04.test.mjs tests/portal-comprehensive-reports.test.mjs tests/physics2-r15.test.mjs tests/physics2-advanced-r04-versioning.test.mjs tests/physics2-advanced-r05.test.mjs tests/physics2-emw-total.test.mjs tests/roster-search-school.test.mjs tests/physics2-advanced-r06.test.mjs tests/physics2-basic-r02.test.mjs tests/physics2-basic-r03.test.mjs tests/r03-record-variants-server.test.mjs tests/r03-record-variants-client.test.mjs tests/physics2-advanced-r07.test.mjs tests/physics2-basic-r04.test.mjs tests/physics2-advanced-r08.test.mjs tests/learning.test.mjs tests/learning-server.test.mjs tests/learning-concepts.test.mjs tests/learning-sheets.test.mjs tests/learning-integrity.test.mjs tests/learning-teacher.test.mjs",
     "serve": "python3 -m http.server 8080 -d site"
   },
-  "description": "Young’s Physics v3.7.20 · Physics 2 Advanced weekly review 8, thermodynamics and electric fields."
+  "description": "Young’s Physics v3.8.0 · 소문항 채점과 학생별 맞춤 학습 및 월간 리포트"
 }

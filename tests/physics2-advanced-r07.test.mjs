@@ -1,3 +1,4 @@
+import {beforeLearning} from './fixtures/learning-integrity.mjs';
 import {release, beforeBasicR04} from './fixtures/current-release.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,12 +51,12 @@ test('첨부 문제·해설 PDF의 실제 SHA256 보존, 원본4쪽과7개 문�
  assert.equal(exam.reviewedSolutionPdf,'assets/documents/physics2-advanced/r07-reviewed-solution.pdf');assert.equal(bytes('site/'+exam.reviewedSolutionPdf).subarray(0,4).toString(),'%PDF');
 });
 
-test('기존48개 정의와33개 문제은행 및 R03 복구·학생링크·서버 코드가 그대로 유지됨',()=>{
+test('기존 48개 정의와 33개 문제은행 원본 및 학습 기능 추가 전 서버·학생 링크 검증',()=>{
  assert.equal(Object.keys(baseline.examHashes).length,48);
  for(const [id,expected] of Object.entries(baseline.examHashes)){const old=clone(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(id=>id!==ID&&id!=='physics2-advanced-r08');assert.equal(objectSha(beforeBasicR04(old)),expected,id);}
  for(const [file,expected] of Object.entries(baseline.existingBankHashes))assert.equal(sha(bytes(file)),expected,file);
- for(const [file,expected] of Object.entries(baseline.protectedFiles))assert.equal(sha(bytes(file)),expected,file);
- for(const [file,expected] of Object.entries(baseline.htmlHashes)){const html=read(file);assert.match(html,release.catalogPattern);assert.equal(sha(html.replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix')),expected,file);}
+ for(const [file,expected] of Object.entries(baseline.protectedFiles))assert.equal(sha(beforeLearning(file,bytes(file))),expected,file);
+ for(const [file,expected] of Object.entries(baseline.htmlHashes)){const html=read(file);assert.match(html,release.catalogPattern);assert.equal(sha(beforeLearning(file,html).replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix')),expected,file);}
  assert.deepEqual(catalog.courses,baseline.courses);const policy=clone(catalog.operatingPolicy);policy.weeklyRounds['physics2-advanced']=policy.weeklyRounds['physics2-advanced'].filter(r=>r!==7&&r!==8);assert.deepEqual(policy,baseline.operatingPolicy);
  const normal=YP.getExam('physics2-basic-r03'),archive=YP.getExam('physics2-basic-r03-concept16-archive');assert.equal(normal.questionCount,8);assert.equal(archive.questionCount,16);assert.equal(archive.recordOnly,true);
  for(const count of [8,16]){const record={examId:normal.examId,studentId:'synthetic-r07-check',token:'unchanged-token',fingerprint:'unchanged-fingerprint',scoring:Array(count),resultInputs:Array(count).fill('1')};const resolved=YP.getExamForRecord(record);assert.equal(resolved.questions.length,count);assert.equal(resolved.examId,normal.examId);assert.equal(record.token,'unchanged-token');assert.equal(record.fingerprint,'unchanged-fingerprint');}

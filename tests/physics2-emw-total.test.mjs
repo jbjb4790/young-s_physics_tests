@@ -1,3 +1,4 @@
+import {beforeLearning} from './fixtures/learning-integrity.mjs';
 import {release, beforeBasicR04} from './fixtures/current-release.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -99,8 +100,8 @@ test('기존45시험 불변: EMW활성화·심화총괄r05연결만 예외',()=>
 test('기존 문항JSON 보존: 활성화한 EMW 하나만 예외',()=>{for(const [f,h] of Object.entries(snap.existingQuestionFiles)){if(f.endsWith('/'+ID+'.json')||f.endsWith('/physics2-advanced-total.json'))continue;assert.equal(hash(f),h,f)}});
 test('기존 모든 문제PDF·이미지 바이트보존',()=>{for(const [f,h] of Object.entries(snap.existingAssets))assert.equal(hash(f),h,f)});
 test('20보호파일 SHA256 동일: 서버·코어·API·배포·포털·로고·학생관리',()=>{assert.equal(Object.keys(snap.protectedFiles).length,20);for(const [f,h] of Object.entries(snap.protectedFiles))if(!['site/assets/app.js', 'site/assets/styles.css', 'apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),h,f)});
-test('보고서 확장과 R03 기록별 정의 선택을 역치환하면 이전 코드SHA 동일',()=>{
- let t=read('site/assets/report.js').replace('const {record,exam}=YP.resolveRecordDetail(data);','const record=data.record,baseExam=YP.getExam(record.examId),exam=YP.mergeExamQuestions(baseExam,data.questions||[]);');assert.equal(hashText(t),ext.targetSha256);
+test('학습 기록과 보고서 확장 및 R03 버전 선택을 되돌리면 이전 코드 해시와 일치한다',()=>{
+ let t=beforeLearning('site/assets/report.js',read('site/assets/report.js')).replace('const {record,exam}=YP.resolveRecordDetail(data);','const record=data.record,baseExam=YP.getExam(record.examId),exam=YP.mergeExamQuestions(baseExam,data.questions||[]);');assert.equal(hashText(t),ext.targetSha256);
  t=t.replace(ext.insertedFunction,'')
  .replace('${YP.escapeHTML(exam.reviewSummary||"원문 시험지와 공식 해설지를 문항별로 재계산하고, 조건·정답·수식·단위를 검수한 데이터입니다.")}','원문 시험지와 공식 해설지를 문항별로 재계산하고, 조건·정답·수식·단위를 검수한 데이터입니다.')
  .replace('<h4>${YP.escapeHTML(q.answerHeading||"검수된 정답·모범답안")}</h4>','<h4>검수된 정답·모범답안</h4>')

@@ -1,3 +1,4 @@
+import {beforeLearning} from './fixtures/learning-integrity.mjs';
 import {release, beforeBasicR04} from './fixtures/current-release.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,10 +43,10 @@ test('기존 29개 독립 문항은행 JSON과 서버·로고·학생링크 등 
  for(const [f,expected] of Object.entries(base.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(sha(f),expected,f);
 });
 
-test('기존 3개 HTML은 변경된 JS 캐시쿼리만 갱신, 마크업 그대로',()=>{
+test('학습 기능과 캐시 변경을 되돌린 3개 HTML이 기존 마크업과 일치한다',()=>{
  for(const [f,expected] of Object.entries(base.htmlBaseline)){
   const prior={catalog:'3.7.12-emw-20261110',core:'3.7.5',api:f.endsWith('index.html')?'3.6.5':'3.6.3',app:'3.7.13',report:'3.7.12',portal:'3.7.8'};
-  const modified=read(f).replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix').replace(/(catalog|core|api|app|report|portal)\.js\?v=3\.7\.17-r03-fix/g,(_,name)=>name+'.js?v='+prior[name]);
+  const modified=beforeLearning(f,read(f)).replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix').replace(/(catalog|core|api|app|report|portal)\.js\?v=3\.7\.17-r03-fix/g,(_,name)=>name+'.js?v='+prior[name]);
   assert.equal(crypto.createHash('sha256').update(modified).digest('hex'),expected,f);
  }
 });

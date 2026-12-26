@@ -50,7 +50,7 @@ function setup({popupBlocked=false,detailBehavior=null,reports=null}={}) {
   };
   const ctx={window:{open:fakePopup,location:loc},location:loc,document,URL,URLSearchParams,YP,YP_API:{apiUrl:'https://script.google.com/macros/s/DEPLOYTEST_x7/exec',async getStudentExamDetail(token,fp,rt){calls.push({type:'authorized-api',token,fp,rt});if(detailBehavior)return detailBehavior(token,fp,rt);return {record:{token:rt,fingerprint:'report-fingerprint_secret',examId:report.examId},serverInstanceId:'server-123'}}},console,Number,String,Math,setTimeout(){}};
   vm.createContext(ctx);
-  vm.runInContext(source.replace('document.addEventListener("DOMContentLoaded",init);','globalThis.__portalTest={state,renderOverview,renderAssessmentList,testCard,bindTestButtons,openComprehensiveReport,renderTab,reportURL};'),ctx);
+  vm.runInContext(source.replace('document.addEventListener("DOMContentLoaded",init);','globalThis.__portalTest={state,renderShell,renderOverview,renderAssessmentList,testCard,bindTestButtons,openComprehensiveReport,renderTab,reportURL};'),ctx);
   const state=ctx.__portalTest.state;
   state.token='stud_123';state.fp='stud_fp';state.serverInstanceId='server-123';
   state.data={student:{name:'데모학생',school:'데모학교'},reports:records,cumulative:{testCount:records.length,weeklyCount:records.filter(x=>x.assessmentType!=='comprehensive').length,comprehensiveCount:records.filter(x=>x.assessmentType==='comprehensive').length,counts:{full:20,partial:2,wrong:2},averagePercent:88,latestPercent:90,units:[],strongUnits:[],weakUnits:[],trend:[]}};
@@ -127,10 +127,39 @@ test('총괄평가가 없는 학생의 누적 요약에는 빈 성적표 전용 
   assert.doesNotMatch(dom('portalTabContent').innerHTML,/portal-comprehensive-spotlight/);
 });
 
-test('버전 갱신과 반응형·인쇄 스타일 확인; Apps Script 변경 없이 기존 보고서 페이지로 연결',()=>{
-  assert.match(html,/assets\/portal\.js\?v=3\.7\.17-r03-fix/);
+test('버전 갱신과 반응형·인쇄 스타일 및 기존 성적표 연결을 확인한다',()=>{
+  assert.match(html,/assets\/portal\.js\?v=3\.8\.0(?=["'])/);
   assert.match(html,/assets\/styles\.css\?v=3\.7\.8/);
   assert.match(css,/portal-comprehensive-spotlight/);
   assert.match(css,/@media print\{\.portal-comprehensive-spotlight/);
   assert.match(source,/reportURL\(record\.token,record\.fingerprint\)/);
+});
+
+test('모바일 학생 메뉴와 누적 요약에서 학습 화면으로 이동하면 이전 시험의 상세 영역을 비운다', () => {
+  const {ctx, dom} = setup();
+  const navigations = [];
+  ctx.YP.requirePortalVariantSupport = () => {};
+  ctx.window.YPLearningUI = {
+    leavePortal() { navigations.push('leave'); },
+    portal(host, state) {
+      navigations.push('study');
+      assert.equal(host, dom('portalTabContent'));
+      assert.equal(state, ctx.__portalTest.state);
+    }
+  };
+  ctx.__portalTest.renderShell();
+  const mobile = dom('portalRoot').innerHTML.match(/<nav class="yp-mobile-tabs"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(mobile);
+  assert.deepEqual([...mobile[1].matchAll(/data-portal-tab="([^"]+)"/g)].map(m => m[1]),
+    ['overview', 'weekly', 'comprehensive', 'wrong', 'study']);
+  assert.match(dom('portalTabContent').innerHTML, /<button type="button"[^>]* id="ypPortalStart">/);
+  ctx.__portalTest.state.detail = {token: 'old'};
+  dom('portalDetail').innerHTML = '이전 시험';
+  dom('ypPortalStart').onclick();
+  assert.equal(ctx.__portalTest.state.activeTab, 'study');
+  assert.equal(ctx.__portalTest.state.detail, null);
+  assert.equal(dom('portalDetail').innerHTML, '');
+  ctx.__portalTest.renderTab('overview');
+  assert.equal(ctx.__portalTest.state.activeTab, 'overview');
+  assert.deepEqual(navigations, ['leave', 'leave', 'study', 'leave']);
 });

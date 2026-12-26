@@ -1,0 +1,519 @@
+{
+  "version": "3.8.0",
+  "base": "3.7.20",
+  "changed": {
+    "apps-script/Code.gs": {
+      "sha256": "8765a700750f047b4d8d464e40c395ca0e74efad53e7d531a490a3b4dc865ec8",
+      "baseSha256": "3b1d751f4825720211ee7b2abc56c40ecf1256ea13e7a3f478b6ee60632f2c41",
+      "reverse": [
+        [
+          1221,
+          1282,
+          ""
+        ],
+        [
+          2644,
+          2847,
+          ""
+        ],
+        [
+          31325,
+          31751,
+          ""
+        ],
+        [
+          46325,
+          46385,
+          ""
+        ],
+        [
+          51414,
+          51443,
+          ""
+        ],
+        [
+          89993,
+          97073,
+          ""
+        ],
+        [
+          100018,
+          100336,
+          "r03Calc=r03Write?calculateScoringFromQuestions_(r03Write.questions,input.resultInputs||[],input.partialModes||[],r03Write.context.exam,effectiveEncoding):null"
+        ],
+        [
+          101153,
+          101153,
+          "    const calc=r03Calc||calculateScoring_(String(input.examId),input.resultInputs||[],input.partialModes||[],effectiveEncoding);\n"
+        ],
+        [
+          101448,
+          101475,
+          ""
+        ],
+        [
+          103509,
+          103789,
+          ""
+        ],
+        [
+          103947,
+          104097,
+          ""
+        ],
+        [
+          105275,
+          105584,
+          ""
+        ],
+        [
+          106485,
+          106794,
+          "r03Calc=r03Write?calculateScoringFromQuestions_(r03Write.questions,input.resultInputs||[],input.partialModes||[],r03Write.context.exam,effectiveEncoding):null"
+        ],
+        [
+          107577,
+          107577,
+          "        const calc=r03Calc||calculateScoringFromQuestions_(questionCache[examId],input.resultInputs||[],input.partialModes||[],exam,effectiveEncoding);\n"
+        ],
+        [
+          108144,
+          108180,
+          ""
+        ],
+        [
+          108745,
+          108829,
+          ""
+        ],
+        [
+          109281,
+          109318,
+          ""
+        ],
+        [
+          133315,
+          142346,
+          ""
+        ],
+        [
+          158681,
+          159959,
+          ""
+        ],
+        [
+          160725,
+          160758,
+          ";\n  if(!constantTimeEqual_(String(row.Fingerprint||\"\"),String(fp))) throwApiError_(\"FINGERPRINT_MISMATCH\",\"요청한 학생과 서버에서 불러온 학생 정보가 일치하지 않습니다. 교사에게 새 결과 링크를 요청해 주세요.\",{serverInstanceId:getServerInstanceId_()});\n  const recomputed=makeFingerprint_(String(row.Token),String(row.IdentitySeed||\"\"));\n  if(!constantTimeEqual_(recomputed,String(row.Fingerprint||\"\"))) throwApiError_(\"FINGERPRINT_INTEGRITY\",\"서버 토큰·지문 무결성 검증에 실패했습니다. 교사용 화면에서 해당 학생 링크를 다시 발급해 주세요.\",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber});\n  const rawSchool=String(row.School||\"\").trim(),school=normalizeSchool_(rawSchool);\n  const identityMatches=schoolIdentityVariants_(rawSchool).some(function(candidate){return constantTimeEqual_(makeIdentityDigest_(String(row.ExamId),String(row.CourseId),candidate,String(row.Name)),String(row.IdentityDigest));});\n  if(!identityMatches) throwApiError_(\"IDENTITY_INTEGRITY\",\"학생 식별 정보 무결성 검증에 실패했습니다.\",{serverInstanceId:getServerInstanceId_(),rowNumber:found.rowNumber}"
+        ]
+      ]
+    },
+    "site/assets/api.js": {
+      "sha256": "c161900410016313cf047b18920a3cf1bd53c9bf6a15b2120faa973a89712b4d",
+      "baseSha256": "9ea69f82a851fecb011250a08b4469ec202892f618887a7a220d76d96b64a222",
+      "reverse": [
+        [
+          197,
+          8184,
+          ""
+        ],
+        [
+          25860,
+          26222,
+          ""
+        ],
+        [
+          31018,
+          31490,
+          "saveReport(record){this._validateVariantRecordWrite(record"
+        ],
+        [
+          31707,
+          31758,
+          ""
+        ],
+        [
+          34817,
+          34984,
+          "o.originalRetry||q.originalRetry,similarProblem:o.similarProblem||"
+        ],
+        [
+          36820,
+          37507,
+          "const key=this._demoStudentKey(record),slug=Array.from(new TextEncoder().encode(key)).slice(0,16).map(x=>x.toString(16).padStart(2,\"0\")).join(\"\")||\"student\";return {studentId:`demo-stu-${slug}`,portalToken:`demo-portal-${slug}`,portalFingerprint:`demo-portal-fp-${slug}`,school:YP.normalizeSchool(record.school),name:String(record.name||\"\"),grade:String(record.grade||\"\"),classNo:String(record.classNo||\"\"),createdAt:record.createdAt||new Date().toISOString(),updatedAt:record.updatedAt||new Date().toISOString()}"
+        ],
+        [
+          37868,
+          42804,
+          ""
+        ],
+        [
+          42892,
+          43266,
+          "bootstrap\")return {ok:true,demo:true"
+        ],
+        [
+          54767,
+          55516,
+          "importMode===\"upsert\"){const key=[YP.recordVariantKey(input),YP.normalizeIdentity(school),YP.normalizeIdentity(name)].join(\"|\");existing=rows.find(r=>!YP.getRecordVariantInfo(r)?.conflict&&[YP.recordVariantKey(r),YP.normalizeIdentity(YP.normalizeSchool(r.school)),YP.normalizeIdentity(r.name)].join(\"|\")===key)||null}"
+        ],
+        [
+          56052,
+          56973,
+          "token,fingerprint:fp,name,school,studentKey,courseId:exam.courseId,createdAt:existing?.createdAt||now,updatedAt:now,scoring:calc.scoring,score:calc.score,maxScore:calc.maxScore,percent:calc.percent,counts:calc.counts,...(YP.hasRecordVariants(exam)?{recordVariant:exam.recordVariant||\"\",resolvedExamId:exam.resolvedExamId||exam.examId,recordVariantConflict:false}:{})},portal=this._demoStudentProfile(base),row={...base,studentId:existing?.studentId||input.studentId||"
+        ]
+      ]
+    },
+    "site/assets/app.js": {
+      "sha256": "df170d35adf527b2721226209eb43b49b48180427837da25872225784936a403",
+      "baseSha256": "b8e8ca6608311da7e84d179d689d896641e737e7a413f066bdcaf112ead28578",
+      "reverse": [
+        [
+          276,
+          299,
+          ""
+        ],
+        [
+          6427,
+          6502,
+          ""
+        ],
+        [
+          9856,
+          10075,
+          ""
+        ],
+        [
+          10418,
+          11224,
+          ""
+        ],
+        [
+          12287,
+          12536,
+          "oldInputs[i]??state.inputs[i]??\"\");state.partialModes=Array(state.exam.questionCount||0).fill(false).map((_,i)=>oldModes[i]??state.partialModes[i]??false);\n     renderExamNotice();renderQuestions();renderAnswerEditor();updateScore"
+        ],
+        [
+          17607,
+          17642,
+          ""
+        ],
+        [
+          17789,
+          17822,
+          ""
+        ],
+        [
+          18327,
+          18360,
+          ""
+        ],
+        [
+          18459,
+          18520,
+          ""
+        ],
+        [
+          25850,
+          25996,
+          "data=await YP_API.saveQuestionAnswers(examId,questions,$(\"answerRevisionNote\")?.value||\"\")"
+        ],
+        [
+          27146,
+          27270,
+          "data=await YP_API.clearQuestionAnswerOverrides(state.exam.examId,[])"
+        ],
+        [
+          27799,
+          27832,
+          ""
+        ],
+        [
+          28019,
+          28108,
+          ""
+        ],
+        [
+          30276,
+          31847,
+          "state.inputs[i]=vals[i]??\"\";$(`qInput${i}`).value=state.inputs[i];updateQuestion(i)}updateScore();$(\"pasteMessage\").textContent=vals.length===n?`${n}개 값을 적용했습니다.`:`${vals.length}개 값을 읽었습니다. ${vals.length<n?\"뒤쪽은 미입력으로 유지\":\"초과 값은 적용하지 않음\"}했습니다.`}\n function fillSample(){state.forceNewStudent=false;state.exam.questions.forEach((q,i)=>{let v;if(q.inputMode===\"objective-choice\"){const key=Number(q.answerKey)||1;v=i%6===2?String(key%5+1):String(key)}else if(q.inputMode===\"binary\")v=i%6===2||i%9===5?\"0\":\"1\";else if(q.inputMode===\"points\")v=[4,3,2,4,1][i-20]??\"3\";else v=i%5===2?\"0\":i%4===1?(q.maxPoints>2?String(Math.max(2,Math.round(q.maxPoints*.6))):\"P1\"):\"1\";state.inputs[i]=v;$(`qInput${i}`).value=v;updateQuestion(i)});updateScore();$(\"studentName\").value=\"김물리\";$(\"school\").value=\"영스고\";$(\"grade\").value=\"2\";YP.toast(\"예시 입력을 채웠습니다.\")}\n function clearAll(){if(!confirm(\"현재 입력을 모두 지울까요?\"))return;state.inputs.fill(\"\");state.partialModes.fill(false);state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);state.exam.questions.forEach((q,i)=>{$(`qInput${i}`).value=\"\";if($(`partial${i}`))$(`partial${i}`).checked=false;updateQuestion(i)});updateScore();$(\"cancelEditBtn\").classList.add(\"hidden\""
+        ],
+        [
+          33176,
+          33243,
+          ""
+        ],
+        [
+          38083,
+          38129,
+          ""
+        ],
+        [
+          47109,
+          47281,
+          "state.selectedStudentId=result.targetStudentId;state.editToken=null;state.forceNewStudent=false"
+        ],
+        [
+          48226,
+          48272,
+          ""
+        ],
+        [
+          50216,
+          51138,
+          "if(!state.exam)return;state.inputs=Array(state.exam.questionCount||0).fill(\"\");state.partialModes=Array(state.exam.questionCount||0).fill(false);state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);state.exam.questions.forEach((q,i)=>{const input=$(`qInput${i}`),partial=$(`partial${i}`);if(input)input.value=\"\";if(partial)partial.checked=false;updateQuestion(i)});updateScore();$(\"cancelEditBtn\").classList.add(\"hidden\")}\n function selectRosterStudent(studentId){const st=studentById(studentId);if(!st)return;const changing=String(state.selectedStudentId||\"\")!==String(studentId),unsaved=changing&&!state.editToken&&state.inputs.some(v=>String(v??\"\").trim()!==\"\""
+        ],
+        [
+          64685,
+          65127,
+          ";if(state.editToken&&String(state.selectedStudentId||\"\")!==String(p?.studentId||\"\")){resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent()}"
+        ],
+        [
+          65556,
+          65589,
+          "if(state.editToken)resetScoreEntryForStudentSwitch();state.editToken=null"
+        ],
+        [
+          67641,
+          67778,
+          ""
+        ],
+        [
+          68882,
+          69237,
+          ""
+        ],
+        [
+          69414,
+          70563,
+          "state.editToken=data.record.token;state.editRecord=data.record;state.selectedStudentId=data.studentPortal?.studentId||data.record.studentId||state.selectedStudentId;state.forceNewStudent=false;state.serverInstanceId=String(data.serverInstanceId||state.serverInstanceId||\"\");\n     const portal=data.studentPortal||studentById(state.selectedStudentId),url=portal?portalURL(portal,state.serverInstanceId):reportURL(data.record.token,data.record.fingerprint,state.serverInstanceId);await YP.copyText(portal?portalCopyPayload(portal,state.serverInstanceId):url);showLinkModal(data,url);await refreshReports();$(\"cancelEditBtn\").classList.remove(\"hidden\""
+        ],
+        [
+          70753,
+          70785,
+          ""
+        ],
+        [
+          70908,
+          70944,
+          ""
+        ],
+        [
+          71508,
+          71540,
+          ""
+        ],
+        [
+          71865,
+          71946,
+          ""
+        ],
+        [
+          73862,
+          73894,
+          ""
+        ],
+        [
+          78654,
+          78724,
+          "$(\"studentName\").value=r.name;$(\"school\").value=YP.normalizeSchool(r.school)===\"미기입\"?\"\":r.school;$(\"grade\").value=r.grade||\"\";$(\"classNo\").value=r.classNo||\"\";$(\"teacherMemo\").value=r.teacherMemo||\"\";state.inputs=editableInputsForRecord(r,state.exam);state.partialModes=[...(r.partialModes||[])];state.editToken=r.token;state.editRecord=r;state.selectedStudentId=r.studentId||null;state.forceNewStudent=false;state.inputEncoding=r.inputEncoding||(YP.usesObjectiveChoiceNumbers(state.exam)?\"legacy-binary\":\"\");state.exam.questions.forEach((q,i)=>{$(`qInput${i}`).value=state.inputs[i]??\"\";if($(`partial${i}`))$(`partial${i}`).checked=!!state.partialModes[i];updateQuestion(i)});updateScore();renderStudentSelector();renderSelectedStudentQuickPanel();$(\"cancelEditBtn\").classList.remove(\"hidden\");"
+        ],
+        [
+          78936,
+          78953,
+          ""
+        ],
+        [
+          93203,
+          93444,
+          ""
+        ],
+        [
+          94290,
+          94890,
+          "$(\"courseSelect\").onchange=renderExamOptions;$(\"examSelect\").onchange=()=>loadExam();$(\"studentProfileSelect\").onchange=e=>{const id=e.target.value;if(id){if(state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();applyStudentProfile(id)}else{if(state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();state.selectedStudentId=null;state.forceNewStudent=false;renderStudentSelector"
+        ],
+        [
+          100075,
+          100108,
+          ""
+        ]
+      ]
+    },
+    "site/assets/portal.js": {
+      "sha256": "d642ee8d3dc4a3a610fad3b621afb02d5970019d314f9d44b58861c7a4059fcf",
+      "baseSha256": "2f6406c3ceab21837930ef216f939ffe8b14b42937e2116eb989e45672412ca6",
+      "reverse": [
+        [
+          13,
+          35,
+          ""
+        ],
+        [
+          5505,
+          5895,
+          ""
+        ],
+        [
+          7133,
+          7342,
+          ""
+        ],
+        [
+          8019,
+          8244,
+          ""
+        ],
+        [
+          11964,
+          12040,
+          ""
+        ],
+        [
+          19049,
+          19831,
+          "hell=$(\"portalDetail\");shell.innerHTML=`<div class=\"card error-box\"><h2>시험 결과를 불러오는 중입니다.</h2><p class=\"muted\">학생 통합 링크 소유권과 시험 기록을 확인하고 있습니다.</p></div>`;shell.scrollIntoView({behavior:\"smooth\",block:\"start\"});\n   try{const detail=await YP_API.getStudentExamDetail(state.token,state.fp,reportToken),resolved=YP.resolveRecordDetail(detail),record=resolved.record,exam=resolved.exam;detail.record=record;if(!exam)throw new Error(\"연결된 시험 설정을 찾을 수 없습니다.\");state.detail={...detail,exam};state.detailToken=reportToken;state.detailTarget=targetQuestion;renderExamDetail(detail,exam,targetQuestion)}catch(e){"
+        ],
+        [
+          23476,
+          23526,
+          ""
+        ],
+        [
+          31024,
+          32689,
+          "res.classList.remove(\"hidden\");reveal.classList.remove(\"hidden\");submit.classList.add(\"hidden\");resetBtn.classList.remove(\"hidden\");simCard.classList.remove(\"locked\");simControls.classList.remove(\"hidden\");lock.classList.add(\"hidden\")};resetBtn.onclick=()=>{reset(group);res.classList.add(\"hidden\");reveal.classList.add(\"hidden\");submit.classList.remove(\"hidden\");resetBtn.classList.add(\"hidden\");simCard.classList.add(\"locked\");simControls.classList.add(\"hidden\");lock.classList.remove(\"hidden\");reset(`portalSimilarChoiceGroup${q.no}`);$(`portalSimilarResult${q.no}`)?.classList.add(\"hidden\");$(`portalSimilarSubmit${q.no}`)?.classList.remove(\"hidden\");$(`portalSimilarReset${q.no}`)?.classList.add(\"hidden\")}}\n function bindSimilar(q){const cfg=YP.normalizeChoiceChallenge(q.similarProblem||{}),group=`portalSimilarChoiceGroup${q.no}`,res=$(`portalSimilarResult${q.no}`),submit=$(`portalSimilarSubmit${q.no}`),resetBtn=$(`portalSimilarReset${q.no}`);if(!submit||!resetBtn)return;submit.onclick=()=>{const value=selected(group);if(!value)return YP.toast(\"동형 문제의 정답 보기를 하나 선택하세요.\");const ok=YP.checkChoiceAnswer(value,cfg);grade(group,value,cfg.correctChoice);res.innerHTML=`${ok?`<b class=\"correct-text\">정답입니다.</b>`:`<b class=\"wrong-text\">정답과 다릅니다.</b>`}<hr><b>정답</b><div>${htmlText(cfg.answer)}</div><b class=\"block-label\">해설</b><div>${htmlText(cfg.explanation)}</div>`"
+        ]
+      ]
+    },
+    "site/assets/report.js": {
+      "sha256": "1a84f6221153060c38c502b32b6f53f1db2fe29fc5287146537f771a6fac44f1",
+      "baseSha256": "2756a371e3e50d37db842f7c7b44815a517095717d8326c6a8dc2e9260f5accf",
+      "reverse": [
+        [
+          14178,
+          14228,
+          ""
+        ],
+        [
+          25147,
+          25286,
+          ""
+        ],
+        [
+          26906,
+          27044,
+          ""
+        ]
+      ]
+    },
+    "site/index.html": {
+      "sha256": "28ab46e7460e24f27e22cee4652b9adcc372ed12b139136f75bae02c013dbc43",
+      "baseSha256": "b6ef4622149e6050a39d07fee0f0c9d2cec35eea6ac1390c3b8df336d073733a",
+      "reverse": [
+        [
+          351,
+          476,
+          ""
+        ],
+        [
+          2390,
+          2523,
+          "40개</b><small>복습·총괄 평가</small></div></div>\n   <div class=\"hero-stat\"><span class=\"hero-stat-icon\">ƒ</span><div><b>152"
+        ],
+        [
+          5447,
+          5544,
+          ""
+        ],
+        [
+          7264,
+          7356,
+          ""
+        ],
+        [
+          9986,
+          10343,
+          ""
+        ],
+        [
+          11460,
+          11536,
+          ""
+        ],
+        [
+          26885,
+          27091,
+          ""
+        ],
+        [
+          28177,
+          28180,
+          "7.17-r03-fix"
+        ],
+        [
+          28427,
+          28784,
+          "app.js?v=3.7.17-r03-fix"
+        ]
+      ]
+    },
+    "site/portal.html": {
+      "sha256": "192b5dc40afa6192c8af35063341577bdf4959328eaa3d6600866491ef246e68",
+      "baseSha256": "a896d7ec006d049f2ab2558a3177d9d52fe7f04f2b67103e4d32c18c6f219779",
+      "reverse": [
+        [
+          1306,
+          1431,
+          ""
+        ],
+        [
+          2389,
+          2487,
+          ""
+        ],
+        [
+          3786,
+          3789,
+          "7.17-r03-fix"
+        ],
+        [
+          3929,
+          4289,
+          "portal.js?v=3.7.17-r03-fix"
+        ]
+      ]
+    },
+    "site/report.html": {
+      "sha256": "685cb9381064a2ec7c898cd3c6a63434a2e9f4d834da0ab748c020b0b49f4b42",
+      "baseSha256": "51385ffdc879227e2dc2f753bd4277d3c5e5696f1b0af047f63c9e67cb0b0f55",
+      "reverse": [
+        [
+          353,
+          412,
+          ""
+        ],
+        [
+          2152,
+          2155,
+          "7.17-r03-fix"
+        ],
+        [
+          2255,
+          2382,
+          "report.js?v=3.7.17-r03-fix"
+        ]
+      ]
+    }
+  },
+  "added": {
+    "site/assets/data/learning-tags.js": "8201254b96150a75936120cb79dc7f3ecd15df0686f24b9a08375e4bc059e7c5",
+    "site/assets/learning-concepts.js": "a6d697e748b3edc57fca388d9a3e28197f9cbfec23f3bd5e3f28fd5275772f0b",
+    "site/assets/learning-grading.js": "c885f63a35d795effd488ba9befc36552f0f9a24d0d2f6fb229953c639980659",
+    "site/assets/learning-sheets.js": "8975de7b6178119e6e92e06409e736d29d6b62f268b60b986eaa540e04dfdabd",
+    "site/assets/learning-sheets.css": "1b7dd0a9d18582feb2f96904edcb9eb067b459cafd31415f6b6f548edbf629dd",
+    "site/assets/learning.js": "ef5409c060584e122833de5866fa026062ffc226b0e341d87c90f36f5b881d03",
+    "site/assets/learning-ui.js": "d64576bf44f5bd9e8fac0b805da075dc5a9d03d69dc518548c001f87ac1ef4dc",
+    "site/assets/learning.css": "fd689c51d7075785569c74e068b87b47e7357abb0e34e749020d4d0aad144bf8"
+  }
+}

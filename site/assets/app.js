@@ -1,5 +1,5 @@
 (function(){
- const state={exam:null,inputs:[],partialModes:[],editToken:null,editRecord:null,batchRows:[],batchMeta:null,reports:[],students:[],classes:[],unassignedStudents:[],selectedClassId:"",selectedStudentId:null,forceNewStudent:false,serverInstanceId:"",examLoadSeq:0,answerEditorDirty:false,inputEncoding:"",mergePreview:null,mergeRequestSeq:0,assignTargetClassId:"",assignStudentId:"",assignBusy:false,rosterTargetClassId:"",rosterBusy:false,schoolEditStudentId:"",schoolEditBusy:false};
+ const state={exam:null,inputs:[],partialModes:[],editToken:null,editRecord:null,batchRows:[],batchMeta:null,reports:[],students:[],classes:[],unassignedStudents:[],selectedClassId:"",selectedStudentId:null,forceNewStudent:false,serverInstanceId:"",examLoadSeq:0,entrySeq:0,rosterSeq:0,answerEditorDirty:false,inputEncoding:"",mergePreview:null,mergeRequestSeq:0,assignTargetClassId:"",assignStudentId:"",assignBusy:false,rosterTargetClassId:"",rosterBusy:false,schoolEditStudentId:"",schoolEditBusy:false};
  const $=id=>document.getElementById(id);
  const AUTH_ERROR_CODES=new Set(["AUTH_REQUIRED","AUTH_INVALID","AUTH_EXPIRED","AUTH_REVOKED"]);
  function defaultInputEncoding(exam){return YP.usesObjectiveChoiceNumbers(exam)?"objective-choice-v1":""}
@@ -69,7 +69,7 @@
      updateConnectionUI();setAuthModalState(e.message);$("reportsBody").innerHTML=`<tr><td colspan="6">Apps Script 자동 연결 실패: ${YP.escapeHTML(e.message)}</td></tr>`;setTimeout(openSettings,350)
    }
  }
- function handleAuthFailure(e){if(isAuthError(e)){YP_API.clearSession();updateConnectionUI();setAuthModalState(e.message);openSettings();return true}return false}
+ function handleAuthFailure(e){if(isAuthError(e)){state.entrySeq++;state.rosterSeq++;window.YPLearningUI?.closeTeacher(true);YP_API.clearSession();updateConnectionUI();setAuthModalState(e.message);openSettings();return true}return false}
  function initCourses(){
    $("courseSelect").innerHTML=YP.catalog.courses.filter(c=>c.active).map(c=>`<option value="${c.courseId}">${YP.escapeHTML(c.courseName)}</option>`).join("");
    $("courseSelect").value="physics1-basic";renderExamOptions();
@@ -106,17 +106,34 @@
    const examId=$("examSelect").value,seq=++state.examLoadSeq,record=options.record||(options.preserveInputs&&state.editToken&&state.editRecord?.examId===examId?state.editRecord:null),base=YP.applyExamInputPolicy(YP.clone(record?YP.getExamForRecord(record):YP.getExam(examId)));if(!base)return;
    if(base.recordVariantConflict)return YP.toast(base.recordVariantError,7000);
    const preserve=!!options.preserveInputs&&state.exam?.examId===examId,oldInputs=preserve?[...state.inputs]:[],oldModes=preserve?[...state.partialModes]:[];
+   if(!preserve){
+     state.entrySeq++;
+     window.YPGrading?.reset(state,record?.subScores);
+     $("teacherMemo").value=record?.teacherMemo||"";
+     $("pasteValues").value="";$("pasteMessage").textContent="";
+   }
    state.editRecord=record;
    state.exam=base;state.inputs=Array(base.questionCount||0).fill("").map((_,i)=>oldInputs[i]??"");state.partialModes=Array(base.questionCount||0).fill(false).map((_,i)=>!!oldModes[i]);
    if(!preserve){state.editToken=null;state.inputEncoding=defaultInputEncoding(base);$("cancelEditBtn").classList.add("hidden")}
+   // 학생 정보, 수정 토큰, 점수는 같은 시점에 전환한다. 서버 응답으로 이전 학생을 다시 선택하지 않는다.
+   if(options.record){
+     $("studentName").value=record.name;$("school").value=YP.normalizeSchool(record.school)==="미기입"?"":record.school;
+     $("grade").value=record.grade||"";$("classNo").value=record.classNo||"";
+     state.inputs=editableInputsForRecord(record,base);state.partialModes=[...(record.partialModes||[])];
+     state.editToken=record.token;state.selectedStudentId=record.studentId||null;state.forceNewStudent=false;
+     state.inputEncoding=record.inputEncoding||(YP.usesObjectiveChoiceNumbers(base)?"legacy-binary":"");
+     renderStudentSelector();renderSelectedStudentQuickPanel();$("cancelEditBtn").classList.remove("hidden");
+   }
    state.answerEditorDirty=false;if(options.resetBatch!==false)resetBatchPreview();renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();
    if(!(YP_API.demo||YP_API.isAuthenticated())){setAnswerEditorStatus("교사 PIN 인증 후 Google Sheets에 저장된 정답 수정본을 불러오고 편집할 수 있습니다.","auth");return}
    try{
      const data=base.recordOnly&&record?await YP_API.getReport(record.token,record.fingerprint):await YP_API.getQuestions(examId);if(seq!==state.examLoadSeq||$("examSelect").value!==examId)return;
      if(YP.hasRecordVariants(base)&&data.recordVariantsSupported!==true)throw new Error("기존 기록을 보호하려면 Apps Script v3.7.17 업데이트와 시험 설정 동기화가 필요합니다.");
      if(data.record?.recordVariantConflict)throw new Error("저장된 기록의 문항 수를 확인해야 합니다. 기존 점수는 변경하지 않았습니다.");
-     state.exam=YP.mergeExamQuestions(base,data.questions||[]);state.inputs=Array(state.exam.questionCount||0).fill("").map((_,i)=>oldInputs[i]??state.inputs[i]??"");state.partialModes=Array(state.exam.questionCount||0).fill(false).map((_,i)=>oldModes[i]??state.partialModes[i]??false);
-     renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();
+     state.exam=YP.mergeExamQuestions(base,data.questions||[]);state.inputs=Array(state.exam.questionCount||0).fill("").map((_,i)=>state.inputs[i]??"");state.partialModes=Array(state.exam.questionCount||0).fill(false).map((_,i)=>state.partialModes[i]??false);
+     renderExamNotice();renderQuestions();updateScore();
+     if(state.answerEditorDirty)return;
+     renderAnswerEditor();
      if(!options.quiet)setAnswerEditorStatus("Google Sheets의 최신 정답·보기를 불러왔습니다.","ok");
    }catch(e){if(seq!==state.examLoadSeq)return;handleAuthFailure(e);setAnswerEditorStatus("서버 정답을 불러오지 못해 배포본 정답을 표시합니다: "+e.message,"error")}
  }
@@ -146,13 +163,14 @@
  function renderQuestions(){
    const e=state.exam;if(!e){$("questionGrid").innerHTML="";return}
    $("questionGrid").classList.toggle("total-grid",YP.isComprehensive(e));
-   $("questionGrid").innerHTML=e.questions.map((q,i)=>{const modeLabel=q.inputMode==="objective-choice"?"객관식 선택 번호":q.inputMode==="binary"?"객관식 정오":q.inputMode==="points"?"서술형 점수":"문항 성취값";return `<div class="question-input-card ungraded ${q.inputMode||"achievement"}" id="qCard${i}"><div class="q-head"><div><div class="q-title">${q.no}번</div><div class="q-meta">${modeLabel} · ${q.maxPoints}점 · ${YP.escapeHTML(q.unit)}</div></div><span class="badge ${q.reviewStatus}">${YP.reviewLabel(q.reviewStatus)}</span></div>${qInputHTML(q,i)}${q.inputMode==="binary"?`<div class="score-result ungraded binary-result" id="qResult${i}">미입력</div>`:""}</div>`}).join("");
+   $("questionGrid").innerHTML=e.questions.map((q,i)=>{const modeLabel=q.inputMode==="objective-choice"?"객관식 선택 번호":q.inputMode==="binary"?"객관식 정오":q.inputMode==="points"?"서술형 점수":"문항 성취값";return `<div class="question-input-card ungraded ${q.inputMode||"achievement"}" id="qCard${i}"><div class="q-head"><div><div class="q-title">${q.no}번</div><div class="q-meta">${modeLabel} · ${q.maxPoints}점 · ${YP.escapeHTML(q.unit)}</div></div><span class="badge ${q.reviewStatus}">${YP.reviewLabel(q.reviewStatus)}</span></div>${qInputHTML(q,i)}${q.inputMode==="binary"?`<div class="score-result ungraded binary-result" id="qResult${i}">미입력</div>`:""}${window.YPGrading?.block(q,i)||""}</div>`}).join("");
    e.questions.forEach((q,i)=>{
-     const inp=$(`qInput${i}`);inp.value=state.inputs[i]??"";inp.addEventListener("input",()=>{state.inputs[i]=inp.value;updateQuestion(i);updateScore()});
+     const inp=$(`qInput${i}`);inp.value=state.inputs[i]??"";inp.addEventListener("input",()=>{window.YPGrading?.clear(state,i);state.inputs[i]=inp.value;updateQuestion(i);updateScore()});
      inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key==="ArrowDown"){ev.preventDefault();$(`qInput${Math.min(i+1,e.questions.length-1)}`)?.focus()}if(ev.key==="ArrowUp"){ev.preventDefault();$(`qInput${Math.max(i-1,0)}`)?.focus()}if(ev.key==="Backspace"&&!inp.value&&i>0){ev.preventDefault();$(`qInput${i-1}`)?.focus()}});
-     const cb=$(`partial${i}`);if(cb){cb.checked=!!state.partialModes[i];cb.addEventListener("change",()=>{state.partialModes[i]=cb.checked;updateQuestion(i);updateScore()})}
+     const cb=$(`partial${i}`);if(cb){cb.checked=!!state.partialModes[i];cb.addEventListener("change",()=>{window.YPGrading?.clear(state,i);state.partialModes[i]=cb.checked;updateQuestion(i);updateScore()})}
      updateQuestion(i);
    });
+   window.YPGrading?.bind(state,updateQuestion,updateScore);
    document.querySelectorAll(".binary-btn").forEach(b=>b.onclick=()=>setValue(Number(b.dataset.i),b.dataset.v));
    document.querySelectorAll(".objective-choice-btn").forEach(b=>b.onclick=()=>setValue(Number(b.dataset.choiceI),b.dataset.v));
    document.querySelectorAll("button[data-point-i]").forEach(b=>b.onclick=()=>setValue(Number(b.dataset.pointI),b.dataset.v));
@@ -204,16 +222,17 @@
    if(!state.exam)return YP.toast("시험을 먼저 선택하세요.");if(!YP_API.demo&&!YP_API.isAuthenticated()){openSettings();return YP.toast("교사 PIN으로 연결한 뒤 정답을 저장하세요.",5000)};
    let questions;try{questions=collectAnswerEditorQuestions()}catch(e){setAnswerEditorStatus(e.message,"error");return YP.toast(e.message,6000)}
    const btn=$("saveAnswerEditorBtn");btn.disabled=true;btn.textContent="Google Sheets에 저장 중...";
-   try{const examId=state.exam.examId,data=await YP_API.saveQuestionAnswers(examId,questions,$("answerRevisionNote")?.value||"");state.exam=YP.mergeExamQuestions(YP.clone(YP.getExam(examId)),data.questions||[]);state.answerEditorDirty=false;resetBatchPreview();renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();setAnswerEditorStatus(`${data.count||questions.length}개 문항의 정답·보기를 저장했습니다. 다른 컴퓨터와 학생 성적표에도 적용됩니다.`,"ok");YP.toast("정답과 오답 학습 보기를 저장했습니다.",5000)}catch(e){handleAuthFailure(e);setAnswerEditorStatus(e.message,"error");YP.toast(e.message,7000)}finally{btn.disabled=false;btn.textContent="정답·보기 저장"}
+   try{const examId=state.exam.examId,seq=state.examLoadSeq,data=await YP_API.saveQuestionAnswers(examId,questions,$("answerRevisionNote")?.value||"");if(seq!==state.examLoadSeq)return;state.exam=YP.mergeExamQuestions(YP.clone(YP.getExam(examId)),data.questions||[]);state.answerEditorDirty=false;resetBatchPreview();renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();setAnswerEditorStatus(`${data.count||questions.length}개 문항의 정답·보기를 저장했습니다. 다른 컴퓨터와 학생 성적표에도 적용됩니다.`,"ok");YP.toast("정답과 오답 학습 보기를 저장했습니다.",5000)}catch(e){handleAuthFailure(e);setAnswerEditorStatus(e.message,"error");YP.toast(e.message,7000)}finally{btn.disabled=false;btn.textContent="정답·보기 저장"}
  }
  async function resetAnswerOverrides(){
    if(state.exam?.recordOnly)return YP.toast("보관된 기존 기록의 정답은 초기화할 수 없습니다.",5000);
    if(!state.exam)return;if(!YP_API.demo&&!YP_API.isAuthenticated()){openSettings();return YP.toast("교사 PIN으로 연결하세요.",5000)};if(!confirm(`${YP.roundLabel(state.exam)}의 홈페이지 정답 수정본을 모두 삭제하고 배포된 검수 원본으로 되돌릴까요?`))return;
    const btn=$("resetAnswerOverridesBtn");btn.disabled=true;
-   try{const data=await YP_API.clearQuestionAnswerOverrides(state.exam.examId,[]);state.exam=YP.mergeExamQuestions(YP.clone(YP.getExam(state.exam.examId)),data.questions||[]);resetBatchPreview();renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();setAnswerEditorStatus(`수정본 ${data.deleted||0}개를 삭제하고 검수 원본으로 되돌렸습니다.`,"ok");YP.toast("시험 정답을 검수 원본으로 되돌렸습니다.",5000)}catch(e){handleAuthFailure(e);setAnswerEditorStatus(e.message,"error");YP.toast(e.message,7000)}finally{btn.disabled=false}
+   try{const seq=state.examLoadSeq,data=await YP_API.clearQuestionAnswerOverrides(state.exam.examId,[]);if(seq!==state.examLoadSeq)return;state.exam=YP.mergeExamQuestions(YP.clone(YP.getExam(state.exam.examId)),data.questions||[]);resetBatchPreview();renderExamNotice();renderQuestions();renderAnswerEditor();updateScore();setAnswerEditorStatus(`수정본 ${data.deleted||0}개를 삭제하고 검수 원본으로 되돌렸습니다.`,"ok");YP.toast("시험 정답을 검수 원본으로 되돌렸습니다.",5000)}catch(e){handleAuthFailure(e);setAnswerEditorStatus(e.message,"error");YP.toast(e.message,7000)}finally{btn.disabled=false}
  }
- function setValue(i,v){state.inputs[i]=String(v);$(`qInput${i}`).value=String(v);updateQuestion(i);updateScore();$(`qInput${Math.min(i+1,state.exam.questions.length-1)}`)?.focus()}
+ function setValue(i,v){window.YPGrading?.clear(state,i);state.inputs[i]=String(v);$(`qInput${i}`).value=String(v);updateQuestion(i);updateScore();$(`qInput${Math.min(i+1,state.exam.questions.length-1)}`)?.focus()}
  function updateQuestion(i){
+   if(!state.subScores?.[state.exam.questions[i].no])window.YPGrading?.refresh(state,i);
    const q=state.exam.questions[i],p=YP.parseQuestionInput(state.inputs[i],q,state.partialModes[i]),card=$(`qCard${i}`),res=$(`qResult${i}`);
    card.className=`question-input-card ${q.inputMode||"achievement"} ${p.status}`;res.className=`score-result ${q.inputMode==="binary"?"binary-result ":q.inputMode==="objective-choice"?"objective-choice-result ":""}${p.status}`;
    if(q.inputMode==="objective-choice"&&p.valid&&p.status!=="ungraded")res.textContent=p.legacyMarker?`${p.legacyMarker} · ${p.status==="full"?`${p.score}/${q.maxPoints}`:"0점"}`:`${YP.choiceLabel(p.selectedChoice)} · ${p.status==="full"?`${p.score}/${q.maxPoints}`:"0점"}`;
@@ -224,15 +243,22 @@
  function updateScore(){
    if(!state.exam)return;const r=YP.calculateResult(state.exam,state.inputs,state.partialModes);$("scoreValue").textContent=`${YP.formatNumber(r.score)} / ${state.exam.maxScore}`;$("scorePercent").textContent=`${r.percent.toFixed(1)}%`;$("scoreProgress").style.width=`${Math.min(100,r.percent)}%`;if($("scoreRing"))$("scoreRing").style.setProperty("--score-angle",`${Math.min(100,Math.max(0,r.percent))*3.6}deg`);["full","partial","wrong","ungraded"].forEach(k=>$(`${k}Count`).textContent=r.counts[k]||0);$("completionText").textContent=`${state.exam.questionCount-r.counts.ungraded} / ${state.exam.questionCount} 문항 입력${r.counts.invalid?` · 오류 ${r.counts.invalid}`:""}`;return r;
  }
- function applyPaste(){const vals=YP.parseDelimited($("pasteValues").value),n=state.exam.questionCount;if(YP.hasRecordVariants(state.exam)&&vals.length>n)return YP.toast(`현재 시험은 ${n}문항입니다. 초과 입력값을 자동으로 잘라 넣지 않았습니다.`,6000);for(let i=0;i<n;i++){state.inputs[i]=vals[i]??"";$(`qInput${i}`).value=state.inputs[i];updateQuestion(i)}updateScore();$("pasteMessage").textContent=vals.length===n?`${n}개 값을 적용했습니다.`:`${vals.length}개 값을 읽었습니다. ${vals.length<n?"뒤쪽은 미입력으로 유지":"초과 값은 적용하지 않음"}했습니다.`}
- function fillSample(){state.forceNewStudent=false;state.exam.questions.forEach((q,i)=>{let v;if(q.inputMode==="objective-choice"){const key=Number(q.answerKey)||1;v=i%6===2?String(key%5+1):String(key)}else if(q.inputMode==="binary")v=i%6===2||i%9===5?"0":"1";else if(q.inputMode==="points")v=[4,3,2,4,1][i-20]??"3";else v=i%5===2?"0":i%4===1?(q.maxPoints>2?String(Math.max(2,Math.round(q.maxPoints*.6))):"P1"):"1";state.inputs[i]=v;$(`qInput${i}`).value=v;updateQuestion(i)});updateScore();$("studentName").value="김물리";$("school").value="영스고";$("grade").value="2";YP.toast("예시 입력을 채웠습니다.")}
- function clearAll(){if(!confirm("현재 입력을 모두 지울까요?"))return;state.inputs.fill("");state.partialModes.fill(false);state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);state.exam.questions.forEach((q,i)=>{$(`qInput${i}`).value="";if($(`partial${i}`))$(`partial${i}`).checked=false;updateQuestion(i)});updateScore();$("cancelEditBtn").classList.add("hidden");switchLegacyExamToCurrent()}
+ function applyPaste(){const vals=YP.parseDelimited($("pasteValues").value),n=state.exam.questionCount;if(YP.hasRecordVariants(state.exam)&&vals.length>n)return YP.toast(`현재 시험은 ${n}문항입니다. 초과 입력값을 자동으로 잘라 넣지 않았습니다.`,6000);for(let i=0;i<n;i++){window.YPGrading?.clear(state,i);state.partialModes[i]=false;if($("partial"+i))$("partial"+i).checked=false;state.inputs[i]=vals[i]??"";$(`qInput${i}`).value=state.inputs[i];updateQuestion(i)}updateScore();$("pasteMessage").textContent=vals.length===n?`${n}개 값을 적용했습니다.`:`${vals.length}개 값을 읽었습니다. ${vals.length<n?"뒤쪽은 미입력으로 유지":"초과 값은 적용하지 않음"}했습니다.`}
+ function fillSample(){
+   if(state.editToken||state.selectedStudentId||state.forceNewStudent){
+     resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();
+     state.selectedStudentId=null;state.forceNewStudent=false;$("classNo").value="";
+     renderStudentSelector();renderSelectedStudentQuickPanel();
+   }
+   state.entrySeq++;
+   state.exam.questions.forEach((q,i)=>{let v;if(q.inputMode==="objective-choice"){const key=Number(q.answerKey)||1;v=i%6===2?String(key%5+1):String(key)}else if(q.inputMode==="binary")v=i%6===2||i%9===5?"0":"1";else if(q.inputMode==="points")v=[4,3,2,4,1][i-20]??"3";else v=i%5===2?"0":i%4===1?(q.maxPoints>2?String(Math.max(2,Math.round(q.maxPoints*.6))):"P1"):"1";window.YPGrading?.clear(state,i);state.partialModes[i]=false;if($("partial"+i))$("partial"+i).checked=false;state.inputs[i]=v;$(`qInput${i}`).value=v;updateQuestion(i)});updateScore();$("studentName").value="김물리";$("school").value="영스고";$("grade").value="2";YP.toast("예시 입력을 채웠습니다.")}
+ function clearAll(){if(!confirm("현재 입력을 모두 지울까요?"))return;resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent()}
  function confirmCurrentProfileSchool(record){
    if(!state.editToken)return true;const st=studentById(record.studentId);if(!st||YP.normalizeSchool(st.school)===YP.normalizeSchool(record.school))return true;
    if(!confirm(`현재 학생 프로필의 학교는 ‘${YP.normalizeSchool(st.school)}’, 수정 중인 성적표의 학교는 ‘${YP.normalizeSchool(record.school)}’입니다.\n학교가 과거 값으로 되돌아가지 않도록 현재 학교로 이 성적표를 저장할까요?\n확인하면 이 성적표의 학교 표시도 현재 학교로 바뀝니다. 취소하면 저장하지 않습니다.`))return false;
    record.school=YP.normalizeSchool(st.school);record.studentKey=YP.studentKey(record.courseId,record.school,record.name);$("school").value=record.school==="미기입"?"":record.school;return true;
  }
- function makeRecord(extra={}){const school=YP.normalizeSchool($("school").value),name=$("studentName").value.trim();return {token:state.editToken||undefined,studentId:state.selectedStudentId||undefined,forceNewStudent:!!state.forceNewStudent,examId:state.exam.examId,courseId:state.exam.courseId,school,name,studentKey:YP.studentKey(state.exam.courseId,school,name),grade:$("grade").value,classNo:$("classNo").value.trim(),teacherMemo:$("teacherMemo").value.trim(),resultInputs:[...state.inputs],partialModes:[...state.partialModes],inputEncoding:state.inputEncoding||defaultInputEncoding(state.exam),...(YP.hasRecordVariants(state.exam)?{recordVariant:state.exam.recordVariant||"",recordVariantConflict:!!state.exam.recordVariantConflict}:{}),...extra}}
+ function makeRecord(extra={}){const school=YP.normalizeSchool($("school").value),name=$("studentName").value.trim();return {token:state.editToken||undefined,studentId:state.selectedStudentId||undefined,forceNewStudent:!!state.forceNewStudent,examId:state.exam.examId,courseId:state.exam.courseId,school,name,studentKey:YP.studentKey(state.exam.courseId,school,name),grade:$("grade").value,classNo:$("classNo").value.trim(),teacherMemo:$("teacherMemo").value.trim(),...(window.YPGrading?{subScores:YP.clone(state.subScores||{})}:{}),resultInputs:[...state.inputs],partialModes:[...state.partialModes],inputEncoding:state.inputEncoding||defaultInputEncoding(state.exam),...(YP.hasRecordVariants(state.exam)?{recordVariant:state.exam.recordVariant||"",recordVariantConflict:!!state.exam.recordVariantConflict}:{}),...extra}}
  function reportURL(token,fp,serverInstanceId=state.serverInstanceId){
    const u=new URL(YP.config.reportPage,location.href),params=new URLSearchParams();
    params.set("id",String(token||""));params.set("fp",String(fp||""));
@@ -281,6 +307,7 @@
    const classes=state.classes||[],unassigned=state.unassignedStudents||[];
    if(state.selectedClassId&&state.selectedClassId!=="__unassigned__"&&!classes.some(c=>String(c.classId)===String(state.selectedClassId)))state.selectedClassId="";
    if(!state.selectedClassId)state.selectedClassId=classes[0]?.classId||"__unassigned__";
+   window.YPLearningUI?.syncSelection(state);
    tabs.innerHTML=classes.map(c=>`<button type="button" class="class-tab ${String(c.classId)===String(state.selectedClassId)?"active":""}" data-class-id="${YP.escapeHTML(c.classId)}"><span>${YP.escapeHTML(c.className)}</span><b>${Number(c.memberCount??c.students?.length??0)}</b></button>`).join("")+`<button type="button" class="class-tab ${state.selectedClassId==="__unassigned__"?"active":""}" data-class-id="__unassigned__"><span>미분류</span><b>${unassigned.length}</b></button>`;
    tabs.querySelectorAll("[data-class-id]").forEach(b=>b.onclick=()=>{state.selectedClassId=b.dataset.classId;if($("classStudentSearch"))$("classStudentSearch").value="";if($("classStudentSearchScope"))$("classStudentSearchScope").value="class";renderClassRoster();renderSelectedStudentQuickPanel()});
    const c=selectedClass(),all=$("classStudentSearchScope")?.value==="all",source=all?state.students:classStudents(),query=$("classStudentSearch")?.value||"",students=source.filter(st=>rosterStudentMatches(st,query));name.textContent=c?c.className:"미분류 학생";
@@ -339,7 +366,7 @@
    const btn=$("mergeConfirmBtn"),status=$("mergeModalStatus");btn.disabled=true;$("mergeCloseBtn").disabled=true;$("mergeSourceStudent").disabled=true;$("mergeTargetStudent").disabled=true;$("mergePreviewBtn").disabled=true;status.textContent="백업 생성 및 학생 데이터 병합 중... 창을 닫지 마세요.";
    try{
      const result=await YP_API.mergeStudentProfiles({sourceStudentId:preview.source.studentId,targetStudentId:preview.target.studentId,previewRevision:preview.revision,confirmTargetName:$("mergeTargetConfirmName").value.trim(),confirmed:$("mergeUnderstood").checked,resolutions:decisions});
-     closeStudentMergeModal();state.selectedStudentId=result.targetStudentId;state.editToken=null;state.forceNewStudent=false;
+     closeStudentMergeModal();resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();state.selectedStudentId=result.targetStudentId;state.forceNewStudent=false;window.YPLearningUI?.closeTeacher();
      await refreshReports();const preserved=studentById(result.targetStudentId);if(preserved)applyStudentProfile(preserved.studentId,{keepExam:true});
      if(preserved)await YP.copyText(portalCopyPayload(preserved));
      YP.toast(`병합 완료: 시험 ${result.transferredReports}건 합침 · 중복 ${result.removedDuplicateReports}건 백업 · 유지된 학부모 링크 복사`,7500);
@@ -347,6 +374,7 @@
  }
  function selectedStudentReports(){return state.selectedStudentId?state.reports.filter(r=>String(r.studentId||"")===String(state.selectedStudentId)).sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))):[]}
  function renderSelectedStudentQuickPanel(){
+   window.YPLearningUI?.syncSelection(state);
    const panel=$("selectedStudentQuickPanel"),reportPanel=$("selectedStudentReportsPanel");if(!panel||!reportPanel)return;const st=studentById(state.selectedStudentId);
    if(!st){panel.classList.add("hidden");reportPanel.classList.add("hidden");return}
    panel.classList.remove("hidden");$("selectedStudentQuickName").textContent=st.name;$("selectedStudentQuickMeta").textContent=`${YP.normalizeSchool(st.school)}${st.grade?` · ${st.grade}학년`:""}${st.classNo?` · ${st.classNo}`:""} · 기존 결과 ${selectedStudentReports().length}건`;
@@ -356,8 +384,14 @@
  function renderSelectedStudentReports(){
    const body=$("selectedStudentReportsBody");if(!body)return;const rows=selectedStudentReports();body.innerHTML=rows.length?rows.map(r=>{const ex=YP.getExamForRecord(r);return `<tr><td>${YP.escapeHTML(ex?YP.roundLabel(ex):r.examId)}</td><td><b>${YP.formatNumber(r.score)} / ${YP.formatNumber(r.maxScore)}</b><div class="small muted">${YP.formatNumber(r.percent)}%</div></td><td>${YP.escapeHTML(String(r.updatedAt||"").replace("T"," ").slice(0,16))}</td><td><div class="report-list-actions"><button class="btn btn-light" data-selected-report-action="edit" data-token="${YP.escapeHTML(r.token)}">수정</button><button class="btn btn-danger" data-selected-report-action="delete" data-token="${YP.escapeHTML(r.token)}">삭제</button></div></td></tr>`}).join(""):`<tr><td colspan="4" class="muted">아직 저장된 시험 결과가 없습니다.</td></tr>`;body.querySelectorAll("[data-selected-report-action]").forEach(b=>b.onclick=()=>handleReportAction(b.dataset.selectedReportAction,b.dataset.token,"",state.reports,state.selectedStudentId));
  }
- function resetScoreEntryForStudentSwitch(){if(!state.exam)return;state.inputs=Array(state.exam.questionCount||0).fill("");state.partialModes=Array(state.exam.questionCount||0).fill(false);state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);state.exam.questions.forEach((q,i)=>{const input=$(`qInput${i}`),partial=$(`partial${i}`);if(input)input.value="";if(partial)partial.checked=false;updateQuestion(i)});updateScore();$("cancelEditBtn").classList.add("hidden")}
- function selectRosterStudent(studentId){const st=studentById(studentId);if(!st)return;const changing=String(state.selectedStudentId||"")!==String(studentId),unsaved=changing&&!state.editToken&&state.inputs.some(v=>String(v??"").trim()!=="");if(unsaved&&!confirm("현재 저장하지 않은 문항 입력값이 있습니다. 학생을 바꾸고 입력값을 초기화할까요?"))return;if(changing||state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();applyStudentProfile(studentId,{keepExam:true});renderClassRoster();renderSelectedStudentQuickPanel();$("studentForm")?.scrollIntoView({behavior:"smooth",block:"start"});YP.toast(`${st.name} 학생을 선택했습니다. 시험을 고르고 바로 성적을 입력하세요.`,4500)}
+ function resetScoreEntryForStudentSwitch(){
+   state.entrySeq++;state.editToken=null;state.editRecord=null;
+   $("teacherMemo").value="";$("pasteValues").value="";$("pasteMessage").textContent="";
+   window.YPGrading?.reset(state);
+   if(!state.exam)return;
+   state.inputs=Array(state.exam.questionCount||0).fill("");state.partialModes=Array(state.exam.questionCount||0).fill(false);
+   state.inputEncoding=defaultInputEncoding(state.exam);state.exam.questions.forEach((q,i)=>{const input=$(`qInput${i}`),partial=$(`partial${i}`);if(input)input.value="";if(partial)partial.checked=false;updateQuestion(i)});updateScore();$("cancelEditBtn").classList.add("hidden")}
+ function selectRosterStudent(studentId){const st=studentById(studentId);if(!st)return;const changing=String(state.selectedStudentId||"")!==String(studentId),unsaved=changing&&!state.editToken&&(state.inputs.some(v=>String(v??"").trim()!=="")||state.invalidParts?.size||$("teacherMemo").value.trim());if(unsaved&&!confirm("현재 저장하지 않은 문항 입력값이 있습니다. 학생을 바꾸고 입력값을 초기화할까요?"))return;if(changing||state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();applyStudentProfile(studentId,{keepExam:true});renderClassRoster();renderSelectedStudentQuickPanel();$("studentForm")?.scrollIntoView({behavior:"smooth",block:"start"});YP.toast(`${st.name} 학생을 선택했습니다. 시험을 고르고 바로 성적을 입력하세요.`,4500)}
  async function addClass(){if(!YP_API.demo&&!YP_API.isAuthenticated()){openSettings();return}const name=prompt("추가할 반 이름을 입력하세요.\n예: 물리1 월 7시반");if(!String(name||"").trim())return;try{const d=await YP_API.saveClass({className:String(name).trim(),sortOrder:(state.classes?.length||0)+1});state.selectedClassId=d.classInfo?.classId||"";await refreshReports();YP.toast("반을 추가했습니다.",3500)}catch(e){handleAuthFailure(e);YP.toast(e.message,5000)}}
  async function renameClass(){const c=selectedClass();if(!c)return;const name=prompt("새 반 이름을 입력하세요.",c.className);if(!String(name||"").trim()||String(name).trim()===c.className)return;try{await YP_API.saveClass({classId:c.classId,className:String(name).trim(),sortOrder:c.sortOrder});await refreshReports();YP.toast("반 이름을 수정했습니다.",3500)}catch(e){handleAuthFailure(e);YP.toast(e.message,5000)}}
  async function deleteClass(){const c=selectedClass();if(!c)return;if(!confirm(`‘${c.className}’ 반을 삭제할까요?\n학생과 시험 결과는 삭제되지 않고 미분류로 남습니다.`))return;try{await YP_API.deleteClass(c.classId);state.selectedClassId="__unassigned__";await refreshReports();YP.toast("반만 삭제했습니다. 학생·성적·학부모 링크는 유지됩니다.",5000)}catch(e){handleAuthFailure(e);YP.toast(e.message,5000)}}
@@ -437,40 +471,63 @@
    const hint=$("studentProfileHint");if(hint){const p=studentById(state.selectedStudentId);hint.textContent=p?`기존 학생 통합 링크에 연결됩니다. 현재 ${Number(p.reportCount||0)}개 시험 결과가 누적되어 있습니다.`:state.forceNewStudent?"동명이인 신규 학생으로 새 통합 링크를 발급합니다.":"학교·이름·학년·반번호를 기준으로 기존 학생을 자동 연결합니다."}
  }
  function applyStudentProfile(studentId,{keepExam=true}={}){
-   const p=studentById(studentId);if(state.editToken&&String(state.selectedStudentId||"")!==String(p?.studentId||"")){resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent()}state.selectedStudentId=p?.studentId||null;state.forceNewStudent=false;
+   const p=studentById(studentId),changing=String(state.selectedStudentId||"")!==String(p?.studentId||"");
+   if(changing){
+     // 아직 학생을 지정하지 않고 먼저 입력한 점수는 최초 연결 때만 유지한다.
+     if(state.selectedStudentId||state.editToken||state.forceNewStudent||Object.keys(state.subScores||{}).length||$("teacherMemo").value.trim()){resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent()}
+     else state.entrySeq++;
+   }
+   state.selectedStudentId=p?.studentId||null;state.forceNewStudent=false;
    if(p){$("studentName").value=p.name||"";$("school").value=YP.normalizeSchool(p.school)==="미기입"?"":p.school||"";$("grade").value=p.grade||"";$("classNo").value=p.classNo||""}
    renderStudentSelector();renderSelectedStudentQuickPanel();if(!keepExam)$("studentForm")?.scrollIntoView({behavior:"smooth",block:"start"});
  }
- function startNewStudent(){if(state.editToken)resetScoreEntryForStudentSwitch();state.editToken=null;switchLegacyExamToCurrent();state.selectedStudentId=null;state.forceNewStudent=true;$("studentProfileSelect").value="";$("studentName").value="";$("school").value="";$("grade").value="";$("classNo").value="";$("teacherMemo").value="";$("cancelEditBtn").classList.add("hidden");renderStudentSelector();renderSelectedStudentQuickPanel();$("studentName").focus();YP.toast("동명이인 신규 학생 모드입니다. 저장하면 새 통합 링크가 발급됩니다.",5000)}
+ function startNewStudent(){resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();state.selectedStudentId=null;state.forceNewStudent=true;$("studentProfileSelect").value="";$("studentName").value="";$("school").value="";$("grade").value="";$("classNo").value="";$("teacherMemo").value="";$("cancelEditBtn").classList.add("hidden");renderStudentSelector();renderSelectedStudentQuickPanel();$("studentName").focus();YP.toast("동명이인 신규 학생 모드입니다. 저장하면 새 통합 링크가 발급됩니다.",5000)}
  function showLinkModal(data,url){const portal=data.studentPortal||studentById(data.record?.studentId)||null,directUrl=portal?portalDirectURL(portal,state.serverInstanceId):url,back=document.createElement("div");back.className="modal-backdrop";back.innerHTML=`<div class="modal"><div class="modal-success">✓</div><h2>저장·학생 통합 페이지 업데이트 완료</h2><p><b>${YP.escapeHTML(data.record.name)}</b> · ${YP.escapeHTML(YP.roundLabel(YP.getExamForRecord(data.record)))} · ${YP.formatNumber(data.record.score)} / ${data.record.maxScore}점</p><div class="field"><label>학부모 전달용 학생 영구 링크</label><input id="generatedLink" readonly value="${YP.escapeHTML(url)}"></div><div class="notice success"><b>이 링크는 학생 한 명에게 한 번만 발급됩니다.</b><br>이후 주간 복습·총괄평가를 저장하면 같은 페이지에 자동으로 추가되며, 학부모는 누적 결과·시험별 분석·오답 학습을 탭으로 계속 확인할 수 있습니다.</div><div class="small muted">${portal?`이번 시험까지 같은 링크에 누적됨 · 학생 ID ${YP.escapeHTML(String(portal.studentId||"").slice(-10))}`:"학생 통합 링크 생성 완료"}</div><div class="modal-actions"><button class="btn btn-light" id="closeGenerated">닫기</button><a class="btn btn-primary" target="_blank" rel="noopener" href="${YP.escapeHTML(directUrl)}">학생 통합 페이지 열기</a></div></div>`;document.body.appendChild(back);back.querySelector("#closeGenerated").onclick=()=>back.remove()}
 
  async function saveCurrent(){
+   if(state.invalidParts?.size)return YP.toast("소문항 점수를 모두 입력하거나 ‘합계만 유지’를 선택하세요.");
    if(state.exam?.recordVariantConflict)return YP.toast(state.exam.recordVariantError,7000);
    if(state.exam?.recordOnly&&!state.editToken){switchLegacyExamToCurrent();return YP.toast("새 성적은 현재 8문항 시험에서 입력해 주세요.",5500)}
    if(!state.editToken&&state.exam?.examId&&YP.catalog.exams.some(e=>e.replacesExamId===state.exam.examId&&e.status==="ready")){switchLegacyExamToCurrent();return YP.toast("새 성적은 개정 시험에서 입력해 주세요. 개정판으로 전환했습니다.",5500)}
    const result=updateScore();if(!state.exam||!$("studentName").value.trim())return YP.toast("학생 이름을 입력하세요.");if(!result.valid)return YP.toast("입력 오류 문항을 먼저 수정하세요.");if(result.counts.ungraded&&!confirm(`${result.counts.ungraded}개 문항이 미입력입니다. 미채점 상태로 저장할까요?`))return;if(!YP_API.demo&&!YP_API.isAuthenticated()){openSettings();return YP.toast("교사 PIN으로 이 컴퓨터를 먼저 연결하세요.",5000)}
    const record=makeRecord();if(!confirmCurrentProfileSchool(record))return;
+   const seq=state.entrySeq,studentId=state.selectedStudentId,token=state.editToken;
+   const sameEntry=()=>seq===state.entrySeq&&state.exam?.examId===record.examId&&
+     $("studentName").value.trim()===record.name&&YP.normalizeSchool($("school").value)===record.school&&
+     $("grade").value===record.grade&&$("classNo").value.trim()===record.classNo;
    const btn=$("saveReportBtn");btn.disabled=true;btn.textContent="저장·학생 통합 페이지 업데이트 중...";
    try{
-     const data=await YP_API.saveReport(record);state.editToken=data.record.token;state.editRecord=data.record;state.selectedStudentId=data.studentPortal?.studentId||data.record.studentId||state.selectedStudentId;state.forceNewStudent=false;state.serverInstanceId=String(data.serverInstanceId||state.serverInstanceId||"");
-     const portal=data.studentPortal||studentById(state.selectedStudentId),url=portal?portalURL(portal,state.serverInstanceId):reportURL(data.record.token,data.record.fingerprint,state.serverInstanceId);await YP.copyText(portal?portalCopyPayload(portal,state.serverInstanceId):url);showLinkModal(data,url);await refreshReports();$("cancelEditBtn").classList.remove("hidden");
+     const data=await YP_API.saveReport(record);
+     if(!YP_API.demo&&!YP_API.isAuthenticated())return;
+     if(!sameEntry()||state.selectedStudentId!==studentId||state.editToken!==token){
+       YP.toast("이전에 요청한 성적을 저장했습니다. 현재 입력은 유지했습니다. 저장한 학생의 링크는 서버 기록에서 복사하세요.",6000);
+       await refreshReports();return;
+     }
+     state.rosterSeq++;
+     window.YPLearningUI?.closeTeacher();state.editToken=data.record.token;state.editRecord=data.record;state.selectedStudentId=data.studentPortal?.studentId||data.record.studentId||state.selectedStudentId;state.forceNewStudent=false;state.serverInstanceId=String(data.serverInstanceId||state.serverInstanceId||"");
+     const portal=data.studentPortal||studentById(state.selectedStudentId),url=portal?portalURL(portal,state.serverInstanceId):reportURL(data.record.token,data.record.fingerprint,state.serverInstanceId);$("cancelEditBtn").classList.remove("hidden");
+     await YP.copyText(portal?portalCopyPayload(portal,state.serverInstanceId):url);
+     if(sameEntry()&&state.editToken===data.record.token)showLinkModal(data,url);
+     await refreshReports();
    }catch(e){handleAuthFailure(e);YP.toast(e.message,6000)}finally{btn.disabled=false;btn.textContent="저장·성적 분석·학생 링크 복사"}
  }
 
  async function refreshReports(){
+   const seq=++state.rosterSeq;
    const tbody=$("reportsBody"),studentsBody=$("studentPortalsBody");
    if(!YP_API.demo&&!YP_API.isAuthenticated()){
-     state.reports=[];state.students=[];state.classes=[];state.unassignedStudents=[];tbody.innerHTML=`<tr><td colspan="6" class="muted">교사 PIN으로 연결하면 다른 컴퓨터에서 저장한 학생 기록도 자동으로 표시됩니다.</td></tr>`;if(studentsBody)studentsBody.innerHTML=`<tr><td colspan="7" class="muted">교사 PIN 인증 후 학생별 영구 링크를 관리할 수 있습니다.</td></tr>`;renderStudentSelector();renderClassRoster();renderSelectedStudentQuickPanel();return;
+     window.YPLearningUI?.closeTeacher();state.reports=[];state.students=[];state.classes=[];state.unassignedStudents=[];tbody.innerHTML=`<tr><td colspan="6" class="muted">교사 PIN으로 연결하면 다른 컴퓨터에서 저장한 학생 기록도 자동으로 표시됩니다.</td></tr>`;if(studentsBody)studentsBody.innerHTML=`<tr><td colspan="7" class="muted">교사 PIN 인증 후 학생별 영구 링크를 관리할 수 있습니다.</td></tr>`;renderStudentSelector();renderClassRoster();renderSelectedStudentQuickPanel();return;
    }
    try{
-     const reportData=await YP_API.listReports({});let rosterData;
+     const reportData=await YP_API.listReports({});if(seq!==state.rosterSeq)return;let rosterData;
      try{rosterData=await YP_API.listClasses()}catch(rosterError){if(String(rosterError?.code||"")==="UNSUPPORTED_ACTION"){const studentData=await YP_API.listStudents({});rosterData={classes:[],unassignedStudents:studentData.students||[],serverInstanceId:studentData.serverInstanceId}}else throw rosterError}
+     if(seq!==state.rosterSeq||(!YP_API.demo&&!YP_API.isAuthenticated()))return;
      state.reports=reportData.reports||[];state.classes=rosterData.classes||[];state.unassignedStudents=rosterData.unassignedStudents||[];state.students=mergeRosterStudents(rosterData);state.serverInstanceId=String(rosterData.serverInstanceId||reportData.serverInstanceId||state.serverInstanceId||"");renderStudentSelector();renderClassRoster();renderSelectedStudentQuickPanel();
      const studentMap=new Map(state.students.map(x=>[String(x.studentId),x]));
      tbody.innerHTML=state.reports.length?state.reports.map(r=>{const ex=YP.getExamForRecord(r),school=YP.normalizeSchool(r.school),student=studentMap.get(String(r.studentId||"")),portal=student?portalURL(student):"";return `<tr><td>${YP.escapeHTML(ex?YP.roundLabel(ex):r.examId)}</td><td>${YP.escapeHTML(school)}</td><td>${YP.escapeHTML(r.name)}</td><td>${YP.formatNumber(r.score)} / ${r.maxScore}</td><td>${YP.escapeHTML(String(r.updatedAt||"").replace("T"," ").slice(0,16))}</td><td><div class="report-list-actions"><button class="btn btn-light" data-action="edit" data-token="${r.token}">수정</button>${student?`<button class="btn btn-primary" data-action="copy-portal" data-student-id="${student.studentId}">누적 링크 복사</button><a class="btn btn-light" target="_blank" rel="noopener" href="${student?portalDirectURL(student):portal}">누적 페이지</a>`:`<span class="small muted">통합 링크 연결 중</span>`}<a class="btn btn-light" target="_blank" href="${reportURL(r.token,r.fingerprint)}">개별 성적표</a><button class="btn btn-danger" data-action="delete" data-token="${r.token}">삭제</button></div></td></tr>`}).join(""):`<tr><td colspan="6" class="muted">저장된 기록이 없습니다.</td></tr>`;
      tbody.querySelectorAll("button[data-action]").forEach(b=>b.onclick=()=>handleReportAction(b.dataset.action,b.dataset.token,b.dataset.fp,state.reports,b.dataset.studentId));
      renderStudentPortals();
-   }catch(e){handleAuthFailure(e);state.reports=[];state.students=[];state.classes=[];state.unassignedStudents=[];tbody.innerHTML=`<tr><td colspan="6">${YP.escapeHTML(e.message)}</td></tr>`;if(studentsBody)studentsBody.innerHTML=`<tr><td colspan="7">${YP.escapeHTML(e.message)}</td></tr>`;renderStudentSelector();renderClassRoster();renderSelectedStudentQuickPanel()}
+   }catch(e){if(seq!==state.rosterSeq)return;handleAuthFailure(e);state.reports=[];state.students=[];state.classes=[];state.unassignedStudents=[];tbody.innerHTML=`<tr><td colspan="6">${YP.escapeHTML(e.message)}</td></tr>`;if(studentsBody)studentsBody.innerHTML=`<tr><td colspan="7">${YP.escapeHTML(e.message)}</td></tr>`;renderStudentSelector();renderClassRoster();renderSelectedStudentQuickPanel()}
  }
  function renderStudentPortals(){
    const body=$("studentPortalsBody");if(!body)return;
@@ -490,11 +547,13 @@
    if(action==="copy"){await YP.copyText(reportURL(token,fp));return YP.toast("개별 시험 성적표 링크를 복사했습니다.")}
    if(action==="delete"){if(!confirm("이 시험 기록을 삭제할까요? 학생 통합 링크는 유지됩니다."))return;try{await YP_API.deleteReport(token);await refreshReports();YP.toast("시험 기록을 삭제했습니다.")}catch(e){YP.toast(e.message,5000)}return}
    if(action==="edit"){
-     const r=reports.find(x=>x.token===token);if(!r)return;const recordExam=YP.getExamForRecord(r);if(!recordExam)return YP.toast("시험 정의를 찾을 수 없습니다.",5000);if(recordExam.recordVariantConflict)return YP.toast(recordExam.recordVariantError,7000);$("courseSelect").value=r.courseId||recordExam.courseId;renderExamOptions({selectExamId:recordExam.sourceExamId||r.examId,load:false});await loadExam({record:r});$("studentName").value=r.name;$("school").value=YP.normalizeSchool(r.school)==="미기입"?"":r.school;$("grade").value=r.grade||"";$("classNo").value=r.classNo||"";$("teacherMemo").value=r.teacherMemo||"";state.inputs=editableInputsForRecord(r,state.exam);state.partialModes=[...(r.partialModes||[])];state.editToken=r.token;state.editRecord=r;state.selectedStudentId=r.studentId||null;state.forceNewStudent=false;state.inputEncoding=r.inputEncoding||(YP.usesObjectiveChoiceNumbers(state.exam)?"legacy-binary":"");state.exam.questions.forEach((q,i)=>{$(`qInput${i}`).value=state.inputs[i]??"";if($(`partial${i}`))$(`partial${i}`).checked=!!state.partialModes[i];updateQuestion(i)});updateScore();renderStudentSelector();renderSelectedStudentQuickPanel();$("cancelEditBtn").classList.remove("hidden");$("studentForm")?.scrollIntoView({behavior:"smooth",block:"start"});YP.toast("수정 모드: 저장해도 학생 영구 링크와 개별 시험 링크가 유지됩니다.")
+     const r=reports.find(x=>x.token===token);if(!r)return;const recordExam=YP.getExamForRecord(r);if(!recordExam)return YP.toast("시험 정의를 찾을 수 없습니다.",5000);if(recordExam.recordVariantConflict)return YP.toast(recordExam.recordVariantError,7000);$("courseSelect").value=r.courseId||recordExam.courseId;renderExamOptions({selectExamId:recordExam.sourceExamId||r.examId,load:false});await loadExam({record:r});
+     if(state.editRecord!==r||state.editToken!==r.token)return;
+     $("studentForm")?.scrollIntoView({behavior:"smooth",block:"start"});YP.toast("수정 모드: 저장해도 학생 영구 링크와 개별 시험 링크가 유지됩니다.")
    }
  }
 
- function cancelEdit(){state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);$("cancelEditBtn").classList.add("hidden");switchLegacyExamToCurrent();YP.toast("시험 기록 수정 모드를 종료했습니다. 선택한 학생 통합 프로필은 유지됩니다.")}
+ function cancelEdit(){state.entrySeq++;state.editToken=null;state.editRecord=null;state.inputEncoding=defaultInputEncoding(state.exam);$("cancelEditBtn").classList.add("hidden");switchLegacyExamToCurrent();YP.toast("시험 기록 수정 모드를 종료했습니다. 선택한 학생 통합 프로필은 유지됩니다.")}
  function downloadTemplate(){
    if(!state.exam)return YP.toast("시험을 먼저 선택하세요.");
    if(state.exam.recordOnly)return YP.toast("기존 기록 수정을 취소하면 현재 8문항용 CSV 양식을 받을 수 있습니다.",6000);
@@ -584,7 +643,11 @@
  async function ping(){try{const d=YP_API.isAuthenticated()?await YP_API.sessionStatus():await YP_API.bootstrap();$("settingsStatus").textContent=YP_API.isAuthenticated()?`교사 연결 정상 · 만료 ${formatExpiry(d.expiresAt)}`:`Apps Script 서버 연결 정상 · 교사 인증 필요`;setAuthModalState($("settingsStatus").textContent)}catch(e){handleAuthFailure(e);$("settingsStatus").textContent=e.message}}
  async function syncCatalog(){try{const d=await autoSyncCatalog(true);await loadExam({preserveInputs:true,resetBatch:false});$("settingsStatus").textContent=`동기화 완료: 과정 ${d.courses}, 시험 ${d.exams}, 문항 ${d.questions}`}catch(e){handleAuthFailure(e);$("settingsStatus").textContent=e.message}}
  async function createNewDeviceLink(){try{const d=await YP_API.createDeviceSetupToken(),u=new URL(location.href);u.search="";u.hash=`teacher-setup=${encodeURIComponent(d.setupToken)}`;await YP.copyText(u.toString());$("settingsStatus").textContent=`새 컴퓨터 연결 링크를 복사했습니다. ${formatExpiry(d.expiresAt)}까지 한 번만 사용할 수 있습니다.`;YP.toast("새 컴퓨터 연결 링크를 복사했습니다.",5000)}catch(e){handleAuthFailure(e);$("settingsStatus").textContent=e.message}}
- function logoutTeacher(){YP_API.clearSession();localStorage.removeItem(YP.config.catalogSyncStorage);updateConnectionUI();setAuthModalState("이 컴퓨터의 교사 연결을 해제했습니다.");refreshReports()}
+ function logoutTeacher(){
+   window.YPLearningUI?.closeTeacher(true);
+   resetScoreEntryForStudentSwitch();state.selectedStudentId=null;state.forceNewStudent=false;state.examLoadSeq++;
+   for(const id of ["studentName","school","grade","classNo"])$(id).value="";
+   YP_API.clearSession();localStorage.removeItem(YP.config.catalogSyncStorage);updateConnectionUI();setAuthModalState("이 컴퓨터의 교사 연결을 해제했습니다.");refreshReports()}
  const autoRefreshState={lastAt:0,promise:null};
  async function refreshWhenActive(reason){
    if(YP_API.demo||!YP_API.isAuthenticated()||document.hidden)return null;
@@ -600,7 +663,8 @@
    return autoRefreshState.promise;
  }
  function bind(){
-   $("courseSelect").onchange=renderExamOptions;$("examSelect").onchange=()=>loadExam();$("studentProfileSelect").onchange=e=>{const id=e.target.value;if(id){if(state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();applyStudentProfile(id)}else{if(state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();state.selectedStudentId=null;state.forceNewStudent=false;renderStudentSelector()}};$("newStudentBtn").onclick=startNewStudent;$("applyPasteBtn").onclick=applyPaste;$("sampleBtn").onclick=fillSample;$("clearBtn").onclick=clearAll;$("saveReportBtn").onclick=saveCurrent;$("cancelEditBtn").onclick=cancelEdit;$("refreshReportsBtn").onclick=refreshReports;$("refreshStudentPortalsBtn").onclick=refreshReports;$("downloadCsvTemplateBtn").onclick=downloadTemplate;
+   window.YPLearningUI?.bindTeacher({state,studentById,selectedClass,classStudents,portalLink:student=>portalURL(student,state.serverInstanceId),openSettings});
+   $("courseSelect").onchange=renderExamOptions;$("examSelect").onchange=()=>loadExam();$("studentProfileSelect").onchange=e=>{const id=e.target.value;if(id){if(state.editToken)resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();applyStudentProfile(id)}else{resetScoreEntryForStudentSwitch();switchLegacyExamToCurrent();state.selectedStudentId=null;state.forceNewStudent=false;renderStudentSelector();renderSelectedStudentQuickPanel()}};$("newStudentBtn").onclick=startNewStudent;$("applyPasteBtn").onclick=applyPaste;$("sampleBtn").onclick=fillSample;$("clearBtn").onclick=clearAll;$("saveReportBtn").onclick=saveCurrent;$("cancelEditBtn").onclick=cancelEdit;$("refreshReportsBtn").onclick=refreshReports;$("refreshStudentPortalsBtn").onclick=refreshReports;$("downloadCsvTemplateBtn").onclick=downloadTemplate;
    $("mergeStudentsOpenBtn").onclick=openStudentMergeModal;$("mergeCloseBtn").onclick=closeStudentMergeModal;$("mergePreviewBtn").onclick=previewStudentMerge;$("mergeConfirmBtn").onclick=confirmStudentMerge;$("mergeSourceStudent").onchange=resetStudentMergePreview;$("mergeTargetStudent").onchange=resetStudentMergePreview;$("mergeUnderstood").onchange=validateMergeConfirmation;$("mergeTargetConfirmName").oninput=validateMergeConfirmation;$("studentMergeModal").addEventListener("click",e=>{if(e.target===$("studentMergeModal"))closeStudentMergeModal()});
    $("classStudentSearch").addEventListener("input",renderClassRoster);
    $("classStudentSearchScope").addEventListener("change",renderClassRoster);
@@ -615,7 +679,7 @@
    $("addClassBtn").onclick=addClass;$("renameClassBtn").onclick=renameClass;$("deleteClassBtn").onclick=deleteClass;$("refreshRosterBtn").onclick=refreshReports;$("addStudentToClassBtn").onclick=openRosterStudentModal;$("assignExistingStudentBtn").onclick=openAssignStudentModal;$("selectedStudentPortalCopyBtn").textContent=window.YP_SHARE&&YP_SHARE.isConfigured()?"이름 미리보기 링크 복사":"이름+직접 링크 복사";$("selectedStudentPortalCopyBtn").onclick=async()=>{const st=studentById(state.selectedStudentId);if(!st)return;await YP.copyText(portalCopyPayload(st));YP.toast(portalCopyLabel()+"를 복사했습니다.",4000)};$("selectedStudentPortalDirectCopyBtn").onclick=async()=>{const st=studentById(state.selectedStudentId);if(!st)return;await YP.copyText(portalDirectURL(st));YP.toast("Google 공유 단계를 거치지 않는 직접 링크를 복사했습니다.",4000)};$("toggleSelectedStudentReportsBtn").onclick=()=>{$("selectedStudentReportsPanel").classList.toggle("hidden")};$("removeStudentFromClassBtn").onclick=removeSelectedStudentFromClass;$("closeRosterStudentModalBtn").onclick=()=>closeRosterStudentModal();$("saveRosterStudentBtn").onclick=saveRosterStudent;$("closeAssignStudentModalBtn").onclick=()=>closeAssignStudentModal();$("assignStudentConfirmBtn").onclick=assignExistingStudent;$("studentRosterModal").addEventListener("click",e=>{if(e.target===$("studentRosterModal"))closeRosterStudentModal()});$("assignStudentModal").addEventListener("click",e=>{if(e.target===$("assignStudentModal"))closeAssignStudentModal()});
    $("csvFile").onchange=e=>handleBatchFile(e.target.files?.[0]);$("saveBatchBtn").onclick=saveBatch;$("reloadAnswerEditorBtn").onclick=()=>loadExam({preserveInputs:true,resetBatch:false});$("saveAnswerEditorBtn").onclick=saveAnswerEditor;$("resetAnswerOverridesBtn").onclick=resetAnswerOverrides;$("answerRevisionNote").addEventListener("input",markAnswerEditorDirty);
    const drop=$("batchDropZone");if(drop){["dragenter","dragover"].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add("dragover")}));["dragleave","drop"].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove("dragover")}));drop.addEventListener("drop",e=>handleBatchFile(e.dataTransfer?.files?.[0]))}
-   $("settingsBtn").onclick=openSettings;$("closeSettingsBtn").onclick=closeSettings;$("teacherLoginBtn").onclick=teacherLogin;$("teacherPinInput").addEventListener("keydown",e=>{if(e.key==="Enter")teacherLogin()});$("pingBtn").onclick=ping;$("syncCatalogBtn").onclick=syncCatalog;$("newDeviceLinkBtn").onclick=createNewDeviceLink;$("logoutBtn").onclick=logoutTeacher;$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});window.addEventListener("focus",()=>refreshWhenActive("focus"));window.addEventListener("pageshow",()=>refreshWhenActive("pageshow"));window.addEventListener("online",()=>refreshWhenActive("online"));document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshWhenActive("visibility")});window.addEventListener("beforeunload",e=>{if(state.answerEditorDirty){e.preventDefault();e.returnValue=""}});
+   $("settingsBtn").onclick=openSettings;$("closeSettingsBtn").onclick=closeSettings;$("teacherLoginBtn").onclick=teacherLogin;$("teacherPinInput").addEventListener("keydown",e=>{if(e.key==="Enter")teacherLogin()});$("pingBtn").onclick=ping;$("syncCatalogBtn").onclick=syncCatalog;$("newDeviceLinkBtn").onclick=createNewDeviceLink;$("logoutBtn").onclick=logoutTeacher;$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});window.addEventListener("focus",()=>refreshWhenActive("focus"));window.addEventListener("pageshow",()=>refreshWhenActive("pageshow"));window.addEventListener("online",()=>refreshWhenActive("online"));document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshWhenActive("visibility")});window.addEventListener("beforeunload",e=>{if(state.answerEditorDirty||window.YPLearningUI?.hasDraft()){e.preventDefault();e.returnValue=""}});
  }
  async function init(){showDemo();initCourses();bind();await initializeServerConnection()}
  document.addEventListener("DOMContentLoaded",init);

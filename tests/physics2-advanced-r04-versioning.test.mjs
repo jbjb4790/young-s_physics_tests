@@ -155,5 +155,5 @@ test('v3.7.12 카탈로그 46시험/29ready/301문항, 물리215회 및 물리11
  assert.equal(YP.getExam('physics2-basic-r15').questionCount,9);assert.equal(YP.getExam('physics1-basic-r16').questionCount,6);assert.equal(YP.getExam('physics1-basic-r16-v2').questions[3].answer,'2 m');
  assert.equal(JSON.parse(read('package.json')).version,release.version);assert.equal(catalog.featureVersion,release.featureVersion);
  for(const f of ['index.html','report.html','portal.html'])assert.match(read('site/'+f),release.catalogPattern);
- assert.match(read('site/index.html'),/app\.js\?v=3\.7\.17-r03-fix/);
+ assert.match(read('site/index.html'),/assets\/app\.js\?v=3\.8\.0(?=["'])/);
 });

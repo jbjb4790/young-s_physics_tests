@@ -132,8 +132,8 @@ test('총괄 CTA·구형/개정 16회차·14회차·심화4회 보존',()=>{
  assert.equal(YP.getExam('physics1-basic-r16-v2').questions[3].answer,'2 m');
  assert.equal(YP.getExam('physics2-basic-r14').questionCount,9);assert.equal(YP.getExam('physics2-advanced-r04').questionCount,7);
 });
-test('v3.7.9 패키지·카탈로그 캐시만 갱신하고 v3.7.8 포털 JS/CSS 유지',()=>{
+test('현재 패키지와 카탈로그 캐시, 3.8.0 포털 스크립트와 기존 테마를 확인한다',()=>{
  assert.equal(JSON.parse(read('package.json')).version,release.version);assert.equal(catalog.featureVersion,release.featureVersion);
  for(const page of ['index.html','portal.html','report.html'])assert.match(read('site/'+page),release.catalogPattern);
- assert.match(read('site/portal.html'),/portal\.js\?v=3\.7\.17-r03-fix/);assert.match(read('site/portal.html'),/styles\.css\?v=3\.7\.8/);
+ assert.match(read('site/portal.html'),/portal\.js\?v=3\.8\.0(?=["'])/);assert.match(read('site/portal.html'),/styles\.css\?v=3\.7\.8/);
 });

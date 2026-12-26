@@ -87,9 +87,12 @@ test('잘못된 설정 주소는 사용하지 않는다',()=>{
 test('운영 HTML은 공유 전용 스크립트를 앱 로딩 전에 읽는다',()=>{
  for(const page of ['index.html','portal.html']){
    const s=fs.readFileSync(path.join(dir,'../site',page),'utf8');
-   assert.ok(s.indexOf('share-config.js?v=3.6.7')<s.indexOf('share-link.js?v=3.6.7'));
-   const last = page==='index.html'?'app.js?v=3.7.17-r03-fix':'portal.js?v=3.7.17-r03-fix';
-   assert.ok(s.indexOf('share-link.js?v=3.6.7')<s.indexOf(last));
+   const last = page==='index.html'?'app.js?v=3.8.0':'portal.js?v=3.8.0';
+   const scripts = [...s.matchAll(/<script src="assets\/([^"]+)"><\/script>/g)].map(m=>m[1]);
+   const config = scripts.indexOf('share-config.js?v=3.6.7');
+   const link = scripts.indexOf('share-link.js?v=3.6.7');
+   assert.ok(config >= 0 && config < link && link < scripts.indexOf(last), page);
+   assert.equal(scripts.at(-1), last);
  }
 });
 
