@@ -30,13 +30,13 @@ test('신규 활성화 r02·r03 외 기존 시험 정의·독립 질문 JSON·�
  assert.equal(Object.keys(original.examHashes).length,47);
  for(const [id,expected] of Object.entries(original.examHashes)){
   if(id==='physics2-basic-r02'||id==='physics2-basic-r03')continue;
-  const e=deep(catalog.exams.find(x=>x.examId===id));assert.ok(e,id);if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!=='physics2-advanced-r07');assert.equal(objectHash(beforeBasicR04(e)),expected,id);
+  const e=deep(catalog.exams.find(x=>x.examId===id));assert.ok(e,id);if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!=='physics2-advanced-r07'&&x!=='physics2-advanced-r08');assert.equal(objectHash(beforeBasicR04(e)),expected,id);
  }
  for(const [f,expected] of Object.entries(original.existingBankHashes)) assert.equal(hash(f),expected,f);
  for(const [f,expected] of Object.entries(original.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),expected,f);
 });
-test('전체 49시험(보관1), 준비34시험, 341문항 및 물리2 역학 총괄 history에 r02 연결 유지',()=>{
- assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
+test('전체 50시험(보관1), 준비35시험, 348문항 및 물리2 역학 총괄 history에 r02 연결 유지',()=>{
+ assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  const total=catalog.exams.find(e=>e.examId==='physics2-basic-total-mechanics');assert.equal(total.status,'ready');
  assert.ok(total.historyExamIds.includes(exam.examId));assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-basic'],[1,2,3,4,5,6,7,8,9,11,12,13,14,15]);

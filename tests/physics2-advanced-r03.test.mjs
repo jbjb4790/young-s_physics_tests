@@ -33,15 +33,15 @@ test('물리2심화 3회차 신규 고유 ID, 8문항 100점, 기존 과정·카
  assert.equal(exam.status,'ready');assert.equal(exam.assessmentType,'weekly');assert.equal(exam.questionCount,8);
  assert.equal(exam.maxScore,100);assert.deepEqual(exam.questions.map(x=>x.no),[1,2,3,4,5,6,7,8]);
  assert.deepEqual(exam.questions.map(x=>x.maxPoints),pts);
- assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,49);
+ assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,release.examCount);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
- assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,49);
+ assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,release.examCount);
 });
 
 test('심화 주간 운영 회차 [2,3,4] 및 총괄 누적 연결 [2,3,4] 정확히 반영',()=>{
- assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],[2,3,4,5,6,7]);
- assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,['physics2-advanced-r02','physics2-advanced-r03','physics2-advanced-r04','physics2-advanced-r04-v2','physics2-advanced-r05','physics2-advanced-r06','physics2-advanced-r07']);
+ assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],release.advancedRounds);
+ assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,release.advancedHistory);
  assert.equal(YP.getExam('physics2-advanced-total').status,'coming-soon');
  assert.equal(YP.getExam('physics2-advanced-r02').status,'ready');
  assert.equal(YP.getExam('physics1-basic-r06').questions[3].originalRetry.answer,'0.2 m');

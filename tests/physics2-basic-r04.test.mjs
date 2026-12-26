@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {release, beforeBasicR04} from './fixtures/current-release.mjs';
+import {release, beforeBasicR04, beforeAdvancedR08} from './fixtures/current-release.mjs';
 import {png, pixelCrop} from './fixtures/png-assets.mjs';
 import {bootstrapDataset} from './fixtures/roster-server-harness.mjs';
 
@@ -35,11 +35,12 @@ test('물리2 일반 4회만 활성화하고 v3.7.18의 나머지 48개 정의�
   assert.equal(baseline.placeholder.examId, ID);
   assert.equal(baseline.placeholder.status, 'coming-soon');
   assert.deepEqual(beforeBasicR04(exam), baseline.placeholder);
-  assert.deepEqual(catalog.exams.map(e => e.examId), baseline.examIds);
+  const r04Catalog = beforeAdvancedR08(catalog);
+  assert.deepEqual(r04Catalog.exams.map(e => e.examId), baseline.examIds);
   assert.deepEqual(catalog.courses, baseline.courses);
-  assert.deepEqual(catalog.operatingPolicy, baseline.operatingPolicy);
+  assert.deepEqual(r04Catalog.operatingPolicy, baseline.operatingPolicy);
   assert.equal(Object.keys(baseline.examHashes).length, 48);
-  for (const e of catalog.exams.filter(e => e.examId !== ID)) {
+  for (const e of r04Catalog.exams.filter(e => e.examId !== ID)) {
     assert.equal(sha(JSON.stringify(e)), baseline.examHashes[e.examId], e.examId);
   }
   assert.equal(Object.keys(baseline.existingBankHashes).length, 34);
@@ -60,10 +61,10 @@ test('교사·성적표·통합 포털은 같은 최신 카탈로그를 읽고 �
     assert.match(html, release.catalogPattern);
     assert.equal(sha(html.replace(release.catalogScript, 'catalog.js?v=3.7.18-r07')), expected, file);
   }
-  assert.equal(catalog.exams.length, 49);
+  assert.equal(catalog.exams.length, release.examCount);
   const ready = catalog.exams.filter(e => e.status === 'ready');
-  assert.equal(ready.length, 34);
-  assert.equal(ready.flatMap(e => e.questions).length, 341);
+  assert.equal(ready.length, release.readyExams);
+  assert.equal(ready.flatMap(e => e.questions).length, release.readyQuestions);
   assert.equal(YP.readyExams().filter(e => e.examId === ID).length, 1);
   assert.equal(YP.hasRecordVariants(exam), false);
   assert.equal(exam.assessmentType, 'weekly');
@@ -219,12 +220,13 @@ function mockServer() {
 test('Apps Script 동기화를 반복해도 4회만 8행 늘고 3회 현행·보관과 심화 7회, 학생·성적은 유지된다', () => {
   const d = mockServer();
   const frozen = ['Students', 'Reports', 'ClassMembers'].map(name => [name, clone(d.rows(name))]);
-  const previous = clone(catalog);
+  const r04Catalog = beforeAdvancedR08(catalog);
+  const previous = clone(r04Catalog);
   previous.exams = previous.exams.map(beforeBasicR04);
   const prior = d.ctx.syncCatalog_(previous);
   assert.equal(prior.questions, 349);
   for (let i = 0; i < 2; i++) {
-    const sync = d.ctx.syncCatalog_(clone(catalog));
+    const sync = d.ctx.syncCatalog_(clone(r04Catalog));
     assert.equal(sync.questions, prior.questions + 8);
     assert.equal(sync.recordVariantsSupported, true);
     const rows = clone(d.ctx.getQuestionRows_(ID));

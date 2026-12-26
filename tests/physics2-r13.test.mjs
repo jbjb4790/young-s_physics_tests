@@ -24,8 +24,8 @@ test('물리2 일반 13회 기존 placeholder만 ready 활성화 (7문항, 100�
  assert.equal(exam.status,'ready');assert.equal(exam.assessmentType,'weekly');
  assert.equal(exam.questionCount,7);assert.equal(exam.questions.length,7);assert.equal(exam.maxScore,100);
  assert.deepEqual(exam.questions.map(x=>x.maxPoints),arr);
- assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,49);
- assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,49);
+ assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,release.examCount);
+ assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,release.examCount);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
 });

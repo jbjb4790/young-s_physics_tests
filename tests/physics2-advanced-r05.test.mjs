@@ -25,12 +25,12 @@ test('심화5회 신규 ID 하나, 7문항·100점·문제지 배점 등록',()=
 });
 test('기존45시험 전체 정의 유지: 심화 총괄 연결목록에 r05만 추가',()=>{
  assert.equal(Object.keys(base.examHashes).length,45);
- for(const [id,sha] of Object.entries(base.examHashes)){if(id==='physics2-basic-total-electromagnetism'||id==='physics2-basic-r02'||id==='physics2-basic-r03')continue;const e=clean(catalog.exams.find(e=>e.examId===id));if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!==exam.examId&&x!=='physics2-advanced-r06'&&x!=='physics2-advanced-r07');assert.equal(hashObject(beforeBasicR04(e)),sha,id)}
+ for(const [id,sha] of Object.entries(base.examHashes)){if(id==='physics2-basic-total-electromagnetism'||id==='physics2-basic-r02'||id==='physics2-basic-r03')continue;const e=clean(catalog.exams.find(e=>e.examId===id));if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!==exam.examId&&x!=='physics2-advanced-r06'&&x!=='physics2-advanced-r07'&&x!=='physics2-advanced-r08');assert.equal(hashObject(beforeBasicR04(e)),sha,id)}
 });
 test('기존 독립 문제 JSON 전부 바이트 보존',()=>{for(const [f,sha] of Object.entries(base.existingQuestionFiles))assert.equal(hash(f),sha,f)});
 test('보고서 원문해설 표시 확장 외 20개 보호파일 SHA256 동일',()=>{assert.equal(Object.keys(base.protectedFiles).length,21);for(const [f,sha] of Object.entries(base.protectedFiles))if(!['site/assets/report.js', 'site/assets/app.js', 'site/assets/styles.css', 'apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),sha,f)});
 test('총괄 연결2·3·4·5, 4회 구형·개정 ID와 현재입력 분리 유지',()=>{
- assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],[2,3,4,5,6,7]);
+ assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],release.advancedRounds);
  const t=YP.getExam('physics2-advanced-total');assert.ok(t.historyExamIds.includes(exam.examId));assert.equal(t.status,'coming-soon');
  assert.equal(YP.getExam('physics2-advanced-r04-v2').replacesExamId,'physics2-advanced-r04');
  assert.equal(YP.getExam('physics1-basic-r16-v2').replacesExamId,'physics1-basic-r16');assert.equal(YP.getExam('physics2-basic-r15').questionCount,9);
@@ -93,7 +93,7 @@ test('업로드 원본 문제·해답 PDF 바이트 보존 및 4쪽 이미지 �
 });
 test('catalogJS·JSON·독립 문제은행 동기화 및 버전·총수 일치',()=>{
  const c={window:{}};vm.createContext(c);vm.runInContext(read('site/assets/data/catalog.js'),c);assert.equal(JSON.stringify(c.window.YP_CATALOG),JSON.stringify(catalog));assert.deepEqual(JSON.parse(read('site/assets/data/questions/physics2-advanced-r05.json')),exam);
- assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
+ assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  assert.equal(JSON.parse(read('package.json')).version,release.version);assert.equal(catalog.featureVersion,release.featureVersion);for(const p of ['index.html','portal.html','report.html'])assert.match(read('site/'+p),release.catalogPattern);
 });
 

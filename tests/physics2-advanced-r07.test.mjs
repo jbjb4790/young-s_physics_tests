@@ -31,7 +31,7 @@ test('심화7회 신규 ID 한 개, 큰 번호1~7 및 원문 소문항 배점 �
  assert.deepEqual(exam.questions.map(q=>q.rubric.map(r=>r.points)),sourceRubrics);
  for(const q of exam.questions){assert.equal(q.type,'subjective');assert.equal(q.inputMode,'achievement');assert.equal(q.rubric.reduce((s,r)=>s+r.points,0),q.maxPoints);}
  assert.equal(exam.questions.reduce((s,q)=>s+q.maxPoints,0),100);
- assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],[2,3,4,5,6,7]);
+ assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],release.advancedRounds);
  assert.equal(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds.filter(id=>id===ID).length,1);
  assert.equal(YP.readyExams().some(e=>e.examId===ID),true);
 });
@@ -52,11 +52,11 @@ test('첨부 문제·해설 PDF의 실제 SHA256 보존, 원본4쪽과7개 문�
 
 test('기존48개 정의와33개 문제은행 및 R03 복구·학생링크·서버 코드가 그대로 유지됨',()=>{
  assert.equal(Object.keys(baseline.examHashes).length,48);
- for(const [id,expected] of Object.entries(baseline.examHashes)){const old=clone(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(id=>id!==ID);assert.equal(objectSha(beforeBasicR04(old)),expected,id);}
+ for(const [id,expected] of Object.entries(baseline.examHashes)){const old=clone(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(id=>id!==ID&&id!=='physics2-advanced-r08');assert.equal(objectSha(beforeBasicR04(old)),expected,id);}
  for(const [file,expected] of Object.entries(baseline.existingBankHashes))assert.equal(sha(bytes(file)),expected,file);
  for(const [file,expected] of Object.entries(baseline.protectedFiles))assert.equal(sha(bytes(file)),expected,file);
  for(const [file,expected] of Object.entries(baseline.htmlHashes)){const html=read(file);assert.match(html,release.catalogPattern);assert.equal(sha(html.replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix')),expected,file);}
- assert.deepEqual(catalog.courses,baseline.courses);const policy=clone(catalog.operatingPolicy);policy.weeklyRounds['physics2-advanced']=policy.weeklyRounds['physics2-advanced'].filter(r=>r!==7);assert.deepEqual(policy,baseline.operatingPolicy);
+ assert.deepEqual(catalog.courses,baseline.courses);const policy=clone(catalog.operatingPolicy);policy.weeklyRounds['physics2-advanced']=policy.weeklyRounds['physics2-advanced'].filter(r=>r!==7&&r!==8);assert.deepEqual(policy,baseline.operatingPolicy);
  const normal=YP.getExam('physics2-basic-r03'),archive=YP.getExam('physics2-basic-r03-concept16-archive');assert.equal(normal.questionCount,8);assert.equal(archive.questionCount,16);assert.equal(archive.recordOnly,true);
  for(const count of [8,16]){const record={examId:normal.examId,studentId:'synthetic-r07-check',token:'unchanged-token',fingerprint:'unchanged-fingerprint',scoring:Array(count),resultInputs:Array(count).fill('1')};const resolved=YP.getExamForRecord(record);assert.equal(resolved.questions.length,count);assert.equal(resolved.examId,normal.examId);assert.equal(record.token,'unchanged-token');assert.equal(record.fingerprint,'unchanged-fingerprint');}
 });
@@ -96,9 +96,9 @@ test('실제 서버동기화는새7행추가·R03의8/16정의유지·기존학�
  for(const row of beforeStudents){assert.deepEqual(clone(d.rows('Students').find(r=>r[0]===row[0])).slice(0,4),row.slice(0,4));}
 });
 
-test('배포 카탈로그와 독립문항 JSON이 일치하고 최신버전은49정의·34ready·341문항',()=>{
+test('배포 카탈로그와 독립문항 JSON이 일치하고 최신버전은50정의·35ready·348문항',()=>{
  const js={window:{}};vm.createContext(js);vm.runInContext(read('site/assets/data/catalog.js'),js);assert.deepEqual(clone(js.window.YP_CATALOG),catalog);
  assert.deepEqual(JSON.parse(read(`site/assets/data/questions/${ID}.json`)),exam);
- assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
+ assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  assert.equal(JSON.parse(read('package.json')).version,release.version);assert.equal(catalog.featureVersion,release.featureVersion);
 });

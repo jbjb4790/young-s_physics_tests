@@ -22,15 +22,15 @@ function pngSize(rel){const b=fs.readFileSync(path.join(root,'site',rel));assert
  assert.ok(exam);assert.equal(exam.courseId,'physics2-advanced');assert.equal(exam.round,4);
  assert.equal(exam.status,'ready');assert.equal(exam.assessmentType,'weekly');assert.equal(exam.questionCount,7);assert.equal(exam.maxScore,100);
  assert.deepEqual(exam.questions.map(q=>q.no),[1,2,3,4,5,6,7]);assert.deepEqual(exam.questions.map(q=>q.maxPoints),points);
- assert.equal(exam.questions.reduce((a,q)=>a+q.maxPoints,0),100);assert.equal(catalog.exams.length,49);
+ assert.equal(exam.questions.reduce((a,q)=>a+q.maxPoints,0),100);assert.equal(catalog.exams.length,release.examCount);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
- assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,49);
+ assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,release.examCount);
 });
 
 test('심화 총괄 누적 연결 [2,3,4], 다른 회차와 물리1 16회 신구분리 유지',()=>{
- assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],[2,3,4,5,6,7]);
- assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,['physics2-advanced-r02','physics2-advanced-r03','physics2-advanced-r04','physics2-advanced-r04-v2','physics2-advanced-r05','physics2-advanced-r06','physics2-advanced-r07']);
+ assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],release.advancedRounds);
+ assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,release.advancedHistory);
  for(const id of ['physics2-advanced-r02','physics2-advanced-r03','physics2-basic-r14','physics1-basic-r16','physics1-basic-r16-v2'])assert.equal(YP.getExam(id).status,'ready');
  assert.equal(YP.getExam('physics1-basic-r16').questionCount,6);assert.equal(YP.getExam('physics1-basic-r16-v2').questionCount,7);
  assert.equal(YP.getExam('physics1-basic-r16-v2').questions[3].answer,'2 m');

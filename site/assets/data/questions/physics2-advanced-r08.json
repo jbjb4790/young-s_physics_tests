@@ -1,0 +1,741 @@
+{
+  "examId": "physics2-advanced-r08",
+  "courseId": "physics2-advanced",
+  "round": 8,
+  "title": "물리2심화 8회차 복습 테스트 · 열역학·전기장",
+  "shortTitle": "8회차 열역학·전기장",
+  "status": "ready",
+  "assessmentType": "weekly",
+  "section": "integrated",
+  "examDate": "",
+  "questionCount": 7,
+  "maxScore": 100,
+  "pdf": "assets/documents/physics2-advanced/r08-original.pdf",
+  "solutionPdf": "assets/documents/physics2-advanced/r08-original-solution.pdf",
+  "reviewedSolutionPdf": "assets/documents/physics2-advanced/r08-original-solution.pdf",
+  "pages": [
+    "assets/pages/physics2-advanced/r08-original-p1.png",
+    "assets/pages/physics2-advanced/r08-original-p2.png",
+    "assets/pages/physics2-advanced/r08-original-p3.png",
+    "assets/pages/physics2-advanced/r08-original-p4.png",
+    "assets/pages/physics2-advanced/r08-q06-original-composite.png",
+    "assets/pages/physics2-advanced/r08-q07-original-composite.png"
+  ],
+  "reviewStatus": "verified",
+  "reviewSummary": "학생용과 교사용 각 4쪽을 대조하고 소문항 20개의 정답과 배점을 확인했습니다. 6번의 완성 그래프는 해설 PDF 3쪽에서 볼 수 있습니다.",
+  "configVersion": "2026.12.20-r08-v3.7.20",
+  "sourceTitle": "물리2심화_8회_주간테스트_2번기본문제_학생용.pdf / 물리2심화_8회_주간테스트_2번기본문제_교사용해설.pdf",
+  "sourceNote": "물리2심화 8회 주간테스트 2번 기본문제 버전입니다. 1~7번의 배점은 차례로 10·15·15·15·10·15·20점입니다. 소문항은 각 5점이며, 열역학 70점과 전기장 30점으로 구성됩니다. 6·7번은 좌우 단을 잇고 원본 PDF를 함께 보존했습니다.",
+  "assetProvenance": {
+    "kind": "original-pdf-embedded-image-crop",
+    "originalPdfIncluded": true,
+    "originalAnswerPdfIncluded": true,
+    "answerAuthorship": "user-supplied-answer-pdf, independently checked",
+    "sourceQuestionFile": "물리2심화_8회_주간테스트_2번기본문제_학생용.pdf",
+    "sourceQuestionSha256": "3cd8805c4238cc2e25dd26ad578a277d68bc5a3edc5945edcffb77bc3fc45ebf",
+    "sourceSolutionFile": "물리2심화_8회_주간테스트_2번기본문제_교사용해설.pdf",
+    "sourceSolutionSha256": "e5d7e635dd6dfc87793a310153510f89df8edb93cad83754aba131030ab04575",
+    "originalQuestionPageCount": 4,
+    "originalSolutionPageCount": 4,
+    "renderDpi": 300,
+    "redrawn": false,
+    "retypedQuestionText": false,
+    "compositeQuestionNumbers": [
+      6,
+      7
+    ],
+    "compositeMethod": "원본 RGB 화소 크기를 유지하고 왼쪽 단부터 순서대로 여백 16픽셀을 두어 연결했습니다."
+  },
+  "coreNote": {
+    "summary": "열역학에서는 각 상태의 PV를 비교한 뒤 과정별로 일과 열의 부호를 확인합니다. 전기장에서는 전하의 부호를 반영해 전기력과 가속도의 방향을 정합니다.",
+    "concepts": [
+      "정적 과정은 일이 0이고, 이상 기체의 등온 과정은 내부 에너지 변화가 0입니다.",
+      "한 주기의 알짜 일은 P–V 그래프의 순환 방향과 둘러싼 면적에서 구할 수 있습니다.",
+      "기체의 양이 같을 때 T는 PV에 비례합니다. 그래프를 바꿔도 각 상태의 온도는 같습니다.",
+      "전기장을 먼저 벡터로 더한 다음 시험 전하를 곱해 힘을 구합니다.",
+      "전기장에 수직인 방향은 등속 운동, 나란한 방향은 등가속도 운동입니다."
+    ],
+    "formulas": [
+      "PV=nRT",
+      "ΔU=(3/2)Δ(PV) (단원자 이상 기체)",
+      "Q=ΔU+W (기체가 한 일이 양수)",
+      "η=W_net/Q_in",
+      "|E|=k|Q|/r²",
+      "F_x=qE_x (부호 포함)"
+    ],
+    "mistakes": [
+      "기체가 압축될 때는 기체가 한 일이 음수입니다.",
+      "열효율의 분모에 방출열을 포함하지 않습니다.",
+      "음전하의 가속도는 전기장과 반대 방향입니다."
+    ],
+    "checklist": [
+      "부피와 압력의 단위를 확인했나요?",
+      "그래프의 가로축과 순환 방향을 확인했나요?",
+      "각 구간의 열을 흡수열과 방출열로 구분했나요?",
+      "극판의 끝에 닿는 경우까지 검토했나요?"
+    ]
+  },
+  "featureVersion": "3.7.20-physics2-advanced-r08",
+  "questions": [
+    {
+      "no": 1,
+      "maxPoints": 10,
+      "unit": "열역학",
+      "topic": "정적 가열과 정압 팽창",
+      "difficulty": "중",
+      "answer": "(1) 180 J\n(2) 기체가 한 일 120 J, 흡수한 열량 300 J",
+      "explanation": [
+        "기체가 외부에 한 일을 양으로 두면 흡수한 열량은 Q=ΔU+W입니다. 단원자 이상 기체의 내부 에너지는 U=(3/2)PV입니다.",
+        "A→B에서 부피가 일정하므로 W=0입니다. 압력은 P₀에서 2P₀로 증가합니다. 따라서 Q=ΔU=(3/2)P₀V₀=180 J입니다.",
+        "B→C에서는 압력이 2P₀로 일정합니다. 부피가 0.5V₀만큼 늘어나므로 W=2P₀×0.5V₀=120 J입니다.",
+        "B→C에서 PV는 2P₀V₀에서 3P₀V₀로 증가합니다. ΔU=180 J이므로 Q=180 J+120 J=300 J입니다."
+      ],
+      "formulas": [
+        "ΔU=(3/2)Δ(PV)",
+        "W=PΔV (정압)",
+        "Q=ΔU+W"
+      ],
+      "commonMistakes": [
+        "정적 과정에서 압력이 변해도 부피 변화가 없으면 일은 0입니다.",
+        "정압 팽창 중에는 흡수한 열의 일부가 외부에 한 일로 쓰입니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) A→B에서 흡수한 열량",
+          "points": 5
+        },
+        {
+          "criterion": "(2) B→C에서 기체가 한 일과 흡수한 열량",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) 180 J   (2) 일 120 J, 흡수열 180 J",
+          "(1) 120 J   (2) 일 120 J, 흡수열 300 J",
+          "(1) 180 J   (2) 일 120 J, 흡수열 300 J",
+          "(1) 180 J   (2) 일 60 J, 흡수열 150 J"
+        ],
+        "correctChoice": 3,
+        "answer": "(1) 180 J   (2) 일 120 J, 흡수열 300 J",
+        "acceptableAnswers": [
+          "3",
+          "(1) 180 J   (2) 일 120 J, 흡수열 300 J"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 1번에서 A→B에서 흡수한 열량, B→C에서 기체가 한 일과 흡수한 열량을 모두 옳게 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "300 J, 150 J, 225 J",
+          "300 J, 150 J, 375 J",
+          "200 J, 150 J, 375 J",
+          "300 J, 50 J, 125 J"
+        ],
+        "correctChoice": 2,
+        "answer": "300 J, 150 J, 375 J",
+        "acceptableAnswers": [
+          "2",
+          "300 J, 150 J, 375 J"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 일정량의 단원자 이상 기체를 상태 A에서 부피 V₀를 유지하며 압력 P₀에서 3P₀까지 가열해 B로 만듭니다. 이어서 압력을 3P₀로 유지하며 부피가 1.5V₀가 될 때까지 천천히 팽창시켜 C에 도달합니다. P₀V₀=100 J일 때 A→B에서 흡수한 열량, B→C에서 기체가 한 일과 흡수한 열량은 순서대로 얼마인가요?",
+        "explanation": "단원자 이상 기체의 내부 에너지는 U=(3/2)PV입니다. A→B에서 부피가 일정해 일은 0이고, 흡수열은 내부 에너지 증가량 (3/2)×(3−1)P₀V₀=300 J입니다. B→C에서는 기체가 한 일이 3P₀×0.5V₀=150 J입니다. 내부 에너지가 (3/2)×150 J=225 J만큼 증가하므로 흡수열은 225+150=375 J입니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "단원자 이상 기체가 A에서 B를 거쳐 C로 갈 때 각 구간의 열과 일. P₀V₀=120 J.",
+      "sourceSubquestions": [
+        "(1) A→B에서 흡수한 열량 [5점]",
+        "(2) B→C에서 기체가 한 일과 흡수한 열량 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 1쪽에서 원본 화질로 추출했습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 1,
+        "crop": [
+          135,
+          390,
+          1030,
+          1916
+        ]
+      }
+    },
+    {
+      "no": 2,
+      "maxPoints": 15,
+      "unit": "열역학",
+      "topic": "정압 팽창과 열역학 제1법칙",
+      "difficulty": "중",
+      "answer": "(1) 450 K\n(2) +100 J\n(3) +150 J",
+      "explanation": [
+        "기체의 양과 압력이 일정하므로 절대 온도는 부피에 비례합니다. T_B=300 K×(3 L/2 L)=450 K입니다.",
+        "부피 변화는 3 L−2 L=1 L=10⁻³ m³입니다. 외부에 한 일은 W=PΔV=(1.0×10⁵ Pa)×(10⁻³ m³)=+100 J입니다.",
+        "기체가 250 J을 흡수하고 100 J의 일을 했습니다. ΔU=Q−W=250 J−100 J=+150 J이므로 내부 에너지는 증가합니다."
+      ],
+      "formulas": [
+        "T_B/T_A=V_B/V_A (정압)",
+        "1 L=10⁻³ m³",
+        "ΔU=Q−W"
+      ],
+      "commonMistakes": [
+        "일을 구할 때 ΔV에 마지막 부피인 3 L를 넣지 않도록 주의합니다.",
+        "팽창하며 외부에 한 일은 흡수한 열에서 뺍니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) B의 절대 온도",
+          "points": 5
+        },
+        {
+          "criterion": "(2) A→B에서 기체가 한 일",
+          "points": 5
+        },
+        {
+          "criterion": "(3) 내부 에너지 변화량의 부호와 크기",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) 450 K   (2) +100 J   (3) +150 J",
+          "(1) 450 K   (2) +100 J   (3) +350 J",
+          "(1) 200 K   (2) +100 J   (3) +150 J",
+          "(1) 450 K   (2) −100 J   (3) +350 J"
+        ],
+        "correctChoice": 1,
+        "answer": "(1) 450 K   (2) +100 J   (3) +150 J",
+        "acceptableAnswers": [
+          "1",
+          "(1) 450 K   (2) +100 J   (3) +150 J"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 2번에서 상태 B의 절대 온도, 기체가 한 일, 내부 에너지 변화량을 순서대로 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "540 K, −200 J, −300 J",
+          "240 K, +200 J, −700 J",
+          "240 K, −200 J, −700 J",
+          "240 K, −200 J, −300 J"
+        ],
+        "correctChoice": 4,
+        "answer": "240 K, −200 J, −300 J",
+        "acceptableAnswers": [
+          "4",
+          "240 K, −200 J, −300 J"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 온도가 360 K인 일정량의 단원자 이상 기체를 2.0×10⁵ Pa의 일정한 압력에서 3 L에서 2 L로 천천히 압축합니다. 이때 기체가 500 J의 열을 방출합니다. 마지막 절대 온도, 기체가 외부에 한 일, 내부 에너지 변화량은 순서대로 얼마인가요? 1 L=10⁻³ m³입니다.",
+        "explanation": "압력이 일정하면 V/T가 일정하므로 마지막 온도는 360×(2/3)=240 K입니다. 기체의 부피가 1 L 줄었으므로 기체가 한 일은 W=PΔV=−200 J입니다. 방출한 열을 고려하면 기체가 받은 열은 Q=−500 J이므로 ΔU=Q−W=−500−(−200)=−300 J입니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "압력이 1.0×10⁵ Pa로 일정한 피스톤에서 300 K인 기체가 250 J을 흡수하며 2 L에서 3 L로 팽창합니다.",
+      "sourceSubquestions": [
+        "(1) B의 절대 온도 [5점]",
+        "(2) A→B에서 기체가 한 일 [5점]",
+        "(3) 내부 에너지 변화량의 부호와 크기 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 1쪽에서 원본 화질로 추출했습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 1,
+        "crop": [
+          1246,
+          390,
+          1030,
+          2194
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "maxPoints": 15,
+      "unit": "열역학",
+      "topic": "직선 구간을 포함한 열기관의 효율",
+      "difficulty": "상",
+      "answer": "(1) B에서 6T₀, C에서 12T₀\n(2) A→B에서 2P₀V₀, B→C에서 6P₀V₀, C→D에서 0\n(3) 10/49 ≈ 20.4%",
+      "explanation": [
+        "1몰이므로 P₀V₀=RT₀입니다. 각 상태의 PV를 P₀V₀로 나누면 T/T₀입니다. B에서는 3×2=6, C에서는 3×4=12입니다.",
+        "A→B는 압력이 부피에 따라 선형으로 증가합니다. 평균 압력은 (P₀+3P₀)/2=2P₀이므로 W_AB=2P₀V₀입니다. B→C에서는 W_BC=3P₀×2V₀=6P₀V₀이고 C→D는 정적이므로 W_CD=0입니다.",
+        "D→A는 압축이므로 W_DA=P₀(V₀−4V₀)=−3P₀V₀입니다. 한 주기의 알짜 일은 (2+6+0−3)P₀V₀=5P₀V₀입니다.",
+        "A→B의 흡수열은 [(3/2)(6−1)+2]P₀V₀=(19/2)P₀V₀입니다. B→C의 흡수열은 [(3/2)(12−6)+6]P₀V₀=15P₀V₀입니다.",
+        "C→D와 D→A에서는 열을 방출합니다. 총흡수열은 (49/2)P₀V₀이고 열효율은 5/(49/2)=10/49입니다."
+      ],
+      "formulas": [
+        "T/T₀=PV/(P₀V₀)",
+        "W_AB=(P_A+P_B)(V_B−V_A)/2",
+        "Q=ΔU+W",
+        "η=W_net/Q_in"
+      ],
+      "commonMistakes": [
+        "기울어진 직선에서는 양 끝 압력의 평균을 사용합니다.",
+        "열효율의 분모에는 열을 흡수하는 구간의 열량만 더합니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) B와 C의 절대 온도",
+          "points": 5
+        },
+        {
+          "criterion": "(2) A→B, B→C, C→D 각 구간에서 기체가 한 일",
+          "points": 5
+        },
+        {
+          "criterion": "(3) 한 주기의 열효율 · 알짜 일 2점, 흡수열 2점, 효율 1점",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) 6T₀, 12T₀   (2) A→B, B→C, C→D의 일은 각각 2P₀V₀, 6P₀V₀, 0   (3) 16/49",
+          "(1) 6T₀, 12T₀   (2) A→B, B→C, C→D의 일은 각각 3P₀V₀, 6P₀V₀, 0   (3) 4/17",
+          "(1) 3T₀, 3T₀   (2) A→B, B→C, C→D의 일은 각각 2P₀V₀, 6P₀V₀, 0   (3) 10/49",
+          "(1) 6T₀, 12T₀   (2) A→B, B→C, C→D의 일은 각각 2P₀V₀, 6P₀V₀, 0   (3) 10/49"
+        ],
+        "correctChoice": 4,
+        "answer": "(1) 6T₀, 12T₀   (2) A→B, B→C, C→D의 일은 각각 2P₀V₀, 6P₀V₀, 0   (3) 10/49",
+        "acceptableAnswers": [
+          "4",
+          "(1) 6T₀, 12T₀   (2) A→B, B→C, C→D의 일은 각각 2P₀V₀, 6P₀V₀, 0   (3) 10/49"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 3번에서 B와 C의 온도, 세 구간의 일, 한 주기의 열효율이 모두 옳은 것을 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "3/22",
+          "7/22",
+          "2/11",
+          "3/10"
+        ],
+        "correctChoice": 1,
+        "answer": "3/22",
+        "acceptableAnswers": [
+          "1",
+          "3/22"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 단원자 이상 기체 1몰이 P–V 그래프에서 A→B→C→D→A 순으로 순환합니다. 각 점의 (부피, 압력)은 A(V₀, P₀), B(2V₀, 2P₀), C(3V₀, 2P₀), D(3V₀, P₀)이고 인접한 점은 모두 직선으로 잇습니다. 이 열기관의 열효율은 얼마인가요?",
+        "explanation": "일과 열량을 P₀V₀ 단위로 계산합니다. A→B에서 평균 압력은 1.5P₀이므로 각 구간의 일은 차례대로 1.5, 2, 0, −2입니다. 알짜 일은 1.5입니다. PV가 1, 4, 6, 3 순으로 변하므로 흡열 구간 A→B, B→C의 내부 에너지 증가량은 각각 4.5와 3입니다. 각 구간의 일을 더하면 흡수열은 6과 5이므로 열효율은 1.5/(6+5)=3/22입니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "1몰의 단원자 이상 기체가 직선 경로 A→B→C→D를 거쳐 등압 압축으로 A에 돌아옵니다.",
+      "sourceSubquestions": [
+        "(1) B와 C의 절대 온도 [5점]",
+        "(2) A→B, B→C, C→D 각 구간에서 기체가 한 일 [5점]",
+        "(3) 한 주기의 열효율 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 2쪽에서 원본 화질로 추출했습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 2,
+        "crop": [
+          130,
+          389,
+          1084,
+          2301
+        ]
+      }
+    },
+    {
+      "no": 4,
+      "maxPoints": 15,
+      "unit": "열역학",
+      "topic": "등온 팽창을 포함한 열기관의 효율",
+      "difficulty": "상",
+      "answer": "(1) T_B=T_C=4T₀\n(2) (4 ln 4−3)RT₀\n(3) (4 ln 4−3)/(9/2+4 ln 4) ≈ 25.3%",
+      "explanation": [
+        "A→B는 부피가 일정하고 압력이 4배가 되므로 T_B=4T₀입니다. B→C는 등온이므로 T_C도 4T₀입니다.",
+        "A→B에서는 W_AB=0입니다. B→C에서는 P=4RT₀/V이므로 V₀에서 4V₀까지 압력을 부피에 대해 적분하면 W_BC=4RT₀ ln 4입니다.",
+        "C→A에서 기체가 한 일은 P₀(V₀−4V₀)=−3RT₀입니다. 따라서 한 주기의 알짜 일은 (4 ln 4−3)RT₀입니다.",
+        "정적 가열 중 흡수한 열은 Q_AB=(3/2)R(4T₀−T₀)=(9/2)RT₀입니다. 등온 팽창 중에는 ΔU=0이므로 Q_BC=W_BC=4RT₀ ln 4입니다.",
+        "C→A에서는 열을 방출합니다. 알짜 일을 총흡수열 (9/2+4 ln 4)RT₀로 나누면 열효율은 약 25.3%입니다."
+      ],
+      "formulas": [
+        "W=RT ln(V_f/V_i) (1몰, 준정적 등온 과정)",
+        "ΔU=(3/2)RΔT (단원자 1몰)",
+        "η=W_net/Q_in"
+      ],
+      "commonMistakes": [
+        "등온 팽창에서 내부 에너지 변화는 0이지만 흡수한 열과 기체가 한 일은 모두 양수입니다.",
+        "등온 곡선 아래의 넓이는 직선 구간에서 쓰는 사다리꼴 넓이와 다릅니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) B와 C의 절대 온도",
+          "points": 5
+        },
+        {
+          "criterion": "(2) 한 주기 동안 기체가 한 알짜 일",
+          "points": 5
+        },
+        {
+          "criterion": "(3) 열기관의 열효율 · 알짜 일 2점, 흡수열 2점, 효율 1점",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) 둘 다 4T₀   (2) 4RT₀ ln 4   (3) 4 ln 4/(9/2+4 ln 4)",
+          "(1) 둘 다 4T₀   (2) (4 ln 4−3)RT₀   (3) (4 ln 4−3)/(9/2+4 ln 4)",
+          "(1) 둘 다 4T₀   (2) (4 ln 4−3)RT₀   (3) (4 ln 4−3)/(4 ln 4)",
+          "(1) B는 4T₀, C는 T₀   (2) (4 ln 4−3)RT₀   (3) (4 ln 4−3)/(9/2+4 ln 4)"
+        ],
+        "correctChoice": 2,
+        "answer": "(1) 둘 다 4T₀   (2) (4 ln 4−3)RT₀   (3) (4 ln 4−3)/(9/2+4 ln 4)",
+        "acceptableAnswers": [
+          "2",
+          "(1) 둘 다 4T₀   (2) (4 ln 4−3)RT₀   (3) (4 ln 4−3)/(9/2+4 ln 4)"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 4번에서 B, C의 온도와 한 주기의 알짜 일, 열효율을 모두 옳게 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "2RT₀ ln 2, 2 ln 2/(3/2+2 ln 2)",
+          "(2 ln 2−1)RT₀, (2 ln 2−1)/(2 ln 2)",
+          "(2 ln 2−1)RT₀, (2 ln 2−1)/(3/2+2 ln 2)",
+          "(2 ln 2−1)RT₀, (2 ln 2−1)/(5/2+2 ln 2)"
+        ],
+        "correctChoice": 3,
+        "answer": "(2 ln 2−1)RT₀, (2 ln 2−1)/(3/2+2 ln 2)",
+        "acceptableAnswers": [
+          "3",
+          "(2 ln 2−1)RT₀, (2 ln 2−1)/(3/2+2 ln 2)"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 단원자 이상 기체 1몰이 온도 T₀, 압력 P₀, 부피 V₀인 상태 A에서 출발합니다. 먼저 부피를 유지하며 압력을 2P₀로 높입니다. 이어서 온도를 유지한 채 준정적으로 부피를 2V₀까지 늘리고, 마지막에 압력을 P₀로 유지하며 A로 돌아옵니다. 한 주기 동안 기체가 한 알짜 일과 열효율은 각각 얼마인가요?",
+        "explanation": "정적 가열 후 온도는 2T₀이고 기체는 열 (3/2)RT₀를 흡수합니다. 등온 팽창에서 기체가 한 일은 2RT₀ ln 2이고, 내부 에너지 변화가 없어 같은 양의 열을 더 흡수합니다. 정압 압축에서는 열을 방출하고 기체가 한 일은 −P₀V₀=−RT₀입니다. 따라서 알짜 일은 (2 ln 2−1)RT₀입니다. 이를 두 흡열 구간에서 받은 열의 합 (3/2+2 ln 2)RT₀로 나누면 열효율을 얻습니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "1몰의 단원자 이상 기체가 정적 가열, 등온 팽창, 정압 압축으로 한 주기를 완성합니다.",
+      "sourceSubquestions": [
+        "(1) B와 C의 절대 온도 [5점]",
+        "(2) 한 주기 동안 기체가 한 알짜 일 [5점]",
+        "(3) 열기관의 열효율 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 2쪽에서 원본 화질로 추출했습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 2,
+        "crop": [
+          1246,
+          389,
+          1084,
+          2195
+        ]
+      }
+    },
+    {
+      "no": 5,
+      "maxPoints": 10,
+      "unit": "전기장",
+      "topic": "점전하의 전기장과 음전하가 받는 힘",
+      "difficulty": "중",
+      "answer": "(1) Q_B=−2Q\n(2) 오른쪽으로 17qE₀/9 (=17kQq/(9d²))",
+      "explanation": [
+        "오른쪽을 양으로 둡니다. 원점에서 A가 만드는 전기장은 +E₀이고 합성 전기장이 +3E₀이므로 B가 만드는 전기장은 +2E₀입니다.",
+        "B는 원점의 오른쪽에 있습니다. 원점에서 B가 만드는 전기장이 B를 향하므로 B는 음전하입니다. A와 거리가 같은데 전기장 크기는 두 배이므로 Q_B=−2Q입니다.",
+        "x=2d 지점에서 A까지의 거리는 3d, B까지의 거리는 d입니다. 전기장을 더하면 E=E₀/9−2E₀=−17E₀/9로 왼쪽입니다.",
+        "이 지점에 놓인 입자의 전하는 −q이므로 F=(−q)E=+17qE₀/9입니다. 입자는 오른쪽으로 힘을 받습니다."
+      ],
+      "formulas": [
+        "E₀=kQ/d²",
+        "|E|=k|Q|/r²",
+        "F_x=(−q)E_x"
+      ],
+      "commonMistakes": [
+        "전기장 크기는 거리의 제곱에 반비례합니다.",
+        "음전하가 받는 힘의 방향은 전기장과 반대입니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) B의 전하량과 부호",
+          "points": 5
+        },
+        {
+          "criterion": "(2) x=2d에서 −q가 받는 합력의 크기와 방향",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) +2Q   (2) 왼쪽으로 19qE₀/9",
+          "(1) −2Q   (2) 왼쪽으로 17qE₀/9",
+          "(1) −2Q   (2) 오른쪽으로 19qE₀/9",
+          "(1) −2Q   (2) 오른쪽으로 17qE₀/9"
+        ],
+        "correctChoice": 4,
+        "answer": "(1) −2Q   (2) 오른쪽으로 17qE₀/9",
+        "acceptableAnswers": [
+          "4",
+          "(1) −2Q   (2) 오른쪽으로 17qE₀/9"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 5번에서 전하 B의 전하량, x=2d에 놓은 입자에 작용하는 전기력의 크기와 방향을 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "+3Q, 오른쪽으로 4qE₀/3",
+          "+3Q, 왼쪽으로 4qE₀/3",
+          "+3Q, 왼쪽으로 2qE₀/3",
+          "−Q, 왼쪽으로 8qE₀/9"
+        ],
+        "correctChoice": 2,
+        "answer": "+3Q, 왼쪽으로 4qE₀/3",
+        "acceptableAnswers": [
+          "2",
+          "+3Q, 왼쪽으로 4qE₀/3"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 진공에서 x=−d에 전하 +Q인 점전하 A, x=+d에 전하량을 모르는 점전하 B를 고정했습니다. 원점의 전기장은 왼쪽으로 2E₀이고 E₀=kQ/d²입니다. B의 전하량과 x=−2d에 놓은 전하 +q인 입자가 A와 B로부터 받는 합력은 각각 얼마인가요? Q, q, d는 모두 양수입니다.",
+        "explanation": "원점에서 A의 전기장은 오른쪽으로 E₀입니다. 합이 왼쪽으로 2E₀가 되려면 B가 왼쪽으로 3E₀의 전기장을 만들어야 하므로 B의 전하량은 +3Q입니다. x=−2d에서 A까지의 거리는 d, B까지의 거리는 3d입니다. 두 양전하는 모두 +q를 왼쪽으로 밀고 힘의 크기는 각각 qE₀와 3qE₀/9입니다. 합력은 왼쪽으로 4qE₀/3입니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "x=−d와 x=d에 고정된 A와 B가 원점에 만드는 전기장으로 B의 전하량과 x=2d에서 −q가 받는 전기력을 구합니다.",
+      "sourceSubquestions": [
+        "(1) B의 전하량과 부호 [5점]",
+        "(2) x=2d에서 −q가 받는 합력의 크기와 방향 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 3쪽에서 원본 화질로 추출했습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 3,
+        "crop": [
+          139,
+          390,
+          1000,
+          1329
+        ]
+      }
+    },
+    {
+      "no": 6,
+      "maxPoints": 15,
+      "unit": "열역학",
+      "topic": "P–V 순환 과정의 P–T 및 V–T 그래프",
+      "difficulty": "상",
+      "answer": "(1) T_B=3T₀, T_C=9T₀\n(2) (T/T₀, P/P₀)에서 A(1,1) → B(3,3) → C(9,3) → D(3,1) → A\n(3) (T/T₀, V/V₀)에서 A(1,1) → B(3,1) → C(9,3) → D(3,3) → A",
+      "explanation": [
+        "T/T₀=(P/P₀)(V/V₀)입니다. B에서는 3×1=3, C에서는 3×3=9입니다. 그래프에 필요한 D도 계산하면 1×3=3이므로 B와 D의 가로 좌표가 같습니다.",
+        "P–T 그래프에서 가로축은 T/T₀, 세로축은 P/P₀로 둡니다. A(1,1) → B(3,3) → C(9,3) → D(3,1) → A 순서로 직선을 긋고 화살표를 붙입니다.",
+        "정적 과정의 기울기는 R/V입니다. AB의 기울기가 CD의 3배이고, 압력이 일정한 BC와 DA는 수평입니다.",
+        "V–T 그래프에서 세로축을 V/V₀로 바꿉니다. A(1,1) → B(3,1) → C(9,3) → D(3,3) → A 순서로 직선을 긋고 화살표를 붙입니다.",
+        "정압 과정의 기울기는 R/P입니다. DA의 기울기가 BC의 3배이고, 부피가 일정한 AB와 CD는 수평입니다. 두 완성 그래프는 해설 PDF 3쪽에 있습니다."
+      ],
+      "formulas": [
+        "PV=RT (1몰)",
+        "P=(R/V)T (정적)",
+        "V=(R/P)T (정압)"
+      ],
+      "commonMistakes": [
+        "두 그래프 모두 가로축은 T입니다. B와 D를 같은 온도 위치에 표시하세요.",
+        "선분의 기울기와 진행 방향을 구분하고 A로 돌아오는 화살표까지 그립니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) B와 C의 절대 온도",
+          "points": 5
+        },
+        {
+          "criterion": "(2) P–T 그래프 · 네 점의 위치 2점, 선분과 기울기 2점, 순환 방향 1점",
+          "points": 5
+        },
+        {
+          "criterion": "(3) V–T 그래프 · 네 점의 위치 2점, 선분과 기울기 2점, 순환 방향 1점",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) B는 3T₀, C는 9T₀   (2) P–T 기울기 AB < CD   (3) V–T 기울기 DA > BC",
+          "(1) B는 3T₀, C는 3T₀   (2) P–T 기울기 AB > CD   (3) V–T 기울기 DA > BC",
+          "(1) B는 3T₀, C는 9T₀   (2) P–T 기울기 AB > CD   (3) V–T 기울기 DA > BC",
+          "(1) B는 3T₀, C는 9T₀   (2) P–T 기울기 AB > CD   (3) V–T 기울기 DA < BC"
+        ],
+        "correctChoice": 3,
+        "answer": "(1) B는 3T₀, C는 9T₀   (2) P–T 기울기 AB > CD   (3) V–T 기울기 DA > BC",
+        "acceptableAnswers": [
+          "3",
+          "(1) B는 3T₀, C는 9T₀   (2) P–T 기울기 AB > CD   (3) V–T 기울기 DA > BC"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 6번에서 B와 C의 온도와 두 그래프의 기울기 비교가 모두 옳은 것을 고르세요. 두 그래프 모두 가로축은 T입니다."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "2T₀, 8T₀, 4T₀  ·  P–T는 AB, V–T는 DA",
+          "2T₀, 8T₀, 4T₀  ·  P–T는 CD, V–T는 BC",
+          "2T₀, 4T₀, 4T₀  ·  P–T는 AB, V–T는 DA",
+          "2T₀, 8T₀, 4T₀  ·  P–T는 AB, V–T는 BC"
+        ],
+        "correctChoice": 1,
+        "answer": "2T₀, 8T₀, 4T₀  ·  P–T는 AB, V–T는 DA",
+        "acceptableAnswers": [
+          "1",
+          "2T₀, 8T₀, 4T₀  ·  P–T는 AB, V–T는 DA"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 이상 기체 1몰이 P–V 그래프에서 A(V₀, P₀), B(V₀, 2P₀), C(4V₀, 2P₀), D(4V₀, P₀)를 순서대로 직선으로 지나 A로 돌아옵니다. 각 좌표는 (부피, 압력)이고 A의 온도는 T₀입니다. B, C, D의 온도를 차례로 구하고, 가로축이 T인 P–T 그래프에서 AB와 CD 중 더 가파른 선분과 V–T 그래프에서 BC와 DA 중 더 가파른 선분을 고르세요.",
+        "explanation": "PV=RT에서 B, C, D의 온도는 각각 2T₀, 8T₀, 4T₀입니다. 부피가 일정한 구간에서 P–T 그래프의 기울기는 R/V이므로 부피가 V₀인 AB가 4V₀인 CD보다 4배 가파릅니다. 압력이 일정한 구간에서 V–T 그래프의 기울기는 R/P이므로 압력이 P₀인 DA가 2P₀인 BC보다 2배 가파릅니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "1몰의 이상 기체가 직사각형 P–V 경로를 따라 순환합니다. 두 그래프의 가로축은 모두 절대 온도 T입니다.",
+      "sourceSubquestions": [
+        "(1) B와 C의 절대 온도 [5점]",
+        "(2) P–T 그래프 [5점]",
+        "(3) V–T 그래프 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 3쪽에서 원본 화질로 추출했습니다. 두 단에 나뉜 지문과 소문항을 읽는 순서대로 이어 붙였습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 5,
+        "crop": [
+          0,
+          0,
+          1000,
+          3138
+        ]
+      }
+    },
+    {
+      "no": 7,
+      "maxPoints": 20,
+      "unit": "전기장",
+      "topic": "평행판 사이에서 음전하의 궤적과 탈출 조건",
+      "difficulty": "상",
+      "answer": "(1) x=y−ay²/v²\n(2) v=2√(ad), 높이 2d\n(3) 왼쪽 극판, 높이 2d\n(4) √(3ad) < v < 2√(ad)",
+      "explanation": [
+        "입자의 가속도는 왼쪽으로 a=qE/m입니다. 수평 방향으로 x=vt/√2−at²/2, 연직 방향으로 y=vt/√2입니다. t=√2y/v를 대입하면 x=y−ay²/v²입니다.",
+        "수평 속도가 0일 때 가장 오른쪽에 있습니다. 궤적의 꼭짓점은 y=v²/(2a), x_max=v²/(4a)입니다. 오른쪽 극판에 접하면 x_max=d이므로 v=2√(ad)이고 접점 높이는 2d입니다.",
+        "v=√(2ad)이면 x_max=d/2라서 오른쪽 극판에 이르지 못합니다. x=0인 두 해 중 출발점을 제외하면 y=v²/a=2d입니다. 따라서 왼쪽 극판에 먼저 부딪힙니다.",
+        "왼쪽 극판으로 다시 돌아오는 높이 v²/a가 3d보다 커야 합니다. v²=3ad이면 왼쪽 극판의 위 끝에 닿으므로 v²>3ad입니다.",
+        "v²<4ad이면 최대 수평 변위가 d보다 작습니다. 반면 v²≥4ad이면 y=2d에서 x=2d−4ad²/v²≥d이므로 늦어도 이 높이에서 오른쪽 극판에 닿습니다. 등호일 때도 접촉입니다.",
+        "두 조건을 동시에 만족하려면 3ad<v²<4ad입니다. 속력은 양수이므로 √(3ad)<v<2√(ad)입니다."
+      ],
+      "formulas": [
+        "a=qE/m",
+        "x=y−ay²/v²",
+        "x_max=v²/(4a)",
+        "왼쪽 극판 복귀 높이 y=v²/a"
+      ],
+      "commonMistakes": [
+        "전기장은 오른쪽이지만 음전하의 가속도는 왼쪽입니다.",
+        "최대 수평 변위에 이르는 높이와 원래 극판에 돌아오는 높이를 구분합니다.",
+        "왼쪽 위 모서리와 오른쪽 극판에 접하는 두 경계 속력은 모두 제외합니다."
+      ],
+      "rubric": [
+        {
+          "criterion": "(1) 시간을 소거한 궤적 x(y)",
+          "points": 5
+        },
+        {
+          "criterion": "(2) 오른쪽 극판에 접할 때 초기 속력과 접점 높이",
+          "points": 5
+        },
+        {
+          "criterion": "(3) 속력을 바꾼 후 처음 부딪히는 극판과 높이",
+          "points": 5
+        },
+        {
+          "criterion": "(4) 탈출 속력의 범위 · 왼쪽 회피 2점, 오른쪽 회피 2점, 두 경계 제외 1점",
+          "points": 5
+        }
+      ],
+      "originalRetry": {
+        "inputMode": "choice",
+        "choices": [
+          "(1) x=y−ay²/v²   (2) 2√(ad), 2d   (3) 왼쪽 극판, 높이 2d   (4) √(3ad) < v < 2√(ad)",
+          "(1) x=y−ay²/v²   (2) 2√(ad), 2d   (3) 왼쪽 극판, 높이 2d   (4) √(3ad) ≤ v < 2√(ad)",
+          "(1) x=y−ay²/v²   (2) 2√(ad), 2d   (3) 오른쪽 극판, 높이 d   (4) √(3ad) < v ≤ 2√(ad)",
+          "(1) x=y−ay²/(2v²)   (2) √(2ad), 2d   (3) 오른쪽 극판, 높이 2d   (4) √(3ad) < v < 2√(ad)"
+        ],
+        "correctChoice": 1,
+        "answer": "(1) x=y−ay²/v²   (2) 2√(ad), 2d   (3) 왼쪽 극판, 높이 2d   (4) √(3ad) < v < 2√(ad)",
+        "acceptableAnswers": [
+          "1",
+          "(1) x=y−ay²/v²   (2) 2√(ad), 2d   (3) 왼쪽 극판, 높이 2d   (4) √(3ad) < v < 2√(ad)"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "원문 7번에서 궤적의 식, 오른쪽 극판에 접할 때의 초기 속력과 높이, (3)의 충돌 위치, (4)의 탈출 조건을 모두 옳게 고르세요."
+      },
+      "similarProblem": {
+        "inputMode": "choice",
+        "choices": [
+          "(5/2)ad ≤ v² < 4ad",
+          "(5/2)ad < v² ≤ 4ad",
+          "2ad < v² < 4ad",
+          "(5/2)ad < v² < 4ad"
+        ],
+        "correctChoice": 4,
+        "answer": "(5/2)ad < v² < 4ad",
+        "acceptableAnswers": [
+          "4",
+          "(5/2)ad < v² < 4ad"
+        ],
+        "displayMode": "choice-card",
+        "prompt": "동형 (새 작성) · 간격 d, 높이 5d/2인 두 연직 평행판 사이에 오른쪽으로 균일한 전기장 E가 있습니다. 질량 m, 전하량 −q인 입자를 왼쪽 판의 아래 끝에서 오른쪽 위로 수평과 45°를 이루도록 속력 v로 쏩니다. a=qE/m이며 q>0입니다. 중력과 가장자리 효과를 무시합니다. 발사 후 양쪽 판의 위 끝을 포함해 어느 판에도 닿지 않고 위로 빠져나오는 v²의 범위는 무엇인가요?",
+        "explanation": "발사점을 원점으로 하고 오른쪽과 위쪽을 양으로 두면 x=y−ay²/v²입니다. 다시 x=0이 되는 높이는 v²/a이므로 왼쪽 판의 위 끝을 피하려면 v²>(5/2)ad입니다. v²≥4ad이면 높이 2d에서 식으로 계산한 x가 d 이상이어서 늦어도 그 높이에서 오른쪽 판에 닿습니다. v²<4ad이면 최대 수평 변위 v²/(4a)가 d보다 작습니다. 위 끝도 접촉으로 세므로 두 경계를 모두 제외합니다.",
+        "provenance": "첨부 원문과 별개로 새로 작성하고 독립 검산한 4지 객관식 동형 문제"
+      },
+      "sourceText": "높이 3d, 간격 d인 두 극판 사이에서 −q를 왼쪽 아래 끝에서 45° 방향으로 발사합니다. 발사 후 극판 위 끝에 닿는 경우도 접촉입니다.",
+      "sourceSubquestions": [
+        "(1) 시간을 소거한 궤적 x(y) [5점]",
+        "(2) 오른쪽 극판에 접할 때 초기 속력과 접점 높이 [5점]",
+        "(3) 속력을 바꾼 후 처음 부딪히는 극판과 높이 [5점]",
+        "(4) 탈출 속력의 범위 [5점]"
+      ],
+      "type": "subjective",
+      "inputMode": "achievement",
+      "retryMode": "multiple-choice",
+      "sourceNote": "학생용 주간테스트 4쪽에서 원본 화질로 추출했습니다. 두 단에 나뉜 지문과 소문항을 읽는 순서대로 이어 붙였습니다.",
+      "reviewStatus": "verified",
+      "correctionNote": "",
+      "image": {
+        "page": 6,
+        "crop": [
+          0,
+          0,
+          1000,
+          2091
+        ]
+      }
+    }
+  ]
+}

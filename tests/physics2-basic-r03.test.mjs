@@ -33,14 +33,14 @@ test('기존 물리2 3회 ID를 활성화: 원문8문항·20/10/10/10/10/10/10/2
 });
 test('v3.7.15의 나머지46시험·기존 문항JSON31개·학생링크/서버/운영설정20개 보존',()=>{
  assert.equal(Object.keys(baseline.examHashes).length,47);let unchanged=0;
- for(const [id,expected] of Object.entries(baseline.examHashes)){if(id===ID)continue;const old=deep(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(x=>x!=='physics2-advanced-r07');assert.equal(objectHash(beforeBasicR04(old)),expected,id);unchanged++;}assert.equal(unchanged,46);
+ for(const [id,expected] of Object.entries(baseline.examHashes)){if(id===ID)continue;const old=deep(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(x=>x!=='physics2-advanced-r07'&&x!=='physics2-advanced-r08');assert.equal(objectHash(beforeBasicR04(old)),expected,id);unchanged++;}assert.equal(unchanged,46);
  assert.equal(Object.keys(baseline.existingBankHashes).length,31);
  for(const [f,expected] of Object.entries(baseline.existingBankHashes))assert.equal(hash(f),expected,f);
  for(const [f,expected] of Object.entries(baseline.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),expected,f);
- assert.deepEqual(catalog.courses,baseline.courses);const previousPolicy=deep(catalog.operatingPolicy);previousPolicy.weeklyRounds['physics2-advanced']=previousPolicy.weeklyRounds['physics2-advanced'].filter(r=>r!==7);assert.deepEqual(previousPolicy,baseline.operatingPolicy);
+ assert.deepEqual(catalog.courses,baseline.courses);const previousPolicy=deep(catalog.operatingPolicy);previousPolicy.weeklyRounds['physics2-advanced']=previousPolicy.weeklyRounds['physics2-advanced'].filter(r=>r!==7&&r!==8);assert.deepEqual(previousPolicy,baseline.operatingPolicy);
 });
-test('49시험(보관1)·준비34시험·341문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
- assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
+test('50시험(보관1)·준비35시험·348문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
+ assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  const total=YP.getExam('physics2-basic-total-mechanics');assert.ok(total.historyExamIds.includes(ID));assert.equal(total.historyExamIds.length,8);
 });
 test('문제·해설 PDF는 첨부본과 SHA256 및 바이트수가 완전히 동일',()=>{

@@ -91,5 +91,5 @@ test('교사용·학부모 페이지가 새 카탈로그 캐시버전 3.7.3을 �
 test('Server Code.gs 및 인증·기존 학생 링크는 수정 없이 사이트 서버 동기화로 적용 가능',()=>{
  const gs=read('apps-script/Code.gs');assert.match(gs,/function syncCatalog_\(/);
  assert.match(gs,/function saveReport_\(/);assert.match(gs,/function getStudentPortal_\(/);
- assert.equal(catalog.exams.length,49);
+ assert.equal(catalog.exams.length,release.examCount);
 });

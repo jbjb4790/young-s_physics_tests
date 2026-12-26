@@ -135,7 +135,7 @@ test('카탈로그 버전 3.7.3와 교사·학생 페이지의 캐시 무효화'
 });
 
 test('직전 물리2심화 2회 및 물리2 12회 포함 전체 카탈로그와 누적 연결 보존',()=>{
-  assert.equal(data.exams.length,49);
+  assert.equal(data.exams.length,release.examCount);
   assert.equal(data.exams.filter(e=>e.status==='ready').length,release.readyExams);
   assert.equal(data.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
   assert.equal(data.courses.length,4);

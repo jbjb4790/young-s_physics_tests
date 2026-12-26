@@ -23,15 +23,15 @@ function hash(rel){return crypto.createHash('sha256').update(fs.readFileSync(pat
 test('심화 2회차는 고유 ID로 시험 목록 43개 중 별도 주간시험으로 추가',()=>{
  assert.ok(exam);assert.equal(exam.courseId,'physics2-advanced');assert.equal(exam.round,2);
  assert.equal(exam.assessmentType,'weekly');assert.equal(exam.status,'ready');
- assert.equal(catalog.exams.length,49);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
- assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,49);
+ assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
+ assert.equal(new Set(catalog.exams.map(e=>e.examId)).size,release.examCount);
  assert.equal(exam.questionCount,8);assert.equal(exam.maxScore,100);
  assert.deepEqual(exam.questions.map(q=>q.maxPoints),points);
  assert.deepEqual(exam.questions.map(q=>q.no),[1,2,3,4,5,6,7,8]);
 });
 test('물리2심화 복습 2회만 운영 주간회차와 총괄 학습 이력에 추가',()=>{
- assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],[2,3,4,5,6,7]);
- assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,['physics2-advanced-r02','physics2-advanced-r03','physics2-advanced-r04','physics2-advanced-r04-v2','physics2-advanced-r05','physics2-advanced-r06','physics2-advanced-r07']);
+ assert.deepEqual(catalog.operatingPolicy.weeklyRounds['physics2-advanced'],release.advancedRounds);
+ assert.deepEqual(catalog.exams.find(e=>e.examId==='physics2-advanced-total').historyExamIds,release.advancedHistory);
  assert.equal(catalog.exams.find(e=>e.examId==='physics2-advanced-total').status,'coming-soon');
  assert.equal(YP.getExam('physics1-advanced-total').status,'coming-soon');
  assert.equal(YP.getExam('physics2-basic-r12').status,'ready');
@@ -131,7 +131,7 @@ test('학생·교사 카탈로그 캐시 버전이 3.7.3이며 서버 코드와 
 });
 test('추가 수량은 4과정 42시험(준비 21) 223문항, 기존 207문항 그대로 보존',()=>{
  assert.equal(catalog.courses.length,4);
- assert.equal(catalog.exams.length,49);
+ assert.equal(catalog.exams.length,release.examCount);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
 });

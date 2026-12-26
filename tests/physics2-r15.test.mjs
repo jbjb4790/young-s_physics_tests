@@ -24,13 +24,13 @@ test('15회차 기존 ID를 중복 없이 ready로 활성화, 9문항·100점',(
  assert.equal(exam.questionCount,9);assert.equal(exam.maxScore,100);
  assert.deepEqual(exam.questions.map(q=>q.no),[1,2,3,4,5,6,7,8,9]);
  assert.deepEqual(exam.questions.map(q=>q.maxPoints),[10,10,10,10,10,15,15,10,10]);
- assert.equal(catalog.exams.length,49);assert.equal(catalog.courses.length,4);
+ assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.courses.length,4);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
 });
 test('다른 43개 시험 정의는 v3.7.8 기준 SHA256과 완전 동일',()=>{
  assert.equal(Object.keys(baseline.examHashes).length,43);
- for(const [id,sha] of Object.entries(baseline.examHashes)){if(id==='physics2-basic-total-electromagnetism'||id==='physics2-basic-r02'||id==='physics2-basic-r03')continue;const e=JSON.parse(JSON.stringify(catalog.exams.find(e=>e.examId===id)));if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!=='physics2-advanced-r04-v2'&&x!=='physics2-advanced-r05'&&x!=='physics2-advanced-r06'&&x!=='physics2-advanced-r07');assert.equal(objectHash(beforeBasicR04(e)),sha,id);}
+ for(const [id,sha] of Object.entries(baseline.examHashes)){if(id==='physics2-basic-total-electromagnetism'||id==='physics2-basic-r02'||id==='physics2-basic-r03')continue;const e=JSON.parse(JSON.stringify(catalog.exams.find(e=>e.examId===id)));if(id==='physics2-advanced-total')e.historyExamIds=e.historyExamIds.filter(x=>x!=='physics2-advanced-r04-v2'&&x!=='physics2-advanced-r05'&&x!=='physics2-advanced-r06'&&x!=='physics2-advanced-r07'&&x!=='physics2-advanced-r08');assert.equal(objectHash(beforeBasicR04(e)),sha,id);}
 });
 test('Apps Script·Worker·포털 CTA·학생 링크 보호 (표시 확장 별도 검사)',()=>{
  assert.equal(Object.keys(baseline.fileHashes).length,21);

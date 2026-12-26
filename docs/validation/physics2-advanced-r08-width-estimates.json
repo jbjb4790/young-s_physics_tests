@@ -1,0 +1,33 @@
+{
+  "method": "CSS box calculation and Pango normal word wrap in two locally installed 16px fonts. Does not measure actual browsers or whole-page layout.",
+  "results": [
+    {
+      "assumedViewportWidth": 390,
+      "canvasSizesCssPx": {
+        "6": [
+          278,
+          872.4
+        ],
+        "7": [
+          278,
+          581.3
+        ]
+      },
+      "possibleTextOverflow": []
+    },
+    {
+      "assumedViewportWidth": 1440,
+      "canvasSizesCssPx": {
+        "6": [
+          1000,
+          3138.0
+        ],
+        "7": [
+          1000,
+          2091.0
+        ]
+      },
+      "possibleTextOverflow": []
+    }
+  ]
+}

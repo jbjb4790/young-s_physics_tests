@@ -1,0 +1,311 @@
+{
+  "id": "physics2-advanced-r08",
+  "environment": "Offline Node.js DOM substitute, native @napi-rs/canvas and local demo API. No mobile layout or live service test.",
+  "teacher": {
+    "selected": "8회 복습 테스트",
+    "points": [
+      10,
+      15,
+      15,
+      15,
+      10,
+      15,
+      20
+    ],
+    "full": 100,
+    "aboveMaximumRejected": true,
+    "partialInputs": [
+      "P1",
+      0,
+      5,
+      0,
+      5,
+      0,
+      0
+    ],
+    "saved": 11
+  },
+  "student": {
+    "report": {
+      "canvases": [
+        {
+          "no": 1,
+          "width": 1000,
+          "height": 1860,
+          "ink": 50162,
+          "rgbaSha256": "b1a2ac9f05f0ab6c9b3d29d952b0a8a11c6eeefd58168c4bc65f99ecc313c38f"
+        },
+        {
+          "no": 2,
+          "width": 1000,
+          "height": 2130,
+          "ink": 78076,
+          "rgbaSha256": "9ea4bc9973f51c90cbe1dc81c3c599f0cb924475044be25b8ffff6f96282b38d"
+        },
+        {
+          "no": 3,
+          "width": 1000,
+          "height": 2123,
+          "ink": 53697,
+          "rgbaSha256": "f910cd5701b32e73a0743d16de9ea306fc32208002e3579dbffacdb97e9b6428"
+        },
+        {
+          "no": 4,
+          "width": 1000,
+          "height": 2025,
+          "ink": 43658,
+          "rgbaSha256": "cef880d042746963a5ec31624c88e12fd73c59cce533be6970d106e618a9b2a4"
+        },
+        {
+          "no": 5,
+          "width": 1000,
+          "height": 1329,
+          "ink": 55169,
+          "rgbaSha256": "5965d9f7440c9b9c36e77b59cb131f9b7bcd4fffd0b0117d7de6c1266c5fddfb"
+        },
+        {
+          "no": 6,
+          "width": 1000,
+          "height": 3138,
+          "ink": 70655,
+          "rgbaSha256": "40b9fe526987c76c06b66e429f7f87572b631f4be730eeec036381b01903d32a"
+        },
+        {
+          "no": 7,
+          "width": 1000,
+          "height": 2091,
+          "ink": 126444,
+          "rgbaSha256": "d510c237a42a94fd5ffba155a36a00b375be7e66f957fc969952e65a4f9eb524"
+        }
+      ],
+      "practice": [
+        {
+          "no": 1,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 1,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 2,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 2,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 3,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 3,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 4,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 4,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 5,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 5,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 6,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 6,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 7,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 7,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        }
+      ],
+      "checkedScoreRows": 7
+    },
+    "portal": {
+      "canvases": [
+        {
+          "no": 1,
+          "width": 1000,
+          "height": 1860,
+          "ink": 50162,
+          "rgbaSha256": "b1a2ac9f05f0ab6c9b3d29d952b0a8a11c6eeefd58168c4bc65f99ecc313c38f"
+        },
+        {
+          "no": 2,
+          "width": 1000,
+          "height": 2130,
+          "ink": 78076,
+          "rgbaSha256": "9ea4bc9973f51c90cbe1dc81c3c599f0cb924475044be25b8ffff6f96282b38d"
+        },
+        {
+          "no": 3,
+          "width": 1000,
+          "height": 2123,
+          "ink": 53697,
+          "rgbaSha256": "f910cd5701b32e73a0743d16de9ea306fc32208002e3579dbffacdb97e9b6428"
+        },
+        {
+          "no": 4,
+          "width": 1000,
+          "height": 2025,
+          "ink": 43658,
+          "rgbaSha256": "cef880d042746963a5ec31624c88e12fd73c59cce533be6970d106e618a9b2a4"
+        },
+        {
+          "no": 5,
+          "width": 1000,
+          "height": 1329,
+          "ink": 55169,
+          "rgbaSha256": "5965d9f7440c9b9c36e77b59cb131f9b7bcd4fffd0b0117d7de6c1266c5fddfb"
+        },
+        {
+          "no": 6,
+          "width": 1000,
+          "height": 3138,
+          "ink": 70655,
+          "rgbaSha256": "40b9fe526987c76c06b66e429f7f87572b631f4be730eeec036381b01903d32a"
+        },
+        {
+          "no": 7,
+          "width": 1000,
+          "height": 2091,
+          "ink": 126444,
+          "rgbaSha256": "d510c237a42a94fd5ffba155a36a00b375be7e66f957fc969952e65a4f9eb524"
+        }
+      ],
+      "practice": [
+        {
+          "no": 1,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 1,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 2,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 2,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 3,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 3,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 4,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 4,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 5,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 5,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 6,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 6,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 7,
+          "kind": "original",
+          "wrongResetCorrect": true
+        },
+        {
+          "no": 7,
+          "kind": "similar",
+          "wrongResetCorrect": true
+        }
+      ],
+      "checkedScoreRows": 7
+    }
+  },
+  "warnings": [],
+  "catalog": {
+    "jsJsonAndQuestionDataMatch": true,
+    "onlyOneActiveRound": true,
+    "originalAndSolutionPDF": true
+  },
+  "csv": {
+    "headers": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+    ],
+    "previewScores": [
+      "100 / 100",
+      "11 / 100"
+    ]
+  },
+  "word": {
+    "allXmlParsed": true,
+    "docxIntegrity": true,
+    "embeddedImages": 11,
+    "questionPixelsMatched": 7,
+    "answersAndSimilarPromptsFound": 7
+  },
+  "passed": true
+}

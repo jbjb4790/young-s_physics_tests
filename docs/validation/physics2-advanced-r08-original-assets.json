@@ -1,0 +1,405 @@
+{
+  "questionPdf": {
+    "size": 1563350,
+    "sha256": "3cd8805c4238cc2e25dd26ad578a277d68bc5a3edc5945edcffb77bc3fc45ebf",
+    "pages": 4,
+    "filename": "물리2심화_8회_주간테스트_2번기본문제_학생용.pdf"
+  },
+  "solutionPdf": {
+    "size": 2453413,
+    "sha256": "e5d7e635dd6dfc87793a310153510f89df8edb93cad83754aba131030ab04575",
+    "pages": 4,
+    "filename": "물리2심화_8회_주간테스트_2번기본문제_교사용해설.pdf"
+  },
+  "renderDpi": 300,
+  "coordinateSystem": "Embedded RGB pixels at native resolution. Crop uses [left, top, width, height].",
+  "pages": {
+    "assets/pages/physics2-advanced/r08-original-p1.png": {
+      "width": 2480,
+      "height": 3508,
+      "sha256": "4a5767daaf81151d2f2bd7f0c14426f01b5e88dda5c708f809b909a6c02c7435",
+      "kind": "embedded-page-image",
+      "sourcePage": 1
+    },
+    "assets/pages/physics2-advanced/r08-original-p2.png": {
+      "width": 2480,
+      "height": 3508,
+      "sha256": "8c15eeb0a4a75d3dd05d6f704ae6287cf292193addd86e64ba3303e603a0f091",
+      "kind": "embedded-page-image",
+      "sourcePage": 2
+    },
+    "assets/pages/physics2-advanced/r08-original-p3.png": {
+      "width": 2480,
+      "height": 3508,
+      "sha256": "49a78400408ae8daeaa0c2804e0d6f2dc98943fd1798569b546b5891f6df08d3",
+      "kind": "embedded-page-image",
+      "sourcePage": 3
+    },
+    "assets/pages/physics2-advanced/r08-original-p4.png": {
+      "width": 2480,
+      "height": 3508,
+      "sha256": "bdc031052a6cf705e3cf3fd62a8825093faca5d89efcbc5984437917c2b27694",
+      "kind": "embedded-page-image",
+      "sourcePage": 4
+    },
+    "assets/pages/physics2-advanced/r08-q06-original-composite.png": {
+      "width": 1000,
+      "height": 3138,
+      "sha256": "b929503f5cdd859e71f5a18a29c2ca6d1f98475c73b88b81bbfb126d30a27131",
+      "kind": "original-crop-composite"
+    },
+    "assets/pages/physics2-advanced/r08-q07-original-composite.png": {
+      "width": 1000,
+      "height": 2091,
+      "sha256": "b3857931fec8abe426e9bc8c8648908a3e1de45ee3bf81660b4c3320e24cab48",
+      "kind": "original-crop-composite"
+    }
+  },
+  "crops": {
+    "1": {
+      "page": 1,
+      "crop": [
+        135,
+        390,
+        1030,
+        1916
+      ],
+      "sourceRectPt": [
+        32.404,
+        93.597,
+        279.636,
+        553.42
+      ],
+      "pixel_sha256": "fa1b7f3ee1cd4e17175517b5c85dbbc0fd01773e444231ce9ce6b9cfb6a9f554",
+      "sourcePdfPage": 1
+    },
+    "2": {
+      "page": 1,
+      "crop": [
+        1246,
+        390,
+        1030,
+        2194
+      ],
+      "sourceRectPt": [
+        299.078,
+        93.597,
+        546.31,
+        620.138
+      ],
+      "pixel_sha256": "24be7a99c5d7c4e077209042d9e690933dcc973043f142264b33cc9c1b4347ee",
+      "sourcePdfPage": 1
+    },
+    "3": {
+      "page": 2,
+      "crop": [
+        130,
+        389,
+        1084,
+        2301
+      ],
+      "sourceRectPt": [
+        31.204,
+        93.357,
+        291.397,
+        645.577
+      ],
+      "pixel_sha256": "c1c5511fcbf433777935a2a926d0e690f754357522c66a6f5aa1a597ef72e997",
+      "sourcePdfPage": 2
+    },
+    "4": {
+      "page": 2,
+      "crop": [
+        1246,
+        389,
+        1084,
+        2195
+      ],
+      "sourceRectPt": [
+        299.078,
+        93.357,
+        559.271,
+        620.138
+      ],
+      "pixel_sha256": "45bacadff2e308ada76c9f22b19e751987c64b4be6765bd9a58d321c15c8050d",
+      "sourcePdfPage": 2
+    },
+    "5": {
+      "page": 3,
+      "crop": [
+        139,
+        390,
+        1000,
+        1329
+      ],
+      "sourceRectPt": [
+        33.364,
+        93.597,
+        273.395,
+        412.545
+      ],
+      "pixel_sha256": "2f091459d4af6a39117066cdb692f9e23896140d8979398cb027b4022ff087b0",
+      "sourcePdfPage": 3
+    },
+    "6": {
+      "page": 5,
+      "crop": [
+        0,
+        0,
+        1000,
+        3138
+      ],
+      "sourceRectsPt": [
+        [
+          33.364,
+          519.102,
+          273.395,
+          727.174
+        ],
+        [
+          299.078,
+          93.597,
+          539.109,
+          142.315
+        ],
+        [
+          299.078,
+          205.433,
+          539.109,
+          447.584
+        ],
+        [
+          299.078,
+          486.943,
+          539.109,
+          729.574
+        ]
+      ],
+      "pixel_sha256": "42bc07773b6e5a4a3745e3fb9023f70ff62b248f7de39c3c96039f50c76eff6b",
+      "sourcePdfPage": 3
+    },
+    "7": {
+      "page": 6,
+      "crop": [
+        0,
+        0,
+        1000,
+        2091
+      ],
+      "sourceRectsPt": [
+        [
+          33.364,
+          93.597,
+          273.395,
+          396.226
+        ],
+        [
+          33.364,
+          532.781,
+          273.395,
+          590.859
+        ],
+        [
+          299.078,
+          93.597,
+          539.109,
+          164.394
+        ],
+        [
+          299.078,
+          405.826,
+          539.109,
+          464.623
+        ]
+      ],
+      "pixel_sha256": "5822627fc78ab5fcb5b16ccafa4195faa3580d948c0aa6ab44f7a94e09115bd0",
+      "sourcePdfPage": 4
+    }
+  },
+  "composites": {
+    "assets/pages/physics2-advanced/r08-q06-original-composite.png": {
+      "parts": [
+        {
+          "sourcePage": 3,
+          "sourceCrop": [
+            139,
+            2163,
+            1000,
+            867
+          ],
+          "destination": [
+            0,
+            0,
+            1000,
+            867
+          ]
+        },
+        {
+          "sourcePage": 3,
+          "sourceCrop": [
+            1246,
+            390,
+            1000,
+            203
+          ],
+          "destination": [
+            0,
+            883,
+            1000,
+            203
+          ]
+        },
+        {
+          "sourcePage": 3,
+          "sourceCrop": [
+            1246,
+            856,
+            1000,
+            1009
+          ],
+          "destination": [
+            0,
+            1102,
+            1000,
+            1009
+          ]
+        },
+        {
+          "sourcePage": 3,
+          "sourceCrop": [
+            1246,
+            2029,
+            1000,
+            1011
+          ],
+          "destination": [
+            0,
+            2127,
+            1000,
+            1011
+          ]
+        }
+      ],
+      "gap": 16,
+      "sourcePdfPage": 3,
+      "sourceRectsPt": [
+        [
+          33.364,
+          519.102,
+          273.395,
+          727.174
+        ],
+        [
+          299.078,
+          93.597,
+          539.109,
+          142.315
+        ],
+        [
+          299.078,
+          205.433,
+          539.109,
+          447.584
+        ],
+        [
+          299.078,
+          486.943,
+          539.109,
+          729.574
+        ]
+      ]
+    },
+    "assets/pages/physics2-advanced/r08-q07-original-composite.png": {
+      "parts": [
+        {
+          "sourcePage": 4,
+          "sourceCrop": [
+            139,
+            390,
+            1000,
+            1261
+          ],
+          "destination": [
+            0,
+            0,
+            1000,
+            1261
+          ]
+        },
+        {
+          "sourcePage": 4,
+          "sourceCrop": [
+            139,
+            2220,
+            1000,
+            242
+          ],
+          "destination": [
+            0,
+            1277,
+            1000,
+            242
+          ]
+        },
+        {
+          "sourcePage": 4,
+          "sourceCrop": [
+            1246,
+            390,
+            1000,
+            295
+          ],
+          "destination": [
+            0,
+            1535,
+            1000,
+            295
+          ]
+        },
+        {
+          "sourcePage": 4,
+          "sourceCrop": [
+            1246,
+            1691,
+            1000,
+            245
+          ],
+          "destination": [
+            0,
+            1846,
+            1000,
+            245
+          ]
+        }
+      ],
+      "gap": 16,
+      "sourcePdfPage": 4,
+      "sourceRectsPt": [
+        [
+          33.364,
+          93.597,
+          273.395,
+          396.226
+        ],
+        [
+          33.364,
+          532.781,
+          273.395,
+          590.859
+        ],
+        [
+          299.078,
+          93.597,
+          539.109,
+          164.394
+        ],
+        [
+          299.078,
+          405.826,
+          539.109,
+          464.623
+        ]
+      ]
+    }
+  }
+}
