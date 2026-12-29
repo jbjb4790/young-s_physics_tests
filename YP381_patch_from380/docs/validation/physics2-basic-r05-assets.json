@@ -1,0 +1,203 @@
+{
+  "examId": "physics2-basic-r05",
+  "provenance": {
+    "kind": "original-pdf-render-crop",
+    "originalPdfIncluded": true,
+    "originalAnswerPdfIncluded": true,
+    "sourceQuestionFile": "물리II_5회차_중간평가.pdf",
+    "sourceQuestionSha256": "e46b0e609977daec368ac4f0ea25234908097c8659bc961f322e7dafe7be021d",
+    "sourceSolutionFile": "물리II_5회차_중간평가 해설.pdf",
+    "sourceSolutionSha256": "f2aa29d57ac2742466e2031172ee2fad902aac33396fea77245ae1b511d7855b",
+    "originalQuestionPageCount": 2,
+    "originalSolutionPageCount": 1,
+    "renderDpi": 288,
+    "redrawn": false,
+    "retypedQuestionText": false
+  },
+  "pages": [
+    {
+      "file": "assets/pages/physics2/r05-midterm-p1.png",
+      "sha256": "741df88c626c58738b2bcc70436cedd033aa592da96ed7383cf579a97253a233",
+      "width": 2380,
+      "height": 3364
+    },
+    {
+      "file": "assets/pages/physics2/r05-midterm-p2.png",
+      "sha256": "5b4f67280542f2c14eb783fdb186931f02f8b2bb6d308f24c2e19fc67a951c9f",
+      "width": 2380,
+      "height": 3364
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "page": 1,
+      "crop": [
+        112,
+        376,
+        1072,
+        748
+      ],
+      "sha256RGB": "5675e68f35ebdfcf39f592763ec9ad3db0d9a42ff759e722496c73aed1f7c2e1",
+      "blank": [
+        23,
+        25,
+        14,
+        36
+      ]
+    },
+    {
+      "no": 2,
+      "page": 1,
+      "crop": [
+        112,
+        1180,
+        1072,
+        416
+      ],
+      "sha256RGB": "eb1149abc3cf44c849ba84432a0a9b218c2f702d3b5c4842e0436330989c8ca0",
+      "blank": [
+        24,
+        31,
+        12,
+        42
+      ]
+    },
+    {
+      "no": 3,
+      "page": 1,
+      "crop": [
+        112,
+        1816,
+        1072,
+        848
+      ],
+      "sha256RGB": "307b16f516a53199efa03c90deb7a4d5885c10676b3b096057b252e0ceb09442",
+      "blank": [
+        23,
+        33,
+        11,
+        39
+      ]
+    },
+    {
+      "no": 4,
+      "page": 1,
+      "crop": [
+        1196,
+        376,
+        1072,
+        1588
+      ],
+      "sha256RGB": "42d9a3de8d57f881bd00af448d4310ea40711b47c32e9183e94a3d3ea0b25e4f",
+      "blank": [
+        11,
+        22,
+        23,
+        34
+      ]
+    },
+    {
+      "no": 5,
+      "page": 1,
+      "crop": [
+        1196,
+        1992,
+        1072,
+        896
+      ],
+      "sha256RGB": "2102f8157fc465102ca9991e41016dd8b1ca30ebf4941043d3c5da178dc6ad77",
+      "blank": [
+        11,
+        29,
+        24,
+        48
+      ]
+    },
+    {
+      "no": 6,
+      "page": 2,
+      "crop": [
+        112,
+        368,
+        1072,
+        716
+      ],
+      "sha256RGB": "5ad2575433f27aca7764ca972ef8e47d57bcc3883038ce2523ded27aeb589cbf",
+      "blank": [
+        25,
+        30,
+        11,
+        52
+      ]
+    },
+    {
+      "no": 7,
+      "page": 2,
+      "crop": [
+        112,
+        1216,
+        1072,
+        724
+      ],
+      "sha256RGB": "9a2875052a684ca3fe10351d2a19c5610f9c2b51c7f3cf728f1a64bbd196dda3",
+      "blank": [
+        24,
+        36,
+        12,
+        41
+      ]
+    },
+    {
+      "no": 8,
+      "page": 2,
+      "crop": [
+        112,
+        1968,
+        1072,
+        728
+      ],
+      "sha256RGB": "15f0b29215d01776323da3fe21758b7502493bbdd4fd74450f0217198ffcbcd2",
+      "blank": [
+        23,
+        25,
+        11,
+        45
+      ]
+    },
+    {
+      "no": 9,
+      "page": 2,
+      "crop": [
+        1196,
+        368,
+        1072,
+        1120
+      ],
+      "sha256RGB": "4d2fcbc015414c522c4fd25bff4952eb7877116ec52bed43a02dd9db294ca5b5",
+      "blank": [
+        11,
+        30,
+        24,
+        55
+      ]
+    },
+    {
+      "no": 10,
+      "page": 2,
+      "crop": [
+        1196,
+        1692,
+        1072,
+        1096
+      ],
+      "sha256RGB": "66adcba4a004b1958678aba1b0a7fd488a23a1306ff637542627491fee1d05b5",
+      "blank": [
+        11,
+        29,
+        24,
+        50
+      ]
+    }
+  ]
+}
