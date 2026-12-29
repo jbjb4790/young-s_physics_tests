@@ -56,7 +56,7 @@ test('기존 48개 정의와 33개 문제은행 원본 및 학습 기능 추가 
  for(const [id,expected] of Object.entries(baseline.examHashes)){const old=clone(catalog.exams.find(e=>e.examId===id));assert.ok(old,id);if(id==='physics2-advanced-total')old.historyExamIds=old.historyExamIds.filter(id=>id!==ID&&id!=='physics2-advanced-r08');assert.equal(objectSha(beforeBasicR04(old)),expected,id);}
  for(const [file,expected] of Object.entries(baseline.existingBankHashes))assert.equal(sha(bytes(file)),expected,file);
  for(const [file,expected] of Object.entries(baseline.protectedFiles))assert.equal(sha(beforeLearning(file,bytes(file))),expected,file);
- for(const [file,expected] of Object.entries(baseline.htmlHashes)){const html=read(file);assert.match(html,release.catalogPattern);assert.equal(sha(beforeLearning(file,html).replace(release.catalogScript,'catalog.js?v=3.7.17-r03-fix')),expected,file);}
+ for(const [file,expected] of Object.entries(baseline.htmlHashes)){const html=read(file);assert.match(html,release.catalogPattern);assert.equal(sha(beforeLearning(file,html).replace(release.priorCatalogScript,'catalog.js?v=3.7.17-r03-fix')),expected,file);}
  assert.deepEqual(catalog.courses,baseline.courses);const policy=clone(catalog.operatingPolicy);policy.weeklyRounds['physics2-advanced']=policy.weeklyRounds['physics2-advanced'].filter(r=>r!==7&&r!==8);assert.deepEqual(policy,baseline.operatingPolicy);
  const normal=YP.getExam('physics2-basic-r03'),archive=YP.getExam('physics2-basic-r03-concept16-archive');assert.equal(normal.questionCount,8);assert.equal(archive.questionCount,16);assert.equal(archive.recordOnly,true);
  for(const count of [8,16]){const record={examId:normal.examId,studentId:'synthetic-r07-check',token:'unchanged-token',fingerprint:'unchanged-fingerprint',scoring:Array(count),resultInputs:Array(count).fill('1')};const resolved=YP.getExamForRecord(record);assert.equal(resolved.questions.length,count);assert.equal(resolved.examId,normal.examId);assert.equal(record.token,'unchanged-token');assert.equal(record.fingerprint,'unchanged-fingerprint');}
@@ -97,7 +97,7 @@ test('실제 서버동기화는새7행추가·R03의8/16정의유지·기존학�
  for(const row of beforeStudents){assert.deepEqual(clone(d.rows('Students').find(r=>r[0]===row[0])).slice(0,4),row.slice(0,4));}
 });
 
-test('배포 카탈로그와 독립문항 JSON이 일치하고 최신버전은50정의·35ready·348문항',()=>{
+test('배포 카탈로그와 독립문항 JSON이 일치하고 최신버전은50정의·36ready·358문항',()=>{
  const js={window:{}};vm.createContext(js);vm.runInContext(read('site/assets/data/catalog.js'),js);assert.deepEqual(clone(js.window.YP_CATALOG),catalog);
  assert.deepEqual(JSON.parse(read(`site/assets/data/questions/${ID}.json`)),exam);
  assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {release} from './fixtures/current-release.mjs';
-import {beforeLearning, digest, frozen} from './fixtures/learning-integrity.mjs';
+import {beforeLearning, beforeMidterm, digest, frozen} from './fixtures/learning-integrity.mjs';
 
 const bytes = file => fs.readFileSync(new URL('../' + file, import.meta.url));
 const read = file => bytes(file).toString('utf8');
@@ -17,18 +17,18 @@ const analysis = ['data/learning-tags.js', 'learning-concepts.js', 'learning-she
 const added = [...shared, ...analysis, 'learning.css', 'learning-sheets.css'].map(file => 'site/assets/' + file);
 
 test('3.8.0 변경 경로와 신규 모듈을 각각 고정하고 기존 보호 파일과 역패치 결과를 검증한다', () => {
-  assert.equal(frozen.version, release.version);
+  assert.equal(frozen.version, release.learningVersion);
   assert.equal(frozen.base, '3.7.20');
   assert.deepEqual(Object.keys(frozen.changed).sort(), [...changed].sort());
   assert.deepEqual(Object.keys(frozen.added).sort(), [...added].sort());
-  for (const file of added) assert.equal(digest(bytes(file)), frozen.added[file], file);
+  for (const file of added) assert.equal(digest(beforeMidterm(file, bytes(file))), frozen.added[file], file);
   for (const [file, hash] of Object.entries(base.protectedFiles)) {
     assert.equal(digest(beforeLearning(file, bytes(file))), hash, file);
   }
   for (const file of pages) {
     const previous = beforeLearning(file, read(file));
-    assert.match(previous, release.catalogPattern);
-    assert.equal(digest(previous.replace(release.catalogScript, 'catalog.js?v=3.7.19-p2r04')), base.htmlHashes[file], file);
+    assert.ok(previous.includes(release.priorCatalogScript));
+    assert.equal(digest(previous.replace(release.priorCatalogScript, 'catalog.js?v=3.7.19-p2r04')), base.htmlHashes[file], file);
   }
 });
 
@@ -44,7 +44,7 @@ test('세 화면에서 공통 모듈, 화면별 기능과 진입 스크립트가
   const boot = [
     'runtime-config.js?v=3.3.0', 'launch.js?v=3.3.0', 'config.js?v=3.3.0',
     'data/' + release.catalogScript, 'data/demo-data.js?v=3.6.3',
-    'core.js?v=3.7.17-r03-fix', 'api.js?v=' + release.version
+    'core.js?v=3.7.17-r03-fix', 'api.js?v=' + release.learningVersion
   ];
   const share = ['share-config.js?v=3.6.7', 'share-link.js?v=3.6.7'];
   const details = [
@@ -52,7 +52,8 @@ test('세 화면에서 공통 모듈, 화면별 기능과 진입 스크립트가
     ['portal', '3.7.8', share],
     ['report', '3.6.3', ['vendor/docx-export.bundle.js?v=3.6.9']]
   ];
-  const versioned = paths => paths.map(file => file + '?v=' + release.version);
+  const versioned = paths => paths.map(file => file === 'data/learning-tags.js'
+    ? release.tagsScript : file + '?v=' + release.learningVersion);
   pages.forEach((page, i) => {
     const [role, theme, legacy] = details[i];
     const html = read(page);

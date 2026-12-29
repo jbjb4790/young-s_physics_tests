@@ -16,11 +16,11 @@ const record = (exam, inputs, subScores = {}, token = exam.examId) => ({
 });
 const find = (rows, tag) => rows.find(x => x.tag === tag);
 
-test('활성 348문항과 보관 16문항의 모든 채점 기준에 중복 없는 개념이 있다', () => {
+test('활성 358문항과 보관 16문항의 모든 채점 기준에 중복 없는 개념이 있다', () => {
   const exams = catalog.exams.filter(e => e.questions?.length);
   assert.deepEqual(Object.keys(index).sort(), exams.map(e => e.examId).sort());
-  assert.equal(YP.readyExams().flatMap(e => e.questions).length, 348);
-  assert.equal(exams.flatMap(e => e.questions).length, 364);
+  assert.equal(YP.readyExams().flatMap(e => e.questions).length, 358);
+  assert.equal(exams.flatMap(e => e.questions).length, 374);
   const active = new Map();
   for (const exam of exams) {
     assert.equal(Object.keys(index[exam.examId]).length, exam.questions.length);
@@ -139,10 +139,10 @@ test('같은 회차 개정 전후에 문항 번호와 채점 순서가 다른 �
   assert.ok(tags(next, next.questions[3], 1).includes('포물선 운동의 비행시간'));
 });
 
-test('모든 활성 시험 만점에서 822개 채점 기준이 누락 없이 집계되고 개념 득점률은 각각 100%이다', () => {
+test('모든 활성 시험 만점에서 844개 채점 기준이 누락 없이 집계되고 개념 득점률은 각각 100%이다', () => {
   const reports = YP.readyExams().map(exam => {
     const qs = YP.applyExamInputPolicy(exam).questions;
-    const inputs = qs.map(q => String(q.inputMode === 'objective-choice' ? q.answerKey : q.maxPoints));
+    const inputs = qs.map(q => String(q.inputMode === 'objective-choice' ? q.answerKey : q.inputMode === 'binary' ? 1 : q.maxPoints));
     const parts = Object.fromEntries(qs.map(q => [q.no, q.rubric.map(p => p.points)]));
     return record(exam, inputs, parts);
   });
@@ -154,10 +154,10 @@ test('모든 활성 시험 만점에서 822개 채점 기준이 누락 없이 �
     assert.ok(row.items.every(i => i.partIndex !== null));
     for (const i of row.items) all.add([i.examId, i.no, i.partIndex].join('/'));
   }
-  assert.equal(all.size, 822);
+  assert.equal(all.size, 844);
   const aggregate = analyze(reports.map(report => ({...report, subScores:{}})));
   assert.equal(aggregate.length, rows.length);
   const questions = new Set(aggregate.flatMap(row => row.items.map(i => [i.examId, i.no].join('/'))));
-  assert.equal(questions.size, 348);
+  assert.equal(questions.size, 358);
   assert.ok(aggregate.every(row => row.detailed === 0 && row.count === row.items.length));
 });

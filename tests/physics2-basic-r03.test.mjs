@@ -39,7 +39,7 @@ test('v3.7.15의 나머지46시험·기존 문항JSON31개·학생링크/서버/
  for(const [f,expected] of Object.entries(baseline.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),expected,f);
  assert.deepEqual(catalog.courses,baseline.courses);const previousPolicy=deep(catalog.operatingPolicy);previousPolicy.weeklyRounds['physics2-advanced']=previousPolicy.weeklyRounds['physics2-advanced'].filter(r=>r!==7&&r!==8);assert.deepEqual(previousPolicy,baseline.operatingPolicy);
 });
-test('50시험(보관1)·준비35시험·348문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
+test('50시험(보관1)·준비36시험·358문항 및 물리2 역학 총괄의 기존 r03 연결 유지',()=>{
  assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  const total=YP.getExam('physics2-basic-total-mechanics');assert.ok(total.historyExamIds.includes(ID));assert.equal(total.historyExamIds.length,8);
 });

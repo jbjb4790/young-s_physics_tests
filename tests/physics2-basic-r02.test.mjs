@@ -35,7 +35,7 @@ test('신규 활성화 r02·r03 외 기존 시험 정의·독립 질문 JSON·�
  for(const [f,expected] of Object.entries(original.existingBankHashes)) assert.equal(hash(f),expected,f);
  for(const [f,expected] of Object.entries(original.protectedSha))if(!['apps-script/Code.gs', 'site/assets/core.js', 'site/assets/api.js', 'site/assets/app.js', 'site/assets/report.js', 'site/assets/portal.js'].includes(f))assert.equal(hash(f),expected,f);
 });
-test('전체 50시험(보관1), 준비35시험, 348문항 및 물리2 역학 총괄 history에 r02 연결 유지',()=>{
+test('전체 50시험(보관1), 준비36시험, 358문항 및 물리2 역학 총괄 history에 r02 연결 유지',()=>{
  assert.equal(catalog.courses.length,4);assert.equal(catalog.exams.length,release.examCount);assert.equal(catalog.exams.filter(e=>e.status==='ready').length,release.readyExams);
  assert.equal(catalog.exams.filter(e=>e.status==='ready').flatMap(e=>e.questions||[]).length,release.readyQuestions);
  const total=catalog.exams.find(e=>e.examId==='physics2-basic-total-mechanics');assert.equal(total.status,'ready');

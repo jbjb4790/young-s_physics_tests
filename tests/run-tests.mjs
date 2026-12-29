@@ -71,7 +71,7 @@ test("물리1 10~16회가 준비 완료 100점 시험으로 등록",()=>{
   for(const round of [10,11,12,13,14,15,16]){const e=YP.getExam(`physics1-basic-r${String(round).padStart(2,"0")}`);assert.equal(e.status,"ready");assert.equal(e.maxScore,100);assert.equal(e.questions.reduce((a,q)=>a+q.maxPoints,0),100);assert.ok(e.pdf.endsWith(`r${round}.pdf`));}
 });
 test("물리1 10~16회 문항 수는 5·8·7·15·9·8·6",()=>assert.deepEqual([10,11,12,13,14,15,16].map(r=>YP.getExam(`physics1-basic-r${r}`).questionCount),[5,8,7,15,9,8,6]));
-test("물리1 10~16회 구형 58문항 유지, 개정 7문항 포함 전체 준비 완료 348문항",()=>{const added=[10,11,12,13,14,15,16].flatMap(r=>YP.getExam(`physics1-basic-r${r}`).questions);assert.equal(added.length,58);assert.equal(catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]).length,release.readyQuestions)});
+test("물리1 10~16회 구형 58문항 유지, 개정 7문항 포함 전체 준비 완료 358문항",()=>{const added=[10,11,12,13,14,15,16].flatMap(r=>YP.getExam(`physics1-basic-r${r}`).questions);assert.equal(added.length,58);assert.equal(catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]).length,release.readyQuestions)});
 test("13회 솔레노이드는 A쪽 반시계 전류 조건을 추가해 조건부 해설 공개",()=>{const q=YP.getExam("physics1-basic-r13").questions.find(q=>q.no===7);assert.equal(q.reviewStatus,"corrected");assert.match(q.correctionNote,/원문 미기재/);assert.match(q.answer,/A가 N극/)});
 test("새 회차 핵심 정답 검산",()=>{assert.match(YP.getExam("physics1-basic-r10").questions[0].answer,/1\/8/);assert.equal(YP.getExam("physics1-basic-r11").questions[0].answer,"0 N/C");assert.match(YP.getExam("physics1-basic-r12").questions[6].answer,/180 W/);assert.equal(YP.getExam("physics1-basic-r13").questions[8].answer,"5B₀");assert.match(YP.getExam("physics1-basic-r14").questions[6].answer,/f=1\.25 Hz/);assert.match(YP.getExam("physics1-basic-r15").questions[0].answer,/√3:1/);assert.equal(YP.getExam("physics1-basic-r16").questions[1].answer,"② 축소된 똑바로 선 모습")});
 
@@ -634,7 +634,7 @@ test("설정과 상위 브리지는 report.html과 portal.html을 모두 공개 
   assert.match(launch,/report\|portal/);
 });
 
-test("준비 완료 348문항의 원문 재도전은 모두 보기 선택 방식",()=>{
+test("준비 완료 358문항의 원문 재도전은 모두 보기 선택 방식",()=>{
   const readyQuestions=catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]);
   assert.equal(readyQuestions.length,release.readyQuestions);
   readyQuestions.forEach(q=>{
@@ -646,7 +646,7 @@ test("준비 완료 348문항의 원문 재도전은 모두 보기 선택 방식
   });
 });
 
-test("준비 완료 348문항의 동형 문제도 모두 보기 선택 방식",()=>{
+test("준비 완료 358문항의 동형 문제도 모두 보기 선택 방식",()=>{
   const readyQuestions=catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]);
   readyQuestions.forEach(q=>{
     const r=q.similarProblem||{};
@@ -657,7 +657,7 @@ test("준비 완료 348문항의 동형 문제도 모두 보기 선택 방식",(
   });
 });
 
-test("문자열 입력 대상 268문항도 자유 입력 없이 정답 보기 선택",()=>{
+test("문자열 입력 대상 277문항도 자유 입력 없이 정답 보기 선택",()=>{
   const qs=catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]).filter(q=>q.type!=="objective"||q.answerKey==null);
   assert.equal(qs.length,release.nonChoiceQuestions);
   qs.forEach(q=>{assert.equal(q.originalRetry.inputMode,"choice");assert.ok([4,5].includes(q.originalRetry.choices.length));assert.equal(q.similarProblem.inputMode,"choice")});
@@ -676,7 +676,7 @@ test("학생 리포트는 원문·동형을 ①~⑤ 라디오 카드로만 제�
 });
 
 
-test("단답형·서술형 266문항의 원문과 동형 문제도 모두 4지·5지 객관식",()=>{
+test("단답형·서술형 275문항의 원문과 동형 문제도 모두 4지·5지 객관식",()=>{
   const qs=catalog.exams.filter(e=>e.status==="ready").flatMap(e=>e.questions||[]).filter(q=>q.type==="subjective");
   assert.equal(qs.length,release.subjectiveQuestions);
   for(const q of qs)for(const key of ["originalRetry","similarProblem"]){

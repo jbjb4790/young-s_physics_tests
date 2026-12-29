@@ -32,7 +32,7 @@ test("심화 8회 7번 5·5·5·2 입력은 17점으로 전달하고 실제 1점
  assert.equal(G.receipt(exam,report()),"");
  assert.equal(G.receipt(exam,{...row(),subScores:{7:[5,5,5,5]}}),"");
 });
-test("활성 소문항 입력 244문항을 만점, 실제 1점, 0점으로 각 대문항까지 왕복한다",()=>{
+test("활성 소문항 입력 253문항을 만점, 실제 1점, 0점으로 각 대문항까지 왕복한다",()=>{
  let usable=0;
  for(const ex of YP.readyExams())for(const q of ex.questions){
   if(!G.eligible(q))continue;
@@ -42,7 +42,7 @@ test("활성 소문항 입력 244문항을 만점, 실제 1점, 0점으로 각 �
    assert.equal(YP.parseQuestionInput(G.encode(q,a),q).score,a.reduce((s,n)=>s+n,0),ex.examId+" "+q.no);
   }
  }
- assert.equal(usable,244);
+ assert.equal(usable,253);
 });
 test("전체 만점 버튼은 직접 입력한 문항을 유지하고 수동 감점·오류·초기화를 지원한다",()=>{
  const nodes=new Map(),get=id=>{
@@ -95,7 +95,7 @@ test("서로 다른 학생과 판본의 기록은 거르고 검토가 필요한 
  assert.equal(d.skipped,4);assert.equal(d.reports.length,1);assert.equal(L.calendar(d)[0].state,"hold");
  assert.equal(YP.getExam(exam.examId).questions[6].reviewStatus,q.reviewStatus);
 });
-test("전체 364문항에 원문과 동형 일정이 각각 존재하며 실제 학습지에 연결된다",()=>{
+test("전체 374문항에 원문과 동형 일정이 각각 존재하며 실제 학습지에 연결된다",()=>{
  let count=0;
  for(const e of catalog.exams.filter(e=>e.questions?.length)){
   const r={examId:e.examId,token:"x",createdAt:"2026-12-01",...YP.calculateResult(e,e.questions.map(()=>"0"))};
@@ -111,7 +111,7 @@ test("전체 364문항에 원문과 동형 일정이 각각 존재하며 실제 
    d.attempts=items.map(i=>({...attempt("2026-12-01","original"),questionNo:i.questionNo,reportToken:"x"}));
   }
  }
- assert.equal(count,728);
+ assert.equal(count,748);
 });
 
 

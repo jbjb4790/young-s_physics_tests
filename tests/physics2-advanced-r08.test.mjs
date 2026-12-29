@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {release, beforeAdvancedR08} from './fixtures/current-release.mjs';
+import {release, beforeAdvancedR08, beforeBasicR05} from './fixtures/current-release.mjs';
 import {png, pixelCrop} from './fixtures/png-assets.mjs';
 import {bootstrapDataset} from './fixtures/roster-server-harness.mjs';
 
@@ -63,12 +63,12 @@ test('교사·성적표·포털이 같은 심화 8회 카탈로그와 독립 문
   for (const [file, expected] of Object.entries(baseline.htmlHashes)) {
     const html = read(file);
     assert.match(html, release.catalogPattern);
-    assert.equal(sha(beforeLearning(file, html).replace(release.catalogScript, 'catalog.js?v=3.7.19-p2r04')), expected, file);
+    assert.equal(sha(beforeLearning(file, html).replace(release.priorCatalogScript, 'catalog.js?v=3.7.19-p2r04')), expected, file);
   }
   assert.equal(catalog.exams.length, 50);
   assert.equal(new Set(catalog.exams.map(e => e.examId)).size, 50);
-  assert.equal(YP.readyExams().length, 35);
-  assert.equal(YP.readyExams().flatMap(e => e.questions).length, 348);
+  assert.equal(YP.readyExams().length, release.readyExams);
+  assert.equal(YP.readyExams().flatMap(e => e.questions).length, release.readyQuestions);
   assert.deepEqual(Array.from(YP.readyExams().filter(e => e.courseId === course && e.round === 8), e => e.examId), [ID]);
   assert.equal(exam.assessmentType, 'weekly');
   assert.equal(exam.section, 'integrated');
@@ -268,8 +268,10 @@ test('Apps Script 동기화를 반복해도 심화 8회만 7행 늘고 일반 3�
     'physics2-basic-r04', 'physics2-advanced-r07'];
   const protectedRows = protectedIds.map(id => clone(d.ctx.getQuestionRows_(id)));
   assert.deepEqual(protectedRows.map(r => r.length), [8, 16, 8, 7]);
+  const r08Catalog = clone(catalog);
+  r08Catalog.exams = r08Catalog.exams.map(beforeBasicR05);
   for (let i = 0; i < 2; i++) {
-    const sync = d.ctx.syncCatalog_(clone(catalog));
+    const sync = d.ctx.syncCatalog_(clone(r08Catalog));
     assert.equal(sync.questions, prior.questions + 7);
     assert.equal(sync.recordVariantsSupported, true);
     const rows = clone(d.ctx.getQuestionRows_(ID));

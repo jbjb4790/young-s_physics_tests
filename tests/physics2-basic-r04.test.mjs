@@ -60,7 +60,7 @@ test('교사·성적표·통합 포털은 같은 최신 카탈로그를 읽고 �
   for (const [file, expected] of Object.entries(baseline.htmlHashes)) {
     const html = read(file);
     assert.match(html, release.catalogPattern);
-    assert.equal(sha(beforeLearning(file, html).replace(release.catalogScript, 'catalog.js?v=3.7.18-r07')), expected, file);
+    assert.equal(sha(beforeLearning(file, html).replace(release.priorCatalogScript, 'catalog.js?v=3.7.18-r07')), expected, file);
   }
   assert.equal(catalog.exams.length, release.examCount);
   const ready = catalog.exams.filter(e => e.status === 'ready');

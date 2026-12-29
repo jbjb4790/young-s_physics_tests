@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-12-20T03:28:52.241370+00:00",
+  "generatedAt": "2026-12-28T06:27:30.000000+00:00",
   "courses": [
     {
       "courseId": "physics1-basic",
@@ -13215,12 +13215,946 @@
       "examId": "physics2-basic-r05",
       "courseId": "physics2-basic",
       "round": 5,
-      "title": "물리2 5회차 복습 테스트",
-      "status": "coming-soon",
-      "questionCount": 0,
-      "maxScore": 0,
-      "reviewStatus": "not-uploaded",
-      "configVersion": "2026.08.10-1"
+      "title": "물리2 5회차 복습 테스트 (중간평가) · 유체역학과 역학 종합",
+      "shortTitle": "5회차 중간평가",
+      "status": "ready",
+      "assessmentType": "weekly",
+      "section": "mechanics",
+      "examDate": "",
+      "questionCount": 10,
+      "maxScore": 100,
+      "pdf": "assets/documents/physics2/r05-midterm-original.pdf",
+      "solutionPdf": "assets/documents/physics2/r05-midterm-solution.pdf",
+      "reviewedSolutionPdf": "assets/documents/physics2/r05-midterm-solution.pdf",
+      "reviewStatus": "verified",
+      "reviewSummary": "시험지 1~10번과 해설의 정답 및 22개 채점 기준을 대조했습니다. 유체역학과 역학 종합은 각각 50점입니다. 같은 값을 나타내는 식과 다른 풀이도 인정합니다.",
+      "configVersion": "2026.12.28-p2r05-v3.8.1",
+      "sourceTitle": "물리II_5회차_중간평가.pdf / 물리II_5회차_중간평가 해설.pdf",
+      "sourceNote": "1~5번 유체역학 50점, 6~10번 역학 종합 50점입니다. 4번은 정오만 입력하세요. ⑤ 또는 ㄱ·ㄴ·ㄷ을 모두 표시했으면 1, 오답은 0입니다. 그림 가산점은 100점에 자동 합산하지 않습니다.",
+      "assetProvenance": {
+        "kind": "original-pdf-render-crop",
+        "originalPdfIncluded": true,
+        "originalAnswerPdfIncluded": true,
+        "sourceQuestionFile": "물리II_5회차_중간평가.pdf",
+        "sourceQuestionSha256": "e46b0e609977daec368ac4f0ea25234908097c8659bc961f322e7dafe7be021d",
+        "sourceSolutionFile": "물리II_5회차_중간평가 해설.pdf",
+        "sourceSolutionSha256": "f2aa29d57ac2742466e2031172ee2fad902aac33396fea77245ae1b511d7855b",
+        "originalQuestionPageCount": 2,
+        "originalSolutionPageCount": 1,
+        "renderDpi": 288,
+        "redrawn": false,
+        "retypedQuestionText": false
+      },
+      "pages": [
+        "assets/pages/physics2/r05-midterm-p1.png",
+        "assets/pages/physics2/r05-midterm-p2.png"
+      ],
+      "questions": [
+        {
+          "no": 1,
+          "maxPoints": 10,
+          "unit": "유체역학",
+          "topic": "빙산의 부력과 잠긴 부피",
+          "difficulty": "하",
+          "answer": "20%",
+          "explanation": [
+            "빙산의 전체 부피를 V, 물에 잠긴 부피를 V₁이라 둡니다. 물에 떠서 정지한 빙산의 무게와 부력은 크기가 같습니다.",
+            "ρ빙산Vg = ρ바닷물V₁g에서 V₁/V = 0.8/1.0 = 0.8입니다.",
+            "수면 위에 드러난 부분은 전체의 1 − 0.8 = 0.2이므로 20%입니다."
+          ],
+          "formulas": [
+            "부력 = ρ유체 gV잠김",
+            "V잠김/V전체 = ρ물체/ρ유체"
+          ],
+          "commonMistakes": [
+            "물에 잠긴 비율인 80%를 그대로 답함",
+            "부력을 구할 때 빙산의 전체 부피를 사용함"
+          ],
+          "rubric": [
+            {
+              "criterion": "물에 잠긴 부피의 비율",
+              "points": 5
+            },
+            {
+              "criterion": "수면 위로 나온 부피의 비율",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "빙산의 전체 부피 중 수면 위로 나온 부분의 비율은 얼마인가?",
+            "choices": [
+              "10%",
+              "20%",
+              "25%",
+              "80%",
+              "90%"
+            ],
+            "correctChoice": 2,
+            "answer": "20%",
+            "explanation": "빙산의 무게와 부력이 같으므로 잠긴 부피의 비율은 0.8/1.0 = 0.8이다. 수면 위에 있는 비율은 1 − 0.8 = 0.2이므로 20%이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "2",
+              "20%"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "밀도가 0.90 g/cm³인 나무토막이 밀도 1.20 g/cm³인 소금물에 떠서 정지해 있다. 공기의 부력을 무시할 때, 나무토막의 전체 부피 중 수면 위로 나온 부분은 몇 %인가?",
+            "choices": [
+              "10%",
+              "15%",
+              "20%",
+              "25%",
+              "75%"
+            ],
+            "correctChoice": 4,
+            "answer": "25%",
+            "explanation": "전체 부피를 V, 잠긴 부피를 V₁이라 하자. 무게와 부력이 같으므로 V₁/V = 0.90/1.20 = 0.75이다. 수면 위로 나온 비율은 1 − 0.75 = 0.25로 25%이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "4",
+              "25%"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              112,
+              376,
+              1072,
+              748
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 1번",
+          "sourceNote": "원본 시험지 1쪽 1번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 2,
+          "maxPoints": 10,
+          "unit": "유체역학",
+          "topic": "깊이에 따른 절대 압력",
+          "difficulty": "하",
+          "answer": "3배",
+          "explanation": [
+            "1 g/cm³ = 1,000 kg/m³이므로 액체의 밀도는 2,000 kg/m³입니다.",
+            "수면보다 10 m 아래에서 액체에 의한 압력은 ρgh = 2,000 × 10 × 10 = 2.0 × 10⁵ Pa입니다.",
+            "절대 압력은 여기에 대기압을 더한 3.0 × 10⁵ Pa입니다. 따라서 P/P₀ = 3입니다."
+          ],
+          "formulas": [
+            "P = P₀ + ρgh",
+            "P/P₀ = 1 + ρgh/P₀"
+          ],
+          "commonMistakes": [
+            "대기압을 더하지 않아 2배로 구함",
+            "밀도 단위를 kg/m³로 바꾸지 않음"
+          ],
+          "rubric": [
+            {
+              "criterion": "액체에 의한 압력",
+              "points": 5
+            },
+            {
+              "criterion": "대기압을 포함한 절대 압력의 비",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "액면 아래 10 m인 지점의 절대 압력 P는 대기압 P₀의 몇 배인가?",
+            "choices": [
+              "1배",
+              "1.2배",
+              "2배",
+              "3배",
+              "4배"
+            ],
+            "correctChoice": 4,
+            "answer": "3배",
+            "explanation": "액체의 밀도는 2,000 kg/m³이다. 액체에 의한 압력은 ρgh = 2.0 × 10⁵ Pa로 대기압의 2배이다. 절대 압력에는 대기압도 포함되므로 P/P₀ = 1 + 2 = 3이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "4",
+              "3배"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "밀도가 0.80 g/cm³인 기름이 정지해 있다. 액면에 작용하는 대기압이 1.0 × 10⁵ Pa일 때, 액면 아래 15 m인 지점의 절대 압력은 대기압의 몇 배인가? 중력 가속도는 10 m/s²이다.",
+            "choices": [
+              "1.2배",
+              "2.2배",
+              "2.5배",
+              "3.0배",
+              "3.2배"
+            ],
+            "correctChoice": 2,
+            "answer": "2.2배",
+            "explanation": "0.80 g/cm³는 800 kg/m³이다. 기름에 의한 압력은 800 × 10 × 15 = 1.2 × 10⁵ Pa이다. 대기압을 더하면 절대 압력은 2.2 × 10⁵ Pa로 대기압의 2.2배이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "2",
+              "2.2배"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              112,
+              1180,
+              1072,
+              416
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 2번",
+          "sourceNote": "원본 시험지 1쪽 2번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 3,
+          "maxPoints": 10,
+          "unit": "유체역학",
+          "topic": "수평 관의 유속과 압력 차",
+          "difficulty": "중",
+          "answer": "(1) v₂ = 10 m/s   (2) P₁ − P₂ = 42,000 Pa",
+          "explanation": [
+            "두 지점을 지나는 부피 유량이 같습니다. 연속 방정식 A₁v₁ = A₂v₂에서 v₂ = 5 × 4/2 = 10 m/s입니다.",
+            "두 지점의 높이가 같아서 베르누이 방정식의 중력 위치 에너지 항이 상쇄됩니다. 압력 차는 P₁ − P₂ = ρ(v₂² − v₁²)/2입니다.",
+            "수치를 대입하면 1,000 × (100 − 16)/2 = 42,000 Pa입니다. 좁은 쪽의 유속이 더 빠르므로 P₁ > P₂입니다."
+          ],
+          "formulas": [
+            "A₁v₁ = A₂v₂",
+            "P₁ + ρv₁²/2 = P₂ + ρv₂²/2"
+          ],
+          "commonMistakes": [
+            "단면적이 작은 곳에서 유속도 작아진다고 판단함",
+            "P₁ − P₂를 구하면서 속력 제곱의 순서를 거꾸로 씀"
+          ],
+          "rubric": [
+            {
+              "criterion": "좁은 쪽 유속 v₂",
+              "points": 5
+            },
+            {
+              "criterion": "부호를 포함한 압력 차 P₁ − P₂",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "좁은 쪽의 유속 v₂와 압력 차 P₁ − P₂를 순서대로 옳게 짝지은 것은?",
+            "choices": [
+              "10 m/s, 42,000 Pa",
+              "10 m/s, −42,000 Pa",
+              "10 m/s, 84,000 Pa",
+              "1.6 m/s, 6,720 Pa",
+              "1.6 m/s, −6,720 Pa"
+            ],
+            "correctChoice": 1,
+            "answer": "10 m/s, 42,000 Pa",
+            "explanation": "연속 방정식에서 v₂ = A₁v₁/A₂ = 5 × 4/2 = 10 m/s이다. 두 지점은 높이가 같으므로 P₁ − P₂ = ρ(v₂² − v₁²)/2 = 1,000 × (100 − 16)/2 = 42,000 Pa이다. 유속이 빠른 좁은 쪽의 압력이 더 낮다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "1",
+              "10 m/s, 42,000 Pa"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "밀도가 1,000 kg/m³인 이상 유체가 수평인 관을 따라 정상 흐름을 이룬다. 단면적이 6 cm²인 지점 A에서 유속은 2 m/s이고, 지점 B의 단면적은 2 cm²이다. B에서의 유속과 압력 차 (A의 압력 − B의 압력)를 순서대로 구하면?",
+            "choices": [
+              "6 m/s, −16,000 Pa",
+              "6 m/s, 8,000 Pa",
+              "6 m/s, 16,000 Pa",
+              "6 m/s, 32,000 Pa",
+              "4 m/s, 6,000 Pa"
+            ],
+            "correctChoice": 3,
+            "answer": "6 m/s, 16,000 Pa",
+            "explanation": "두 지점의 부피 유량이 같으므로 B에서의 유속은 (6/2) × 2 = 6 m/s이다. 베르누이 방정식에서 (A의 압력 − B의 압력) = 1,000 × (6² − 2²)/2 = 16,000 Pa이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "3",
+              "6 m/s, 16,000 Pa"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              112,
+              1816,
+              1072,
+              848
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 3번",
+          "sourceNote": "원본 시험지 1쪽 3번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 4,
+          "maxPoints": 10,
+          "unit": "유체역학",
+          "topic": "부력과 저울의 눈금",
+          "difficulty": "중",
+          "answer": "⑤ ㄱ, ㄴ, ㄷ",
+          "explanation": [
+            "ㄱ. (가)에서 추에는 위쪽으로 실의 장력과 부력, 아래쪽으로 무게가 작용합니다. 힘의 평형에서 T = mg − ρVg입니다.",
+            "ㄴ. (나)에서 물과 추를 한 계로 보면 외부 지지대가 받치는 힘은 없습니다. 빈 수조의 무게는 영점 설정으로 제외되므로 저울의 눈금은 (M + m)g입니다.",
+            "ㄷ. (가)에서는 추가 물을 부력의 크기만큼 아래로 밀어 눈금이 Mg + ρVg입니다. (나)에서의 증가량은 mg − ρVg로, 처음 실의 장력과 같습니다. 추가 가라앉으므로 이 값은 양수입니다.",
+            "세 진술이 모두 옳습니다. ⑤를 고르거나 ㄱ, ㄴ, ㄷ을 모두 표시하면 10점입니다."
+          ],
+          "formulas": [
+            "T + ρVg = mg",
+            "N(가) = Mg + ρVg",
+            "N(나) − N(가) = (m − ρV)g"
+          ],
+          "commonMistakes": [
+            "외부 지지대에 매달린 추가 물을 누르는 힘을 빠뜨림",
+            "물과 추를 한 계로 볼 때 부력을 외력으로 한 번 더 더함"
+          ],
+          "rubric": [
+            {
+              "criterion": "⑤ 선택 또는 ㄱ, ㄴ, ㄷ 모두 표시",
+              "points": 10
+            }
+          ],
+          "originalRetry": {
+            "prompt": "그림 (가), (나)에 대한 보기에서 옳은 것만을 있는 대로 고르면?",
+            "choices": [
+              "ㄱ",
+              "ㄴ",
+              "ㄱ, ㄷ",
+              "ㄴ, ㄷ",
+              "ㄱ, ㄴ, ㄷ"
+            ],
+            "correctChoice": 5,
+            "answer": "ㄱ, ㄴ, ㄷ",
+            "explanation": "ㄱ. 추에 작용하는 위쪽 힘은 장력과 부력이므로 T = mg − ρVg이다. ㄴ. (나)에서 저울은 물과 추의 무게 (M + m)g를 지탱한다. ㄷ. (가)에서는 추가 부력의 반작용으로 물을 아래로 눌러 눈금이 Mg + ρVg이다. (나)에서 증가한 눈금은 mg − ρVg = T > 0이다. 따라서 세 설명이 모두 옳다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "5",
+              "ㄱ, ㄴ, ㄷ"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "빈 수조를 올려 영점을 맞춘 저울 위에 물 8 kg이 있다. 질량 4 kg, 부피 1.5 × 10⁻³ m³인 추를 외부 지지대에 매달아 물속에 완전히 잠기도록 한 뒤, 바닥에 닿지 않게 정지시켰다. 실을 끊자 추가 바닥에 가라앉아 정지했다. 실을 끊기 전과 가라앉은 후 저울이 가리키는 힘을 순서대로 구하면? 물의 밀도는 1,000 kg/m³, 중력 가속도는 10 m/s²이고 물은 넘치지 않는다.",
+            "choices": [
+              "95 N, 120 N",
+              "80 N, 120 N",
+              "95 N, 105 N",
+              "105 N, 120 N",
+              "120 N, 120 N"
+            ],
+            "correctChoice": 1,
+            "answer": "95 N, 120 N",
+            "explanation": "추에 작용하는 부력은 1,000 × 1.5 × 10⁻³ × 10 = 15 N이다. 실을 끊기 전에는 그 반작용이 물에 작용하므로 저울의 눈금은 80 + 15 = 95 N이다. 추까지 바닥에 놓인 뒤에는 물과 추의 무게를 모두 지탱하므로 (8 + 4) × 10 = 120 N이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "1",
+              "95 N, 120 N"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "objective",
+          "inputMode": "binary",
+          "image": {
+            "page": 1,
+            "crop": [
+              1196,
+              376,
+              1072,
+              1588
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 4번",
+          "sourceNote": "원본 시험지 1쪽 4번에서 문항과 그림을 함께 추출했습니다.",
+          "answerKey": 5,
+          "acceptableAnswers": [
+            "⑤",
+            "5",
+            "ㄱ, ㄴ, ㄷ"
+          ]
+        },
+        {
+          "no": 5,
+          "maxPoints": 10,
+          "unit": "유체역학",
+          "topic": "높이 차가 있는 유압 장치",
+          "difficulty": "중",
+          "answer": "F = 50 N",
+          "explanation": [
+            "두 피스톤 윗면에 같은 대기압이 작용합니다. 대기압을 뺀 압력으로 계산하면 왼쪽은 300 × 10/0.10 = 30,000 Pa입니다. 왼쪽 단면적은 1,000 cm² = 0.10 m²입니다.",
+            "오른쪽 피스톤이 1 m 더 높습니다. 액체의 밀도는 500 kg/m³이므로 압력은 ρgΔh = 5,000 Pa만큼 낮아져 25,000 Pa입니다.",
+            "오른쪽 단면적은 20 cm² = 0.002 m²입니다. 따라서 F = 25,000 × 0.002 = 50 N입니다."
+          ],
+          "formulas": [
+            "P = F/A",
+            "P오른쪽 = P왼쪽 − ρgΔh",
+            "F = P오른쪽 A오른쪽 (대기압 제외)"
+          ],
+          "commonMistakes": [
+            "높이 차를 무시하고 두 피스톤의 압력을 같게 둠",
+            "높은 쪽에서 ρgΔh를 더함",
+            "cm²를 m²로 바꿀 때 10⁻⁴을 곱하지 않음"
+          ],
+          "rubric": [
+            {
+              "criterion": "왼쪽 피스톤에서의 압력",
+              "points": 3
+            },
+            {
+              "criterion": "높이 차에 따른 압력 감소",
+              "points": 4
+            },
+            {
+              "criterion": "오른쪽 피스톤을 누르는 힘",
+              "points": 3
+            }
+          ],
+          "originalRetry": {
+            "prompt": "평형을 유지하기 위해 오른쪽 피스톤을 아래로 누르는 힘 F의 크기는?",
+            "choices": [
+              "10 N",
+              "40 N",
+              "50 N",
+              "60 N",
+              "70 N"
+            ],
+            "correctChoice": 3,
+            "answer": "50 N",
+            "explanation": "대기압을 기준으로 왼쪽 압력은 300 × 10/0.10 = 30,000 Pa이다. 오른쪽이 1 m 더 높으므로 압력이 500 × 10 × 1 = 5,000 Pa만큼 낮다. 따라서 F = (30,000 − 5,000) × 0.002 = 50 N이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "3",
+              "50 N"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "밀도 800 kg/m³인 액체로 연결된 두 피스톤이 있다. 왼쪽 피스톤의 단면적은 500 cm²이고 그 위에 질량 120 kg인 추를 올렸다. 오른쪽 피스톤은 단면적이 25 cm²이고 왼쪽보다 1 m 낮다. 평형을 유지하기 위해 오른쪽 피스톤을 아래로 누르는 힘의 크기는? 두 피스톤 위의 대기압은 같고, 피스톤의 질량과 마찰은 무시한다. 중력 가속도는 10 m/s²이다.",
+            "choices": [
+              "20 N",
+              "40 N",
+              "60 N",
+              "70 N",
+              "80 N"
+            ],
+            "correctChoice": 5,
+            "answer": "80 N",
+            "explanation": "왼쪽에서 대기압을 뺀 압력은 120 × 10/0.050 = 24,000 Pa이다. 오른쪽이 더 낮으므로 압력은 800 × 10 × 1 = 8,000 Pa만큼 더 크다. 따라서 필요한 힘은 32,000 × 0.0025 = 80 N이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "5",
+              "80 N"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 1,
+            "crop": [
+              1196,
+              1992,
+              1072,
+              896
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 5번",
+          "sourceNote": "원본 시험지 1쪽 5번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 6,
+          "maxPoints": 10,
+          "unit": "역학 종합",
+          "topic": "변위와 거리로 구하는 평균 속도와 평균 속력",
+          "difficulty": "하",
+          "answer": "(1) (4, −3) m/s   (2) 7 m/s",
+          "explanation": [
+            "출발점은 A(−2, 5), 도착점은 C(6, −1)입니다. A에서 C까지의 변위는 (6 − (−2), −1 − 5) = (8, −6) m입니다.",
+            "변위의 두 성분을 각각 2초로 나누면 평균 속도는 (4, −3) m/s입니다.",
+            "실제로 지나간 거리는 AB + BC = 8 + 6 = 14 m입니다. 평균 속력은 14/2 = 7 m/s입니다."
+          ],
+          "formulas": [
+            "평균 속도 = 변위 / 걸린 시간",
+            "평균 속력 = 이동 거리 / 걸린 시간"
+          ],
+          "commonMistakes": [
+            "음의 y방향으로 이동한 성분의 부호를 놓침",
+            "평균 속도의 크기인 5 m/s를 평균 속력으로 씀"
+          ],
+          "rubric": [
+            {
+              "criterion": "평균 속도의 x, y성분",
+              "points": 5
+            },
+            {
+              "criterion": "평균 속력",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "A에서 B를 거쳐 C까지 이동한 로봇의 평균 속도 (x성분, y성분)와 평균 속력을 순서대로 구하면?",
+            "choices": [
+              "(4, 3) m/s, 7 m/s",
+              "(4, −3) m/s, 5 m/s",
+              "(8, −6) m/s, 14 m/s",
+              "(4, −3) m/s, 7 m/s",
+              "(−4, 3) m/s, 7 m/s"
+            ],
+            "correctChoice": 4,
+            "answer": "(4, −3) m/s, 7 m/s",
+            "explanation": "처음과 끝의 좌표 차는 (6 − (−2), −1 − 5) = (8, −6) m이다. 이를 2초로 나눈 평균 속도는 (4, −3) m/s이다. 실제로 이동한 거리는 8 + 6 = 14 m이므로 평균 속력은 7 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "4",
+              "(4, −3) m/s, 7 m/s"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "로봇이 두 선분을 따라 A(7, −2)에서 B(−5, −2)를 거쳐 C(−5, 3)까지 2초 동안 이동했다. 좌표의 단위는 m이다. 평균 속도 (x성분, y성분)와 평균 속력을 순서대로 구하면?",
+            "choices": [
+              "(−6, 2.5) m/s, 6.5 m/s",
+              "(−6, 2.5) m/s, 8.5 m/s",
+              "(6, −2.5) m/s, 8.5 m/s",
+              "(−6, −2.5) m/s, 6.5 m/s",
+              "(−12, 5) m/s, 17 m/s"
+            ],
+            "correctChoice": 2,
+            "answer": "(−6, 2.5) m/s, 8.5 m/s",
+            "explanation": "변위는 (−5 − 7, 3 − (−2)) = (−12, 5) m이므로 평균 속도는 (−6, 2.5) m/s이다. 이동 거리는 12 + 5 = 17 m이므로 평균 속력은 17/2 = 8.5 m/s이다. 변위의 크기로 계산한 6.5 m/s는 평균 속도의 크기이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "2",
+              "(−6, 2.5) m/s, 8.5 m/s"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              112,
+              368,
+              1072,
+              716
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 6번",
+          "sourceNote": "원본 시험지 2쪽 6번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 7,
+          "maxPoints": 10,
+          "unit": "역학 종합",
+          "topic": "2차원 충돌과 운동량 보존",
+          "difficulty": "중",
+          "answer": "vA = 6√3 m/s, vB = 6 m/s",
+          "explanation": [
+            "충돌 전 A의 진행 방향을 +x로, 그림의 위쪽을 +y로 잡습니다. 두 물체의 질량이 같아 운동량 보존식에서 질량을 약분할 수 있습니다.",
+            "처음 y방향 운동량은 0이므로 vA sin 30° = vB sin 60°입니다. 따라서 vA = √3 vB입니다.",
+            "x방향 보존식에 대입하면 12 = vA cos 30° + vB cos 60° = 2vB입니다. 따라서 vB = 6 m/s이고 vA = 6√3 m/s입니다."
+          ],
+          "formulas": [
+            "vA sin 30° − vB sin 60° = 0",
+            "vA cos 30° + vB cos 60° = 12 m/s"
+          ],
+          "commonMistakes": [
+            "A와 B의 y방향 운동량을 같은 부호로 더함",
+            "그림의 30°와 60°를 서로 바꾸어 대입함"
+          ],
+          "rubric": [
+            {
+              "criterion": "충돌 후 A의 속력",
+              "points": 5
+            },
+            {
+              "criterion": "충돌 후 B의 속력",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "충돌 후 A의 속력과 B의 속력을 순서대로 구하면?",
+            "choices": [
+              "6 m/s, 6√3 m/s",
+              "6√3 m/s, 6 m/s",
+              "6 m/s, 6 m/s",
+              "4√3 m/s, 4 m/s",
+              "12 m/s, 6√3 m/s"
+            ],
+            "correctChoice": 2,
+            "answer": "6√3 m/s, 6 m/s",
+            "explanation": "처음 진행 방향에 수직인 방향에서 운동량을 보존하면 vA sin 30° = vB sin 60°이므로 vA = √3 vB이다. 처음 진행 방향에서도 12 = vA cos 30° + vB cos 60° = 2vB가 성립한다. 따라서 vA = 6√3 m/s, vB = 6 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "2",
+              "6√3 m/s, 6 m/s"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "매끄러운 수평면에서 질량이 같은 두 원판 A, B가 충돌한다. A는 +x 방향으로 20 m/s의 속력으로 움직였고 B는 정지해 있었다. 충돌 후 A는 +x축에서 반시계 방향으로 60°, B는 +x축에서 시계 방향으로 30° 기울어진 방향으로 움직인다. 충돌 후 A와 B의 속력을 순서대로 구하면?",
+            "choices": [
+              "10√3 m/s, 10 m/s",
+              "10 m/s, 10 m/s",
+              "5 m/s, 5√3 m/s",
+              "10 m/s, 10√3 m/s",
+              "20 m/s, 10 m/s"
+            ],
+            "correctChoice": 4,
+            "answer": "10 m/s, 10√3 m/s",
+            "explanation": "y방향 운동량 보존에서 vA sin 60° = vB sin 30°이므로 vB = √3 vA이다. x방향 운동량 보존식에 대입하면 20 = vA cos 60° + vB cos 30° = 2vA이다. 따라서 vA = 10 m/s, vB = 10√3 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "4",
+              "10 m/s, 10√3 m/s"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              112,
+              1216,
+              1072,
+              724
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 7번",
+          "sourceNote": "원본 시험지 2쪽 7번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 8,
+          "maxPoints": 10,
+          "unit": "역학 종합",
+          "topic": "수평으로 던진 공의 운동",
+          "difficulty": "중",
+          "answer": "(1) 2 s   (2) 25 m/s",
+          "explanation": [
+            "처음 연직 속도가 0이므로 낙하 거리 20 m는 gt²/2 = 5t²입니다. 따라서 비행 시간은 2 s입니다.",
+            "수평 속력은 30/2 = 15 m/s로 일정합니다. 착지 직전 연직 속력은 gt = 20 m/s이며 방향은 아래쪽입니다.",
+            "서로 수직인 두 성분을 합성하면 착지 직전 속력은 √(15² + 20²) = 25 m/s입니다."
+          ],
+          "formulas": [
+            "h = gt²/2",
+            "vₓ = Δx/t, |vᵧ| = gt",
+            "v = √(vₓ² + vᵧ²)"
+          ],
+          "commonMistakes": [
+            "비행 시간을 구할 때 수평 이동 거리 30 m를 사용함",
+            "수평 속력과 연직 속력을 그대로 더함"
+          ],
+          "rubric": [
+            {
+              "criterion": "비행 시간",
+              "points": 5
+            },
+            {
+              "criterion": "착지 직전 속도의 두 성분",
+              "points": 3
+            },
+            {
+              "criterion": "착지 직전 속력",
+              "points": 2
+            }
+          ],
+          "originalRetry": {
+            "prompt": "수평으로 던진 공의 비행 시간과 착지 직전 속력을 순서대로 구하면?",
+            "choices": [
+              "1 s, 30 m/s",
+              "2 s, 15 m/s",
+              "2 s, 20 m/s",
+              "2 s, 35 m/s",
+              "2 s, 25 m/s"
+            ],
+            "correctChoice": 5,
+            "answer": "2 s, 25 m/s",
+            "explanation": "연직 방향의 처음 속도가 0이므로 20 = 5t²에서 t = 2 s이다. 수평 속력은 30/2 = 15 m/s이고 착지 직전 연직 속력은 10 × 2 = 20 m/s이다. 두 성분은 서로 수직이므로 착지 직전 속력은 √(15² + 20²) = 25 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "5",
+              "2 s, 25 m/s"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "높이 45 m인 절벽 끝에서 공을 수평으로 던졌다. 공은 절벽 바로 아래 지점에서 수평으로 48 m 떨어진 평지에 착지했다. 공의 비행 시간과 착지 직전 속력을 순서대로 구하면? 중력 가속도는 10 m/s²이고 공기 저항은 무시한다.",
+            "choices": [
+              "3 s, 16 m/s",
+              "3 s, 30 m/s",
+              "3 s, 34 m/s",
+              "3 s, 46 m/s",
+              "4 s, 34 m/s"
+            ],
+            "correctChoice": 3,
+            "answer": "3 s, 34 m/s",
+            "explanation": "연직 변위의 크기는 45 = 5t²이므로 t = 3 s이다. 수평 속력은 48/3 = 16 m/s, 착지 직전 연직 속력은 10 × 3 = 30 m/s이다. 따라서 착지 직전 속력은 √(16² + 30²) = 34 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "3",
+              "3 s, 34 m/s"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              112,
+              1968,
+              1072,
+              728
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 8번",
+          "sourceNote": "원본 시험지 2쪽 8번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 9,
+          "maxPoints": 10,
+          "unit": "역학 종합",
+          "topic": "반발계수와 충격량",
+          "difficulty": "중상",
+          "answer": "(1) e = 1/2   (2) 30 N·s",
+          "explanation": [
+            "매끄러운 바닥에서는 충돌 전후 수평 속력이 같습니다. 따라서 두 구간의 체공 시간의 비는 수평 거리의 비 s₂/s₁과 같습니다.",
+            "같은 높이에서 출발해 같은 높이로 돌아오는 데 걸리는 시간은 튀어 오른 직후의 연직 속력에 비례합니다. 따라서 e = s₂/s₁ = 30/60 = 1/2입니다.",
+            "위쪽을 양으로 두면 두 구간 사이의 충돌 직전 연직 속도는 −√(2gH₁) = −20 m/s입니다. 충돌 직후에는 위로 +10 m/s입니다.",
+            "충돌 시간 동안 중력의 충격량은 무시합니다. 바닥이 공에 준 충격량의 크기는 1 × [10 − (−20)] = 30 N·s입니다."
+          ],
+          "formulas": [
+            "T = 2|vᵧ|/g (지면에서 출발)",
+            "e = s₂/s₁",
+            "J = Δpᵧ = m(vᵧ,후 − vᵧ,전)"
+          ],
+          "commonMistakes": [
+            "높이의 비를 사용하는 식을 수평 거리의 비에 적용하여 제곱근을 취함",
+            "위아래 방향을 구별하지 않고 속력 차만 계산함"
+          ],
+          "rubric": [
+            {
+              "criterion": "반발계수 e",
+              "points": 5
+            },
+            {
+              "criterion": "충돌 전후 연직 속도 변화",
+              "points": 3
+            },
+            {
+              "criterion": "충격량의 크기",
+              "points": 2
+            }
+          ],
+          "originalRetry": {
+            "prompt": "공과 바닥 사이의 반발 계수와 두 구간 사이의 충돌에서 공이 바닥으로부터 받은 충격량의 크기를 순서대로 구하면?",
+            "choices": [
+              "1/4, 25 N·s",
+              "1/2, 10 N·s",
+              "1/2, 30 N·s",
+              "1/2, 20 N·s",
+              "2, 60 N·s"
+            ],
+            "correctChoice": 3,
+            "answer": "1/2, 30 N·s",
+            "explanation": "수평 속력이 일정하고 각 구간의 체공 시간은 튀어 오른 직후 연직 속력에 비례하므로 e = 30/60 = 1/2이다. 위쪽을 양의 방향으로 잡으면 충돌 직전 연직 속도는 −√(2 × 10 × 20) = −20 m/s이고 직후에는 +10 m/s이다. 충격량의 크기는 1 × [10 − (−20)] = 30 N·s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "3",
+              "1/2, 30 N·s"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "질량 0.5 kg인 공이 매끄러운 수평면에서 여러 번 튀어 오른다. 바닥에서 다시 바닥까지 이어지는 연속한 두 구간의 수평 도달 거리는 차례로 20 m, 12 m이고 첫 구간의 최고 높이는 5 m이다. 반발 계수와 두 구간 사이의 충돌에서 공이 바닥으로부터 받은 충격량의 크기를 순서대로 구하면? 중력 가속도는 10 m/s²이고 공기 저항과 충돌 시간은 무시한다.",
+            "choices": [
+              "3/5, 8 N·s",
+              "3/5, 2 N·s",
+              "3/5, 16 N·s",
+              "9/25, 6.8 N·s",
+              "2/5, 7 N·s"
+            ],
+            "correctChoice": 1,
+            "answer": "3/5, 8 N·s",
+            "explanation": "수평 속력이 충돌 전후로 같으므로 반발 계수는 두 구간의 체공 시간의 비인 12/20 = 3/5이다. 위쪽을 양의 방향으로 잡으면 충돌 직전 연직 속도는 −√(2 × 10 × 5) = −10 m/s이고 직후에는 +6 m/s이다. 충격량의 크기는 0.5 × [6 − (−10)] = 8 N·s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "1",
+              "3/5, 8 N·s"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              1196,
+              368,
+              1072,
+              1120
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 9번",
+          "sourceNote": "원본 시험지 2쪽 9번에서 문항과 그림을 함께 추출했습니다."
+        },
+        {
+          "no": 10,
+          "maxPoints": 10,
+          "unit": "역학 종합",
+          "topic": "완전 비탄성 충돌과 탄도 진자",
+          "difficulty": "중",
+          "answer": "(1) 4 m/s   (2) 40 m/s",
+          "explanation": [
+            "총알이 박힌 직후의 공통 속력을 u라 둡니다. 그 직후부터 최고점까지는 두 물체가 함께 올라가며 역학적 에너지가 보존됩니다.",
+            "상승 높이 h = 80 cm = 0.80 m입니다. (M + m)u²/2 = (M + m)gh에서 u = √(2gh) = √16 = 4 m/s입니다.",
+            "총알이 박히는 짧은 시간에는 수평 방향 운동량이 보존됩니다. mv = (M + m)u에서 v = (180 + 20)/20 × 4 = 40 m/s입니다."
+          ],
+          "formulas": [
+            "u = √(2gh)",
+            "mv = (M + m)u"
+          ],
+          "commonMistakes": [
+            "총알이 박히는 과정에도 역학적 에너지 보존을 적용함",
+            "충돌 직후의 질량에 총알의 질량을 더하지 않음"
+          ],
+          "rubric": [
+            {
+              "criterion": "충돌 직후 공통 속력",
+              "points": 5
+            },
+            {
+              "criterion": "충돌 직전 총알 속력",
+              "points": 5
+            }
+          ],
+          "originalRetry": {
+            "prompt": "충돌 직후 두 물체의 공통 속력과 충돌 직전 총알의 속력을 순서대로 구하면?",
+            "choices": [
+              "4 m/s, 40 m/s",
+              "4 m/s, 36 m/s",
+              "4 m/s, 4√10 m/s",
+              "8 m/s, 80 m/s",
+              "40 m/s, 4 m/s"
+            ],
+            "correctChoice": 1,
+            "answer": "4 m/s, 40 m/s",
+            "explanation": "충돌 직후부터 최고점까지 역학적 에너지가 보존된다. 공통 속력은 u = √(2 × 10 × 0.8) = 4 m/s이다. 충돌하는 동안 수평 운동량이 보존되므로 충돌 직전 총알의 속력은 v = (180 + 20)u/20 = 40 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "1",
+              "4 m/s, 40 m/s"
+            ]
+          },
+          "similarProblem": {
+            "prompt": "질량 250 g인 나무토막을 가벼운 실에 매달아 정지시켰다. 질량 50 g인 찰흙 덩어리가 수평으로 날아와 나무토막에 붙은 뒤 함께 45 cm 높이까지 올라갔다. 충돌 직후 두 물체의 공통 속력과 충돌 직전 찰흙의 속력을 순서대로 구하면? 중력 가속도는 10 m/s²이고 공기 저항과 충돌 시간은 무시한다.",
+            "choices": [
+              "3 m/s, 3√6 m/s",
+              "3 m/s, 15 m/s",
+              "6 m/s, 36 m/s",
+              "18 m/s, 3 m/s",
+              "3 m/s, 18 m/s"
+            ],
+            "correctChoice": 5,
+            "answer": "3 m/s, 18 m/s",
+            "explanation": "충돌 후 올라가는 동안 역학적 에너지가 보존되므로 공통 속력은 u = √(2 × 10 × 0.45) = 3 m/s이다. 충돌하는 동안에는 수평 운동량이 보존되므로 충돌 직전 찰흙의 속력은 (250 + 50)u/50 = 18 m/s이다.",
+            "inputMode": "choice",
+            "displayMode": "choice-card",
+            "acceptableAnswers": [
+              "5",
+              "3 m/s, 18 m/s"
+            ],
+            "provenance": "첨부 시험의 개념을 바탕으로 새로 작성한 5지선다형 동형 문제"
+          },
+          "type": "subjective",
+          "inputMode": "achievement",
+          "image": {
+            "page": 2,
+            "crop": [
+              1196,
+              1692,
+              1072,
+              1096
+            ]
+          },
+          "retryMode": "multiple-choice",
+          "reviewStatus": "verified",
+          "sourceText": "물리Ⅱ 5회차 중간평가 원본 10번",
+          "sourceNote": "원본 시험지 2쪽 10번에서 문항과 그림을 함께 추출했습니다."
+        }
+      ],
+      "featureVersion": "3.8.1-physics2-basic-r05",
+      "coreNote": {
+        "summary": "유체 문제에서는 힘을 받는 물체와 압력을 비교할 높이를 먼저 정합니다. 운동 문제에서는 속도를 성분으로 나누고, 충돌 순간과 충돌 전후의 운동을 구분합니다.",
+        "concepts": [
+          "물에 떠서 정지한 물체는 부력과 무게가 같습니다. 부력의 크기는 밀어낸 유체의 무게와 같습니다.",
+          "정지한 유체에서 아래로 내려갈수록 압력이 커집니다. 절대 압력을 구할 때는 액면의 압력을 포함합니다.",
+          "수평 관에서 밀도가 일정한 이상 유체가 정상 흐름을 이루면 좁은 쪽에서 유속은 빨라지고 압력은 낮아집니다.",
+          "평균 속도는 변위로, 평균 속력은 실제로 이동한 거리로 구합니다.",
+          "충돌하는 동안 외부 충격량을 무시할 수 있는 방향에서는 운동량이 보존됩니다. 서로 붙는 충돌에서 운동 에너지의 일부는 다른 형태로 전환됩니다."
+        ],
+        "formulas": [
+          "부력 = ρ유체 gV잠김",
+          "P = P₀ + ρgh,  F = ΔP A",
+          "A₁v₁ = A₂v₂",
+          "P + ρv²/2 + ρgh = 일정 (같은 유선 위)",
+          "평균 속도 = Δr/Δt",
+          "J = Δp",
+          "mv = (M + m)u,  u² = 2gh (탄도 진자)"
+        ],
+        "mistakes": [
+          "잠긴 부피와 수면 위로 나온 부피를 바꾸어 답함",
+          "대기압을 빠뜨리거나 높이 차에 따른 압력 변화의 부호를 반대로 정함",
+          "두 속도 성분을 크기만 더함",
+          "충돌 과정과 상승 과정에 같은 보존 법칙을 적용함"
+        ],
+        "checklist": [
+          "면적은 m², 밀도는 kg/m³, 높이는 m로 바꾸었나요?",
+          "저울이 지탱하는 힘에 부력의 반작용을 반영했나요?",
+          "이동 거리와 변위를 구분했나요?",
+          "충격량을 구할 때 속도 성분의 부호를 확인했나요?",
+          "충돌 직전, 직후, 최고점을 나누어 식을 세웠나요?"
+        ]
+      }
     },
     {
       "examId": "physics2-basic-r06",
@@ -33111,5 +34045,5 @@
       "advancedObjectiveQuestions": "물리1심화·물리2심화 총괄 1~25: 학생 선택번호 1~5"
     }
   },
-  "featureVersion": "3.7.20-physics2-advanced-r08"
+  "featureVersion": "3.8.1-physics2-basic-r05"
 }
